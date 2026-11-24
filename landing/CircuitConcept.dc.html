@@ -12,9 +12,6 @@
 <helmet>
 <style>
 html,body{margin:0;background:#0b1526}
-@keyframes cc-flow{to{stroke-dashoffset:-60}}
-.cc-flow{animation:cc-flow 1.4s linear infinite}
-@media (prefers-reduced-motion: reduce){.cc-flow{animation:none}}
 </style>
 </helmet>
 <section ref="{{ heroRef }}" data-screen-label="Circuit hero" style="position:relative;height:560vh;background:#0b1526">
@@ -31,7 +28,7 @@ html,body{margin:0;background:#0b1526}
 <sc-for list="{{ holes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ v.r }}" fill="#0b1526" stroke="#24324d" stroke-width="{{ v.sw }}"></circle></sc-for>
 <sc-for list="{{ lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="#1b2944" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
 <sc-for list="{{ lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="#58abf6" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{{ l.dash }}" opacity="{{ l.op }}"></path></sc-for>
-<sc-for list="{{ lines }}" as="l" hint-placeholder-count="0"><path class="cc-flow" d="{{ l.d }}" fill="none" stroke="#e9f4ff" stroke-width="{{ l.fw }}" stroke-linecap="round" stroke-dasharray="8 52" opacity="{{ l.flowOp }}"></path></sc-for>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="#e9f4ff" stroke-width="{{ l.fw }}" stroke-linecap="round" stroke-dasharray="8 52" opacity="{{ l.flowOp }}"></path></sc-for>
 <sc-for list="{{ pins }}" as="pn" hint-placeholder-count="0"><rect x="{{ pn.x }}" y="{{ pn.y }}" width="{{ pn.w }}" height="{{ pn.h }}" rx="1.5" fill="{{ pn.fill }}"></rect></sc-for>
 <sc-for list="{{ smd }}" as="s" hint-placeholder-count="0"><g transform="translate({{ s.x }} {{ s.y }})"><rect x="2" y="3" width="{{ s.w }}" height="{{ s.h }}" rx="2" fill="#08101f"></rect><rect width="{{ s.w }}" height="{{ s.h }}" rx="2" fill="{{ s.body }}"></rect><rect width="{{ s.tw }}" height="{{ s.th }}" rx="1.5" fill="{{ s.term }}"></rect><rect x="{{ s.tx }}" y="{{ s.ty }}" width="{{ s.tw }}" height="{{ s.th }}" rx="1.5" fill="{{ s.term }}"></rect></g></sc-for>
 <sc-for list="{{ pads }}" as="pd" hint-placeholder-count="0"><rect x="{{ pd.x }}" y="{{ pd.y }}" width="{{ pd.w }}" height="{{ pd.h }}" rx="6" fill="{{ pd.fill }}" stroke="{{ pd.stroke }}" stroke-width="2"></rect></sc-for>

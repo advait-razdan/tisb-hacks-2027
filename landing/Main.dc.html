@@ -11,13 +11,11 @@
 <x-dc>
 <!-- @template name="Landing page" description="TISB Hacks 2027 landing page — circuit-board hero (WIP)" -->
 <helmet><style>html,body{margin:0;background:#0b1526}
-@keyframes cc-flow{to{stroke-dashoffset:-60}}
-.cc-flow{animation:cc-flow 1.4s linear infinite}
 @keyframes tw{from{opacity:.25}to{opacity:1}}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,24px)}}
 .st{animation:tw 3s ease-in-out infinite alternate}
 .sky{animation:drift 90s linear infinite;transform-origin:50% 50%}
-@media (prefers-reduced-motion: reduce){.cc-flow,.st,.sky{animation:none}}</style></helmet>
+@media (prefers-reduced-motion: reduce){.st,.sky{animation:none}}</style></helmet>
 <div style="position:fixed;inset:0;pointer-events:none;z-index:0">{{ stars }}</div>
 <section ref="{{ heroRef }}" data-screen-label="Hero" style="position:relative;height:800vh;z-index:1">
 <div style="position:sticky;top:0;height:100vh;overflow:hidden">
@@ -25,18 +23,18 @@
 <div style="position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d;transform:{{ fitT }}">
 <div style="position:absolute;left:-1400px;top:-1300px;width:2800px;height:2600px;transform-style:preserve-3d;transform-origin:50% 50%;transform:{{ camT }}">
 <div style="position:absolute;left:0;top:0;width:2800px;height:2600px;transform-style:preserve-3d">
-<div style="position:absolute;left:-3600px;top:-3700px;width:10000px;height:10000px;transform:translateZ(-1150px);background-color:#111b31;background-image:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(11,21,38,0) 35%,#0b1526 100%),linear-gradient(rgba(88,171,246,0.14) 2px,transparent 2px),linear-gradient(90deg,rgba(88,171,246,0.14) 2px,transparent 2px);background-size:100% 100%,200px 200px,200px 200px;opacity:{{ matOp }}"></div>
-<div style="position:absolute;left:-300px;top:-300px;width:3400px;height:3200px;border-radius:300px;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0.6),rgba(0,0,0,0) 70%);transform:translateZ(-1149px);opacity:{{ matOp }}"></div>
-<div style="position:absolute;left:0;top:0;width:2800px;height:2600px;border-radius:32px;background:#0f1a30;box-shadow:inset 0 0 0 2px #1a2a47;opacity:{{ boardOp }}"></div>
+<!-- Backdrop (10000×10000 at z -1150): two canvas textures (near region around the board at 0.64px/CSS px so the grid stays crisp where the camera gets close; the far remainder at 1024px). A rasterised plane this big under perspective is drawn at its nearest corner's scale and alone ate ~310MB of the compositor's ~590MB tile budget at DPR 2 (hence the flicker); thin grid-line layers cost ~265MB too. A canvas is sampled as a texture instead. Same reason the board fill lives inside the trace tiles below. -->
+<canvas ref="{{ bgFarRef }}" width="1024" height="1024" style="position:absolute;left:-3600px;top:-3700px;width:10000px;height:10000px;transform:translateZ(-1150px);opacity:{{ matOp }}"></canvas>
+<canvas ref="{{ bgNearRef }}" width="3072" height="2944" style="position:absolute;left:-1000px;top:-1000px;width:4800px;height:4600px;transform:translateZ(-1149px);opacity:{{ matOp }}"></canvas>
 <div style="position:absolute;left:32px;top:2600px;width:2736px;height:16px;background:#0a1324;transform-origin:top;transform:rotateX(-90deg);opacity:{{ boardOp }}"></div>
 <div style="position:absolute;left:2800px;top:32px;width:16px;height:2536px;background:#08101f;transform-origin:left;transform:rotateY(90deg);opacity:{{ boardOp }}"></div>
 
 <sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="0">
 <svg width="{{ tile.w }}" height="{{ tile.h }}" viewBox="{{ tile.vb }}" aria-hidden="true" style="position:absolute;left:{{ tile.x }}px;top:{{ tile.y }}px;overflow:hidden;opacity:{{ tile.op }}">
+<rect x="0" y="0" width="2800" height="2600" rx="32" fill="#0f1a30" stroke="#1a2a47" stroke-width="4"></rect>
 <sc-for list="{{ tile.holes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ v.r }}" fill="#0b1526" stroke="#24324d" stroke-width="{{ v.sw }}"></circle></sc-for>
 <sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="#1b2944" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
-<sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="#58abf6" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{{ l.dash }}" opacity="{{ l.op }}"></path></sc-for>
-<sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path class="cc-flow" d="{{ l.d }}" fill="none" stroke="#e9f4ff" stroke-width="{{ l.fw }}" stroke-linecap="round" stroke-dasharray="8 52" opacity="{{ l.flowOp }}"></path></sc-for>
+<sc-for list="{{ tile.segs }}" as="s" hint-placeholder-count="0"><line x1="{{ s.x1 }}" y1="{{ s.y1 }}" x2="{{ s.x2 }}" y2="{{ s.y2 }}" stroke="#58abf6" stroke-width="{{ s.w }}" stroke-linecap="round" opacity="{{ s.op }}"></line></sc-for>
 <sc-for list="{{ tile.pins }}" as="pn" hint-placeholder-count="0"><rect x="{{ pn.x }}" y="{{ pn.y }}" width="{{ pn.w }}" height="{{ pn.h }}" rx="1.5" fill="{{ pn.fill }}"></rect></sc-for>
 <sc-for list="{{ tile.pads }}" as="pd" hint-placeholder-count="0"><rect x="{{ pd.x }}" y="{{ pd.y }}" width="{{ pd.w }}" height="{{ pd.h }}" rx="6" fill="{{ pd.fill }}" stroke="{{ pd.stroke }}" stroke-width="2"></rect></sc-for>
 <sc-for list="{{ tile.heads }}" as="hd" hint-placeholder-count="0"><circle cx="{{ hd.x }}" cy="{{ hd.y }}" r="{{ hd.r }}" fill="#ffffff" opacity="0.95"></circle></sc-for>
@@ -354,6 +352,7 @@ const FIXED = [
 
 
 const PC = 0.902, SV = 6.4;
+// Backdrop canvases: near region (-1000,-1000)+4800×4600 and the whole (-3600,-3700)+10000×10000 plane; x0/y0 are the region offsets inside that plane.
 let PQ0 = 0.6;
 class Component extends DCLogic {
   state = { P: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null };
@@ -406,7 +405,20 @@ class Component extends DCLogic {
     return E('g', { transform: 'translate(' + (GEND - L) + ' 220)' }, g);
   }
   frame(k, g, p) { return React.createElement('g', null, g.sparkFade > 0 ? this.sparks(k, p, g.headX, g.sparkFade) : null, this.burst(k, g.burstU)); }
-  componentDidMount() { window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); }
+  bgFarRef = React.createRef(); bgNearRef = React.createRef();
+  // Paints one backdrop canvas covering plane region (x0,y0,w,h) in plane px: base colour, 2px grid every 200px (thickened + dimmed when the canvas is coarser than 2px), the old vignette radial, then the old 3400×3200 shadow mat (both centred on the plane's centre 5000,5000).
+  paintBackdrop(c, x0, y0, w, h) {
+    if (!c || c.dataset.drawn) return; c.dataset.drawn = 1;
+    const x = c.getContext('2d'), k = c.width / w; x.scale(k, c.height / h); x.translate(-x0, -y0);
+    x.fillStyle = '#111b31'; x.fillRect(x0, y0, w, h);
+    const lw = Math.max(2, 1 / k); x.fillStyle = 'rgba(88,171,246,' + (0.14 * 2 / lw).toFixed(3) + ')';
+    for (let v = 0; v < 10000; v += 200) { x.fillRect(v, y0, lw, h); x.fillRect(x0, v, w, lw); }
+    let g = x.createRadialGradient(5000, 5000, 0, 5000, 5000, 5000); g.addColorStop(0.35, 'rgba(11,21,38,0)'); g.addColorStop(1, '#0b1526'); x.fillStyle = g; x.fillRect(x0, y0, w, h);
+    const rx = 1700 * Math.SQRT2, ry = 1600 * Math.SQRT2;
+    x.save(); x.translate(5000, 5000); x.scale(1, ry / rx); g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(0,0,0,0.6)'); g.addColorStop(0.7, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(-rx, -rx, 2 * rx, 2 * rx); x.restore();
+  }
+  drawBackdrop() { this.paintBackdrop(this.bgFarRef.current, 0, 0, 10000, 10000); this.paintBackdrop(this.bgNearRef.current, 2600, 2700, 4800, 4600); }
+  componentDidMount() { this.drawBackdrop(); window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); }
   componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); }
   componentDidUpdate() {
     const g = this.g;
@@ -552,14 +564,17 @@ class Component extends DCLogic {
     }
     const chipP = 0.02 + g.chipAt / (g.dMax + 160) * 0.6;
     PQ0 = (chipP + 0.14) * PC;
-    const TX = 3, TY = 3, TW_ = BW / TX, TH_ = BH / TY;
+    const TX = 6, TY = 6, TW_ = BW / TX, TH_ = BH / TY;
     const tileIdx = (x0, y0, x1, y1) => { const out = []; for (let j = Math.max(0, Math.floor(y0 / TH_)); j <= Math.min(TY - 1, Math.floor(y1 / TH_)); j++) for (let i = Math.max(0, Math.floor(x0 / TW_)); i <= Math.min(TX - 1, Math.floor(x1 / TW_)); i++) out.push(j * TX + i); return out; };
     const allLines = g.lines.concat(stubs);
     allLines.forEach(l => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; l.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); l.tiles = tileIdx(x0 - 12, y0 - 12, x1 + 12, y1 + 12); l.dStr = 'M' + l.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); });
+    // Lit traces are drawn per segment (one <line> each, fixed order per tile) so a growing trace only repaints the segment its head is in, never the whole path's bbox.
+    const tileSegs = []; for (let i = 0; i < TX * TY; i++) tileSegs.push([]);
+    allLines.forEach(l => { for (let k = 1; k < l.pts.length; k++) { const a = l.pts[k - 1], b = l.pts[k], pd = l.w / 2 + 2, s = { l, a, b, s0: l.cum[k - 1], s1: l.cum[k], x1: a[0].toFixed(1), y1: a[1].toFixed(1) }; tileIdx(Math.min(a[0], b[0]) - pd, Math.min(a[1], b[1]) - pd, Math.max(a[0], b[0]) + pd, Math.max(a[1], b[1]) + pd).forEach(ti => tileSegs[ti].push(s)); } });
     pins.forEach(pn => { pn.tiles = tileIdx(pn.x, pn.y, pn.x + pn.w, pn.y + pn.h); });
     holes.forEach(h => { h.tiles = tileIdx(h.x - h.r - 4, h.y - h.r - 4, h.x + h.r + 4, h.y + h.r + 4); });
     const tileGeo = []; for (let j = 0; j < TY; j++) for (let i = 0; i < TX; i++) tileGeo.push({ x: i * TW_, y: j * TH_, w: TW_, h: TH_, vb: (i * TW_) + ' ' + (j * TH_) + ' ' + TW_ + ' ' + TH_ });
-    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileIdx });
+    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileSegs, tileIdx });
     return this.G;
   }
   renderVals() {
@@ -571,10 +586,14 @@ class Component extends DCLogic {
     const uo = g0.uo;
     const boardOp = (1 - 0.92 * uo).toFixed(3), matOp = Math.max(0, 1 - 1.1 * uo).toFixed(3), glowOp = Math.max(0, 1 - 3 * uo).toFixed(3);
     const cp = g.chipP, done = lseg(cp + 0.07, cp + 0.14, pc);
-    const tiles = g.tileGeo.map(tg => ({ x: tg.x, y: tg.y, w: tg.w, h: tg.h, vb: tg.vb, op: boardOp, holes: [], lines: [], pins: [], pads: [], heads: [] }));
+    const tiles = g.tileGeo.map((tg, ti) => ({ x: tg.x, y: tg.y, w: tg.w, h: tg.h, vb: tg.vb, op: boardOp, holes: [], lines: [], segs: g.tileSegs[ti].map(s => {
+      const drawn = Math.max(0, Math.min(s.l.len, D - s.l.d0));
+      const e = drawn >= s.s1 ? s.b : drawn > s.s0 ? pointAt(s.l, drawn) : s.a;
+      return { x1: s.x1, y1: s.y1, x2: e[0].toFixed(1), y2: e[1].toFixed(1), w: s.l.w, op: drawn > s.s0 ? 1 : 0 };
+    }), pins: [], pads: [], heads: [] }));
     g.allLines.forEach(l => {
       const drawn = Math.max(0, Math.min(l.len, D - l.d0)), full = drawn >= l.len - 0.5;
-      const v = { d: l.dStr, w: l.w, dash: drawn.toFixed(1) + ' ' + (l.len + 200).toFixed(0), op: drawn > 0 ? 1 : 0, fw: Math.max(1.6, l.w * 0.5), flowOp: full ? (0.2 + 0.4 * done).toFixed(2) : 0 };
+      const v = { d: l.dStr, w: l.w };
       l.tiles.forEach(ti => tiles[ti].lines.push(v));
       if (drawn > 0 && !full && l.w > 3) { const q = pointAt(l, drawn), r = l.w > 8 ? 8 : 3.5; g.tileIdx(q[0] - r, q[1] - r, q[0] + r, q[1] + r).forEach(ti => tiles[ti].heads.push({ x: q[0], y: q[1], r })); }
     });
@@ -691,7 +710,7 @@ class Component extends DCLogic {
     }
     Object.assign(fl, L);
     return { stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, box0Ref: this.box0Ref, box1Ref: this.box1Ref, stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
-      tiles, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
+      tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',
       neckX: g0.neckX, neckW: g0.neckW, neckH: g0.neckH, neckY0: g0.neckY0, neckY1: g0.neckY1, neckY2: g0.neckY2, pulseX: g0.pulseX, pulseOp: g0.pulseOp,

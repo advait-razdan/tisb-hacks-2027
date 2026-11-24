@@ -31,9 +31,16 @@ in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 `fitT` scales by `fit × zoom` and lifts.
 
 ## Rules learned the hard way
-- Test at device-pixel-ratio 2 (scripts/render.py does). Chrome drops a 3D layer whose
-  scaled size exceeds the GPU limit: that is why the trace SVG is 3×3 tiles. Never put
-  the traces back into one SVG, and avoid `mask-image` on big 3D-transformed elements.
+- Test at device-pixel-ratio 2 (scripts/render.py does). The compositor has a tile-memory
+  budget (~590 MB in Brave/Chrome on Advait's Mac); when the scene exceeds it, layers vanish
+  per frame (flicker) or stay missing. A big plane under perspective is rasterised at its
+  nearest corner's scale, so planes must be small: traces are 6×6 SVG tiles with the board
+  fill inside them, the 10000px backdrop is two canvas textures (grid + vignette + mat), and
+  thin line layers are not free (padded to 64px tiles). Never put the traces back into one
+  SVG, never add a big rasterised plane, and avoid `mask-image` on big 3D elements.
+- A growing trace is per-segment `<line>`s (only the head segment changes per frame), never
+  a long `<path>` with an animated `stroke-dasharray` — that repaints the whole path bbox
+  every frame. No CSS animation on anything inside the trace tiles.
 - Never put `opacity` on an element whose children need `transform-style: preserve-3d`
   — it flattens them. Dim leaves individually (`boardOp`, `matOp`).
 - No per-frame `setState`. Stars twinkle/drift with CSS animations.
