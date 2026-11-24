@@ -1,0 +1,108 @@
+/* TISB Hacks 2027 Website — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --navy: #0b1526;
+  --twilight: #6350a1;
+  --lilac: #a497cc;
+  --sky: #58abf6;
+  --paper: #f3f1ec;
+  --bg: var(--navy);
+  --surface: #132038;
+  --surface-raised: #1a2a47;
+  --line: #24324d;
+  --line-strong: #607090;
+  --ink: var(--paper);
+  --ink-muted: #8e9bb3;
+  --primary: var(--twilight);
+  --primary-hover: #7462b3;
+  --on-primary: #ffffff;
+  --accent: var(--lilac);
+  --accent-soft: #a497cc29;
+  --on-accent-soft: var(--lilac);
+  --twilight-soft: #6350a159;
+  --on-twilight-soft: #d9d3ee;
+  --on-sky: var(--navy);
+  --sky-text: var(--sky);
+  --sky-soft: #58abf629;
+  --on-sky-soft: var(--sky);
+  --focus: var(--lilac);
+  --success: #7fc8a9;
+  --success-soft: #7fc8a91f;
+  --warning: #e8c27a;
+  --warning-soft: #e8c27a1f;
+  --danger: #f08c8c;
+  --danger-soft: #f08c8c1f;
+  --shadow-overlay: 0 12px 32px rgba(3, 6, 14, 0.5);
+}
+[data-theme="light"] {
+  --bg: #f6f4f9;
+  --surface: #ffffff;
+  --surface-raised: #fbfafd;
+  --line: #ddd8e8;
+  --line-strong: #8a82a3;
+  --ink: var(--navy);
+  --ink-muted: #5a6478;
+  --primary: var(--twilight);
+  --primary-hover: #54438c;
+  --accent: var(--twilight);
+  --accent-soft: #ece8f5;
+  --on-accent-soft: #4a3b80;
+  --twilight-soft: #e2dcf1;
+  --on-twilight-soft: #4a3b80;
+  --on-sky: var(--navy);
+  --sky-text: #1f6fb8;
+  --sky-soft: #e2f0fd;
+  --on-sky-soft: #1a5a94;
+  --focus: var(--twilight);
+  --success: #1f7a55;
+  --success-soft: #e4f3ec;
+  --warning: #8a5a00;
+  --warning-soft: #f8eeda;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e8;
+  --shadow-overlay: 0 12px 32px rgba(11, 21, 38, 0.12);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --container-max: 1200px;
+  --measure: 64ch;
+  --nav-height: 64px;
+  --control-height: 44px;
+  --font-display: Unbounded, "Chakra Petch", system-ui, sans-serif;
+  --font-subhead: "Chakra Petch", Figtree, system-ui, sans-serif;
+  --font-sans: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: Sora, Figtree, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 60px; line-height: 66px; font-weight: 700; letter-spacing: -0.02em; }
+.display-lg { font-family: var(--font-display); font-size: 44px; line-height: 50px; font-weight: 700; letter-spacing: -0.02em; }
+.heading-1 { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em; }
+.heading-2 { font-family: var(--font-subhead); font-size: 28px; line-height: 34px; font-weight: 600; }
+.heading-3 { font-family: var(--font-subhead); font-size: 21px; line-height: 28px; font-weight: 600; }
+.stat { font-family: var(--font-subhead); font-size: 40px; line-height: 44px; font-weight: 700; }
+.body-lg { font-family: var(--font-sans); font-size: 19px; line-height: 30px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
+.button { font-family: var(--font-ui); font-size: 15px; line-height: 20px; font-weight: 600; }
+.label { font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 600; }
+.nav { font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 500; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.04em; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; }
+@font-face { font-family: 'Unbounded'; src: url('fonts/Unbounded-Variable.woff2') format('woff2'); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('fonts/ChakraPetch-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('fonts/ChakraPetch-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('fonts/ChakraPetch-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/Figtree-Variable.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('fonts/Sora-Variable.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Variable.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }

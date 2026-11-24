@@ -1,0 +1,15 @@
+<!-- @dsCard group="Feedback" height=270 subtitle="Accent, info, success, warning and danger" -->
+<style>.pv{padding:20px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbl{font:var(--text-eyebrow);color:var(--ink-muted);letter-spacing:.04em;margin:0 0 6px}</style>
+<div id="root"></div>
+<script>
+const h = React.createElement;
+const NS = window.TISBHacks2027Website_f901a2;
+const { Notice } = NS;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'pv', style: { gap: 10 } },
+    h(Notice, null, 'Registrations for TISB Hacks 2027 are open.'),
+    h(Notice, { tone: 'info' }, 'The finals now start at 9:30 am on campus.'),
+    h(Notice, { tone: 'success' }, 'Registration received. Check your email for next steps.'),
+    h(Notice, { tone: 'warning' }, 'Submissions close tonight at 11:59 pm.'),
+    h(Notice, { tone: 'danger' }, 'The hackathon is live.')));
+</script>

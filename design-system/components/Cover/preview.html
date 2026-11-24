@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<style>
+html,body{margin:0;background:var(--bg)}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--bg)}
+.cv svg{position:absolute;left:0;top:0;width:960px;height:112px;display:block}
+.tw{fill:var(--twilight)}
+.li{fill:var(--lilac)}
+.sk{fill:var(--sky)}
+.ln{fill:var(--line)}
+.dot{fill:var(--bg)}
+.r-md{rx:var(--radius-md);ry:var(--radius-md)}
+.pill{rx:32px;ry:32px}
+.tb{position:absolute;left:40px;bottom:32px;max-width:880px}
+.nm{margin:0;font-family:var(--font-display);font-weight:700;font-size:64px;line-height:.95;letter-spacing:-0.02em;color:var(--ink);white-space:nowrap}
+.tg{margin:8px 0 0;font-family:var(--font-sans);font-size:14px;line-height:20px;color:var(--ink-muted)}
+</style>
+<div class="cv">
+  <!--
+    blocks: twilight 448×128 (bleeds top), lilac 256×112, sky pill 128×64 (space-8 tall), line 96×112 (bleeds right); weighted purple first, about one sky per three purple
+    arrangement: top-band skeleton (the name is wider than 440px at 64px in Unbounded); one strip of unequal bands, gaps space-4
+    pattern: a dot grid cut out of the twilight block in bg — "precise, technical, mono, a 4px grid": the system's mono eyebrows and 4px spacing scale
+    scales: pitch space-6 (32px), gaps space-4 (16px), dot r 3px, corners radius-md (10px), pill = half its 64px side
+  -->
+  <svg viewBox="0 0 960 112" aria-hidden="true">
+    <rect class="tw r-md" x="0" y="-16" width="448" height="128"/>
+    <g>
+      <circle class="dot" cx="32" cy="24" r="3"/><circle class="dot" cx="64" cy="24" r="3"/><circle class="dot" cx="96" cy="24" r="3"/><circle class="dot" cx="128" cy="24" r="3"/><circle class="dot" cx="160" cy="24" r="3"/><circle class="dot" cx="192" cy="24" r="3"/><circle class="dot" cx="224" cy="24" r="3"/><circle class="dot" cx="256" cy="24" r="3"/><circle class="dot" cx="288" cy="24" r="3"/><circle class="dot" cx="320" cy="24" r="3"/><circle class="dot" cx="352" cy="24" r="3"/><circle class="dot" cx="384" cy="24" r="3"/><circle class="dot" cx="416" cy="24" r="3"/>
+      <circle class="dot" cx="32" cy="56" r="3"/><circle class="dot" cx="64" cy="56" r="3"/><circle class="dot" cx="96" cy="56" r="3"/><circle class="dot" cx="128" cy="56" r="3"/><circle class="dot" cx="160" cy="56" r="3"/><circle class="dot" cx="192" cy="56" r="3"/><circle class="dot" cx="224" cy="56" r="3"/><circle class="dot" cx="256" cy="56" r="3"/><circle class="dot" cx="288" cy="56" r="3"/><circle class="dot" cx="320" cy="56" r="3"/><circle class="dot" cx="352" cy="56" r="3"/><circle class="dot" cx="384" cy="56" r="3"/><circle class="dot" cx="416" cy="56" r="3"/>
+      <circle class="dot" cx="32" cy="88" r="3"/><circle class="dot" cx="64" cy="88" r="3"/><circle class="dot" cx="96" cy="88" r="3"/><circle class="dot" cx="128" cy="88" r="3"/><circle class="dot" cx="160" cy="88" r="3"/><circle class="dot" cx="192" cy="88" r="3"/><circle class="dot" cx="224" cy="88" r="3"/><circle class="dot" cx="256" cy="88" r="3"/><circle class="dot" cx="288" cy="88" r="3"/><circle class="dot" cx="320" cy="88" r="3"/><circle class="dot" cx="352" cy="88" r="3"/><circle class="dot" cx="384" cy="88" r="3"/><circle class="dot" cx="416" cy="88" r="3"/>
+    </g>
+    <rect class="li r-md" x="464" y="0" width="256" height="112"/>
+    <rect class="sk pill" x="736" y="24" width="128" height="64"/>
+    <rect class="ln r-md" x="880" y="0" width="96" height="112"/>
+  </svg>
+  <div class="tb">
+    <p class="nm">TISB Hacks 2027</p>
+    <p class="tg">A well-run awards night — calm, confident, student-built, not a template.</p>
+  </div>
+</div>

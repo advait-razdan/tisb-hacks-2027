@@ -1,0 +1,15 @@
+<!-- @dsCard group="Content" height=100 subtitle="Tag tones in a Tags row" -->
+<style>.pv{padding:20px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbl{font:var(--text-eyebrow);color:var(--ink-muted);letter-spacing:.04em;margin:0 0 6px}</style>
+<div id="root"></div>
+<script>
+const h = React.createElement;
+const NS = window.TISBHacks2027Website_f901a2;
+const { Tag, Tags } = NS;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'pv' }, h('div', null, h('p', { className: 'lbl' }, 'tag tones'),
+    h(Tags, null,
+      h(Tag, null, 'Main hackathon'),
+      h(Tag, { tone: 'deep' }, 'UI/UX design'),
+      h(Tag, { tone: 'sky' }, 'Seniors 9–12'),
+      h(Tag, { tone: 'outline' }, 'climate')))));
+</script>

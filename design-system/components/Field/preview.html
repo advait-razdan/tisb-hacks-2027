@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=240 subtitle="Input, error, select" -->
+<style>.pv{padding:20px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbl{font:var(--text-eyebrow);color:var(--ink-muted);letter-spacing:.04em;margin:0 0 6px}</style>
+<div id="root"></div>
+<script>
+const h = React.createElement;
+const NS = window.TISBHacks2027Website_f901a2;
+const { Field } = NS;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'pv', style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 } },
+    h(Field, { label: 'Team name', placeholder: 'Null Pointers', hint: 'Shown on the leaderboard and your certificates.' }),
+    h(Field, { label: 'Email', type: 'email', defaultValue: 'arjun@tisb', error: 'Enter a full email address, like name@tisb.org.' }),
+    h(Field, { label: 'Category', as: 'select', options: ['Seniors (grades 9–12)', 'Juniors (grades 6–8)'] }),
+    h(Field, { label: 'Idea in one line', placeholder: 'An app that maps campus waste bins' })));
+</script>

@@ -1,0 +1,88 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-24T13:04:00Z"
+ },
+ "title": "TISB Hacks 2027 Landing Templates",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "templates",
+   "name": "Landing templates"
+  },
+  {
+   "id": "circuit",
+   "name": "Circuit concept"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Landing page",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HeroIdeas.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 1256,
+   "title": "Hero ideas"
+  },
+  "SignOptions.dc.html": {
+   "x": 0,
+   "y": 1376,
+   "w": 1280,
+   "h": 1080,
+   "title": "Sign options"
+  },
+  "Sign.dc.html": {
+   "x": 1360,
+   "y": 1376,
+   "w": 620,
+   "h": 160,
+   "title": "Sign"
+  },
+  "CircuitConcept.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Circuit board landing (concept)",
+   "page": "circuit",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HeroIdeas.dc.html",
+  "SignOptions.dc.html",
+  "Sign.dc.html",
+  "CircuitConcept.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "x": 0,
+   "y": -300,
+   "text": "TISB Hacks 2027 — landing templates",
+   "kind": "title1",
+   "maxW": 2640
+  }
+ },
+ "designSystems": [
+  {
+   "title": "TISB Hacks 2027 Website",
+   "namespace": "tisbhacks2027website_f901a2",
+   "artifact": "https://claude.ai/code/artifact/860c4ee3-a061-431f-9e86-ac88fce3b8b4",
+   "version": "1795525309-c3f5",
+   "copiedAt": "2026-11-24T13:04:00Z"
+  }
+ ]
+}

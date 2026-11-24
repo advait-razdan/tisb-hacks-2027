@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TISB Hacks 2027 — landing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/tokens.css">
+</head>
+<body>
+<x-dc>
+<!-- @template name="Landing page" description="TISB Hacks 2027 landing page — circuit-board hero (WIP)" -->
+<helmet><style>html,body{margin:0;background:#0b1526}
+@keyframes cc-flow{to{stroke-dashoffset:-60}}
+.cc-flow{animation:cc-flow 1.4s linear infinite}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,24px)}}
+.st{animation:tw 3s ease-in-out infinite alternate}
+.sky{animation:drift 90s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.cc-flow,.st,.sky{animation:none}}</style></helmet>
+<div style="position:fixed;inset:0;pointer-events:none;z-index:0">{{ stars }}</div>
+<section ref="{{ heroRef }}" data-screen-label="Hero" style="position:relative;height:800vh;z-index:1">
+<div style="position:sticky;top:0;height:100vh;overflow:hidden">
+<div style="position:absolute;inset:0;perspective:2000px;perspective-origin:50% 30%">
+<div style="position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d;transform:{{ fitT }}">
+<div style="position:absolute;left:-1400px;top:-1300px;width:2800px;height:2600px;transform-style:preserve-3d;transform-origin:50% 50%;transform:{{ camT }}">
+<div style="position:absolute;left:0;top:0;width:2800px;height:2600px;transform-style:preserve-3d">
+<div style="position:absolute;left:-3600px;top:-3700px;width:10000px;height:10000px;transform:translateZ(-1150px);background-color:#111b31;background-image:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(11,21,38,0) 35%,#0b1526 100%),linear-gradient(rgba(88,171,246,0.14) 2px,transparent 2px),linear-gradient(90deg,rgba(88,171,246,0.14) 2px,transparent 2px);background-size:100% 100%,200px 200px,200px 200px;opacity:{{ matOp }}"></div>
+<div style="position:absolute;left:-300px;top:-300px;width:3400px;height:3200px;border-radius:300px;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0.6),rgba(0,0,0,0) 70%);transform:translateZ(-1149px);opacity:{{ matOp }}"></div>
+<div style="position:absolute;left:0;top:0;width:2800px;height:2600px;border-radius:32px;background:#0f1a30;box-shadow:inset 0 0 0 2px #1a2a47;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:32px;top:2600px;width:2736px;height:16px;background:#0a1324;transform-origin:top;transform:rotateX(-90deg);opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:2800px;top:32px;width:16px;height:2536px;background:#08101f;transform-origin:left;transform:rotateY(90deg);opacity:{{ boardOp }}"></div>
+
+<sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="0">
+<svg width="{{ tile.w }}" height="{{ tile.h }}" viewBox="{{ tile.vb }}" aria-hidden="true" style="position:absolute;left:{{ tile.x }}px;top:{{ tile.y }}px;overflow:hidden;opacity:{{ tile.op }}">
+<sc-for list="{{ tile.holes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ v.r }}" fill="#0b1526" stroke="#24324d" stroke-width="{{ v.sw }}"></circle></sc-for>
+<sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="#1b2944" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
+<sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="#58abf6" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{{ l.dash }}" opacity="{{ l.op }}"></path></sc-for>
+<sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path class="cc-flow" d="{{ l.d }}" fill="none" stroke="#e9f4ff" stroke-width="{{ l.fw }}" stroke-linecap="round" stroke-dasharray="8 52" opacity="{{ l.flowOp }}"></path></sc-for>
+<sc-for list="{{ tile.pins }}" as="pn" hint-placeholder-count="0"><rect x="{{ pn.x }}" y="{{ pn.y }}" width="{{ pn.w }}" height="{{ pn.h }}" rx="1.5" fill="{{ pn.fill }}"></rect></sc-for>
+<sc-for list="{{ tile.pads }}" as="pd" hint-placeholder-count="0"><rect x="{{ pd.x }}" y="{{ pd.y }}" width="{{ pd.w }}" height="{{ pd.h }}" rx="6" fill="{{ pd.fill }}" stroke="{{ pd.stroke }}" stroke-width="2"></rect></sc-for>
+<sc-for list="{{ tile.heads }}" as="hd" hint-placeholder-count="0"><circle cx="{{ hd.x }}" cy="{{ hd.y }}" r="{{ hd.r }}" fill="#ffffff" opacity="0.95"></circle></sc-for>
+</svg>
+</sc-for>
+
+<sc-for list="{{ smd }}" as="s" hint-placeholder-count="0">
+<div style="position:absolute;left:{{ s.x }}px;top:{{ s.y }}px;width:{{ s.w }}px;height:{{ s.h }}px;transform-style:preserve-3d">
+<div style="position:absolute;left:0;top:0;width:{{ s.w }}px;height:{{ s.h }}px;border-radius:2px;background:{{ s.top }};transform:translateZ(7px);backface-visibility:hidden;opacity:{{ s.op }}"></div>
+<div style="position:absolute;left:0;top:{{ s.h }}px;width:{{ s.w }}px;height:7px;background:{{ s.south }};transform-origin:top;transform:translateZ(7px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
+<div style="position:absolute;left:{{ s.w }}px;top:0;width:7px;height:{{ s.h }}px;background:{{ s.east }};transform-origin:left;transform:translateZ(7px) rotateY(90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
+</div>
+</sc-for>
+<sc-for list="{{ parts }}" as="c" hint-placeholder-count="0">
+<div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.d }}px;transform-style:preserve-3d">
+<div style="position:absolute;left:0;top:0;width:{{ c.w }}px;height:{{ c.d }}px;border-radius:{{ c.r }}px;background:{{ c.top }};box-shadow:inset 0 0 0 2px {{ c.rim }};transform:translateZ({{ c.h }}px);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:{{ c.r }}px;top:{{ c.d }}px;width:{{ c.wi }}px;height:{{ c.h }}px;background:{{ c.south }};transform-origin:top;transform:translateZ({{ c.h }}px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:{{ c.w }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:left;transform:translateZ({{ c.h }}px) rotateY(90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:-{{ c.h }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:right;transform:translateZ({{ c.h }}px) rotateY(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:{{ c.mx }}px;top:{{ c.my }}px;width:{{ c.mw }}px;height:{{ c.mh }}px;border-radius:{{ c.mr }}px;background:{{ c.mark }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }}"></div>
+</div>
+</sc-for>
+
+<div style="position:absolute;left:1640px;top:1100px;width:400px;height:400px;transform-style:preserve-3d">
+<div style="position:absolute;left:0;top:0;width:400px;height:400px;border-radius:12px;background:{{ chip.top }};box-shadow:inset 0 0 0 2px {{ chip.rim }};transform:translateZ(34px);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:12px;top:400px;width:376px;height:34px;background:{{ chip.south }};transform-origin:top;transform:translateZ(34px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:400px;top:12px;width:34px;height:376px;background:{{ chip.east }};transform-origin:left;transform:translateZ(34px) rotateY(90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:-34px;top:12px;width:34px;height:376px;background:{{ chip.east }};transform-origin:right;transform:translateZ(34px) rotateY(-90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:0;top:0;width:400px;height:400px;box-sizing:border-box;padding:40px 38px;display:flex;flex-direction:column;gap:16px;transform:translateZ(35px);opacity:{{ boardOp }}">
+<div style="width:18px;height:18px;border-radius:999px;background:{{ chip.dot }};margin-bottom:auto"></div>
+<div style="font-family:Unbounded, 'Chakra Petch', system-ui, sans-serif;font-weight:700;font-size:66px;line-height:62px;letter-spacing:-0.02em;color:{{ chip.ink }};text-shadow:{{ chip.halo }}">TISB<br>HACKS</div>
+<div style="font-family:'JetBrains Mono', ui-monospace, monospace;font-size:16px;line-height:20px;letter-spacing:0.08em;color:{{ chip.sub }};margin-bottom:auto">th-2027 · bangalore</div>
+</div>
+</div>
+
+</div>
+<div style="position:absolute;left:2040px;top:1255px;width:760px;height:90px;transform-style:preserve-3d">
+<div style="position:absolute;left:0;top:0px;width:760px;height:22px;background:#0d1830;border-radius:11px;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform:translateZ(-12px)"></div>
+<div style="position:absolute;left:0;top:0px;width:760px;height:12px;background:#24324d;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:22px;width:760px;height:12px;background:#1a2a47;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:34px;width:760px;height:22px;background:#0d1830;border-radius:11px;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform:translateZ(-12px)"></div>
+<div style="position:absolute;left:0;top:34px;width:760px;height:12px;background:#24324d;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:56px;width:760px;height:12px;background:#1a2a47;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:68px;width:760px;height:22px;background:#0d1830;border-radius:11px;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform:translateZ(-12px)"></div>
+<div style="position:absolute;left:0;top:68px;width:760px;height:12px;background:#24324d;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:90px;width:760px;height:12px;background:#1a2a47;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:0;width:760px;height:90px;transform:{{ rearT }}">
+<svg width="760" height="90" style="display:block;overflow:visible;filter:{{ glowF }}"><rect x="0" y="3" height="16" rx="8" width="{{ fillW }}" fill="#58abf6"></rect><rect x="0" y="37" height="16" rx="8" width="{{ fillW }}" fill="#58abf6"></rect><rect x="0" y="71" height="16" rx="8" width="{{ fillW }}" fill="#58abf6"></rect><rect x="{{ neckX }}" y="{{ neckY0 }}" height="{{ neckH }}" rx="2" width="{{ neckW }}" fill="#8cc6ff"></rect><rect x="{{ neckX }}" y="{{ neckY1 }}" height="{{ neckH }}" rx="2" width="{{ neckW }}" fill="#8cc6ff"></rect><rect x="{{ neckX }}" y="{{ neckY2 }}" height="{{ neckH }}" rx="2" width="{{ neckW }}" fill="#8cc6ff"></rect><g opacity="{{ pulseOp }}"><rect x="{{ pulseX }}" y="3" height="16" rx="8" width="70" fill="#bfe0ff"></rect><rect x="{{ pulseX }}" y="37" height="16" rx="8" width="70" fill="#bfe0ff"></rect><rect x="{{ pulseX }}" y="71" height="16" rx="8" width="70" fill="#bfe0ff"></rect><circle cx="{{ pulseX }}" cy="11" r="6" fill="#ffffff"></circle><circle cx="{{ pulseX }}" cy="45" r="6" fill="#ffffff"></circle><circle cx="{{ pulseX }}" cy="79" r="6" fill="#ffffff"></circle></g></svg>
+</div>
+<div data-keep="1" style="position:absolute;left:760px;top:0;width:2400px;height:90px;transform-origin:0 0;transform:translateZ(1px) rotateY(90deg)">
+<svg ref="{{ hangRef }}" width="2400" height="90" style="display:block;overflow:visible;filter:drop-shadow(0 0 6px #58abf6);opacity:{{ hangOp }}"><rect x="{{ hangX }}" y="{{ y0 }}" height="16" rx="8" width="{{ hangW }}" fill="#58abf6"></rect><rect x="{{ hangX }}" y="37" height="16" rx="8" width="{{ hangW }}" fill="#58abf6"></rect><rect x="{{ hangX }}" y="{{ y2 }}" height="16" rx="8" width="{{ hangW }}" fill="#58abf6"></rect><g opacity="{{ chargeOp }}" style="filter:drop-shadow(0 0 4px #ffffff)"><circle cx="{{ cA }}" cy="{{ cy0 }}" r="4" fill="#ffffff"></circle><circle cx="{{ cB }}" cy="{{ cy0 }}" r="4" fill="#ffffff"></circle><circle cx="{{ cA }}" cy="45" r="4" fill="#ffffff"></circle><circle cx="{{ cB }}" cy="45" r="4" fill="#ffffff"></circle><circle cx="{{ cA }}" cy="{{ cy2 }}" r="4" fill="#ffffff"></circle><circle cx="{{ cB }}" cy="{{ cy2 }}" r="4" fill="#ffffff"></circle></g></svg>
+<div ref="{{ edgeRef }}" style="position:absolute;left:0;top:45px;width:1px;height:1px"></div>
+<div ref="{{ markRef }}" style="position:absolute;left:{{ anchorLeft }};top:45px;width:1px;height:1px"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ref="{{ glowRef }}" style="opacity:{{ glowOp }};position:absolute;left:-10%;right:-10%;bottom:-36vh;height:90vh;background:radial-gradient(ellipse at 35% 100%,#58abf62d,transparent 60%),radial-gradient(ellipse at 70% 100%,#7a6bb836,transparent 62%);pointer-events:none;mix-blend-mode:screen"></div>
+<div style="position:absolute;left:5%;bottom:575px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.85;pointer-events:none"></div>
+<div style="position:absolute;left:10%;bottom:545px;width:3px;height:3px;border-radius:50%;background:#c9bfe8;opacity:.75;pointer-events:none"></div>
+<div style="position:absolute;left:15.5%;bottom:590px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.9;pointer-events:none"></div>
+
+</div>
+</section>
+<section data-screen-label="Info" style="position:relative;z-index:1;padding:18vh 0 50vh;display:flex;flex-direction:column;align-items:center;gap:48px">
+<div ref="{{ box0Ref }}" style="width:min(720px,84vw);height:320px;border:1px solid #1a2a47;border-radius:12px;background:#0d1830"></div>
+<div ref="{{ box1Ref }}" style="width:min(720px,84vw);height:320px;border:1px solid #1a2a47;border-radius:12px;background:#0d1830"></div>
+</section>
+<div style="position:fixed;inset:0;pointer-events:none;z-index:5"><svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:{{ flatDisp }};filter:drop-shadow(0 0 6px #58abf6)"><g transform="{{ flatT }}"><g opacity="{{ barsOp }}"><rect x="{{ f0x }}" y="{{ f0y }}" width="{{ f0w }}" height="{{ f0h }}" rx="{{ f0r }}" fill="#58abf6"></rect><rect x="{{ f1x }}" y="{{ f1y }}" width="{{ f1w }}" height="{{ f1h }}" rx="{{ f1r }}" fill="#58abf6"></rect><rect x="{{ f2x }}" y="{{ f2y }}" width="{{ f2w }}" height="{{ f2h }}" rx="{{ f2r }}" fill="#58abf6"></rect><circle cx="{{ f0cx }}" cy="{{ f0ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f0cx }}" cy="{{ f0by }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f1cx }}" cy="{{ f1ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f1cx }}" cy="{{ f1by }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f2cx }}" cy="{{ f2ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f2cx }}" cy="{{ f2by }}" r="{{ padR }}" fill="#58abf6"></circle><g opacity="{{ dotOp }}" style="filter:drop-shadow(0 0 4px #ffffff)"><circle cx="{{ f0cx }}" cy="{{ f0ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f0cx }}" cy="{{ f0by }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f1cx }}" cy="{{ f1ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f1cx }}" cy="{{ f1by }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f2cx }}" cy="{{ f2ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f2cx }}" cy="{{ f2by }}" r="{{ dotR }}" fill="#ffffff"></circle></g></g><g opacity="{{ logoOp }}"><path d="{{ d0 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{ d1 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{ d2 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="{{ p0ax }}" cy="{{ p0ay }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p0bx }}" cy="{{ p0by }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p1ax }}" cy="{{ p1ay }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p1bx }}" cy="{{ p1by }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p2ax }}" cy="{{ p2ay }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p2bx }}" cy="{{ p2by }}" r="{{ lpr }}" fill="#58abf6"></circle><path d="{{ dTri }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round" opacity="{{ triOp }}" transform="{{ triT }}"></path><text x="{{ txL }}" y="{{ txY }}" text-anchor="end" fill="#f4fbff" opacity="{{ wordOp }}" style="font-family:Unbounded,'Chakra Petch',system-ui,sans-serif;font-weight:700;letter-spacing:.02em;text-shadow:0 0 12px #8cc8ff" font-size="{{ txS }}">TISB</text><text x="{{ txR }}" y="{{ txY }}" text-anchor="start" fill="#f4fbff" opacity="{{ wordOp }}" style="font-family:Unbounded,'Chakra Petch',system-ui,sans-serif;font-weight:700;letter-spacing:.02em;text-shadow:0 0 12px #8cc8ff" font-size="{{ txS }}">Hacks</text></g></g></svg></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const LT = 2400, OX = -100, OY = -474, UX = 0.616, UY = 0.788;
+const proj = (x, y) => ((x - OX) * UX + (y - OY) * UY) / LT;
+const CL = (x, y) => proj(300 + 0.95 * (x - 300) + -60, 630 + 0.95 * (y - 630) + 230);
+const TL = (x, y) => proj(400 + 1.2 * (x - 400) - 70, -372 + 1.2 * (y + 372) - 90);
+const TR = (x, y) => proj(x - 240, y - 34);
+const WIN = {
+  w0: TR(1014, 568) + 0.000,
+  w1: TR(1014, 568) + 0.020,
+  w2: TR(1014, 568) + 0.040,
+  w3: TR(1110, 580) + 0.000,
+  w4: TR(1110, 580) + 0.020,
+  w5: TR(1110, 580) + 0.040,
+  w6: TR(1242, 580) + 0.000,
+  w7: TR(1242, 580) + 0.020,
+  w8: TR(1242, 580) + 0.040,
+  w9: TR(1382, 674) + 0.000,
+  w10: TR(1382, 674) + 0.020,
+  w19: TL(216, -348) + 0.000,
+  w20: TL(216, -348) + 0.020,
+  w21: TL(318, -348) + 0.000,
+  w22: TL(318, -348) + 0.020,
+  w23: TL(444, -300) + 0.000,
+  w24: TL(444, -300) + 0.020,
+  w25: TL(444, -300) + 0.040,
+  w26: TL(582, -276) + 0.000,
+  w27: TL(582, -276) + 0.020,
+  w100: CL(152, 606) + 0.000,
+  w101: CL(152, 606) + 0.020,
+  w102: CL(266, 606) + 0.000,
+  w103: CL(266, 606) + 0.020,
+  w104: CL(374, 810) + 0.000,
+  w105: CL(374, 810) + 0.006,
+  w106: CL(374, 810) + 0.012,
+  w107: CL(374, 810) + 0.018,
+  w110: CL(396, 632) + 0.000,
+  w111: CL(396, 632) + 0.002,
+  w112: CL(396, 632) + 0.008,
+  w113: CL(396, 632) + 0.010,
+  w114: CL(396, 632) + 0.016,
+  w115: CL(396, 632) + 0.018,
+  w116: CL(396, 632) + 0.024,
+  w117: CL(396, 632) + 0.026,
+  w118: CL(396, 632) + 0.032,
+  w119: CL(396, 632) + 0.034
+};
+const RAW=[
+"M31.50 -144.50 L22.40 -144.35 L13.31 -144.08 L4.25 -143.69 L-4.79 -143.17 L-13.80 -142.53 L-22.80 -141.77 L-31.77 -140.89 L-40.72 -139.88 L-49.65 -138.75 L-58.56 -137.49 L-67.45 -136.11 L-76.31 -134.61 L-85.16 -132.99 L-93.98 -131.24 L-102.78 -129.37 L-111.56 -127.38 L-120.31 -125.26 L-129.05 -123.02 L-137.76 -120.66 L-146.45 -118.17 L-155.12 -115.57 L-163.77 -112.83 Q-181.00 -107.00 -180.26 -92.39 L-179.94 -88.76 L-179.56 -85.15 L-179.13 -81.54 L-178.65 -77.95 L-178.11 -74.37 L-177.52 -70.80 L-176.87 -67.24 L-176.17 -63.69 L-175.41 -60.16 L-174.60 -56.63 L-173.74 -53.12 L-172.82 -49.62 L-171.84 -46.13 L-170.81 -42.65 L-169.73 -39.18 L-168.59 -35.72 L-167.40 -32.27 L-166.16 -28.84 Q-163.50 -22.00 -159.33 -21.17 L-157.25 -20.75 L-155.17 -20.33 L-153.08 -19.92 L-151.00 -19.50 L-148.92 -19.08 L-146.83 -18.67 L-144.75 -18.25 L-142.67 -17.83 L-140.58 -17.42 L-138.50 -17.00 L-136.42 -16.58 L-134.33 -16.17 L-132.25 -15.75 L-130.17 -15.33 L-128.08 -14.92 L-126.00 -14.50 L-123.92 -14.08 L-121.83 -13.67 L-119.75 -13.25 L-117.67 -12.83 Q-113.50 -12.00 -110.15 -4.12 L-106.67 3.67 L-103.07 11.38 L-99.35 18.99 L-95.50 26.52 L-91.52 33.97 L-87.42 41.32 L-83.19 48.59 L-78.84 55.77 L-74.36 62.87 L-69.75 69.87 L-65.02 76.79 L-60.17 83.62 L-55.19 90.37 L-50.09 97.02 L-44.86 103.59 L-39.50 110.07 L-34.02 116.47 L-28.41 122.77 L-22.68 128.99 L-16.82 135.13 L-10.84 141.17 L-4.73 147.13 L1.50 153.00",
+"M109.39 99.53 L113.82 91.57 L118.12 83.57 L122.31 75.53 L126.39 67.44 L130.34 59.31 L134.18 51.14 L137.90 42.93 L141.50 34.67 L144.98 26.37 L148.35 18.03 L151.60 9.64 L154.74 1.22 L157.75 -7.25 L160.65 -15.77 L163.43 -24.32 L166.09 -32.92 L168.64 -41.56 L171.06 -50.25 L173.37 -58.97 L175.57 -67.74 L177.64 -76.56 L179.60 -85.41 Q183.16 -103.25 170.14 -109.92 L166.84 -111.45 L163.52 -112.93 L160.18 -114.36 L156.83 -115.74 L153.46 -117.06 L150.07 -118.33 L146.67 -119.55 L143.24 -120.72 L139.80 -121.83 L136.35 -122.89 L132.87 -123.90 L129.38 -124.85 L125.87 -125.76 L122.34 -126.61 L118.79 -127.40 L115.23 -128.15 L111.65 -128.84 L108.05 -129.48 Q100.80 -130.60 98.00 -127.40 L96.60 -125.81 L95.19 -124.21 L93.79 -122.62 L92.39 -121.02 L90.98 -119.42 L89.58 -117.83 L88.18 -116.23 L86.78 -114.64 L85.37 -113.04 L83.97 -111.44 L82.57 -109.85 L81.17 -108.25 L79.76 -106.66 L78.36 -105.06 L76.96 -103.47 L75.56 -101.87 L74.15 -100.27 L72.75 -98.68 L71.35 -97.08 L69.95 -95.49 Q67.14 -92.29 58.64 -93.33 L50.16 -94.22 L41.68 -94.95 L33.22 -95.53 L24.78 -95.96 L16.34 -96.24 L7.92 -96.37 L-0.49 -96.34 L-8.88 -96.16 L-17.26 -95.83 L-25.63 -95.34 L-33.99 -94.71 L-42.33 -93.92 L-50.66 -92.98 L-58.98 -91.89 L-67.28 -90.64 L-75.58 -89.24 L-83.85 -87.69 L-92.12 -85.99 L-100.37 -84.14 L-108.61 -82.13 L-116.84 -79.97 L-125.05 -77.66 L-133.25 -75.20",
+"M-140.89 44.97 L-136.21 52.78 L-131.44 60.51 L-126.57 68.16 L-121.60 75.73 L-116.54 83.22 L-111.38 90.63 L-106.13 97.96 L-100.78 105.21 L-95.33 112.37 L-89.79 119.46 L-84.15 126.47 L-78.42 133.40 L-72.59 140.24 L-66.67 147.01 L-60.65 153.69 L-54.53 160.30 L-48.32 166.83 L-42.02 173.27 L-35.61 179.63 L-29.12 185.92 L-22.52 192.12 L-15.83 198.25 Q-2.16 210.25 10.12 202.30 L13.10 200.21 L16.04 198.08 L18.95 195.91 L21.82 193.69 L24.65 191.43 L27.44 189.13 L30.20 186.79 L32.92 184.41 L35.61 181.99 L38.26 179.52 L40.87 177.02 L43.44 174.47 L45.98 171.88 L48.47 169.25 L50.94 166.58 L53.36 163.87 L55.75 161.11 L58.10 158.31 Q62.70 152.60 61.34 148.57 L60.65 146.56 L59.97 144.54 L59.29 142.53 L58.61 140.52 L57.93 138.51 L57.25 136.49 L56.57 134.48 L55.89 132.47 L55.21 130.46 L54.53 128.44 L53.85 126.43 L53.17 124.42 L52.49 122.41 L51.80 120.39 L51.12 118.38 L50.44 116.37 L49.76 114.36 L49.08 112.34 L48.40 110.33 L47.72 108.32 Q46.36 104.29 51.51 97.45 L56.52 90.55 L61.39 83.58 L66.12 76.54 L70.72 69.44 L75.18 62.27 L79.49 55.04 L83.68 47.75 L87.72 40.39 L91.62 32.96 L95.39 25.47 L99.01 17.92 L102.50 10.30 L105.85 2.61 L109.07 -5.14 L112.14 -12.95 L115.08 -20.83 L117.87 -28.77 L120.53 -36.78 L123.05 -44.86 L125.43 -52.99 L127.68 -61.20 L129.78 -69.47 L131.75 -77.80",
+"M-7.84 82.86 L-11.69 77.25 L-15.49 71.61 L-19.25 65.94 L-22.95 60.25 L-26.61 54.53 L-30.21 48.78 L-33.77 43.00 L-37.29 37.19 L-40.75 31.36 L-44.17 25.50 L-47.54 19.61 L-50.85 13.69 L-54.13 7.75 L-57.35 1.78 L-60.53 -4.22 L-63.65 -10.25 L-66.73 -16.31 L-69.76 -22.39 L-72.75 -28.50 L-75.68 -34.64 Q-81.41 -47.00 -67.84 -48.22 L-61.05 -48.75 L-54.27 -49.22 L-47.49 -49.64 L-40.70 -50.00 L-33.92 -50.31 L-27.14 -50.56 L-20.35 -50.75 L-13.57 -50.89 L-6.78 -50.97 L-0.00 -51.00 L6.78 -50.97 L13.57 -50.89 L20.35 -50.75 L27.14 -50.56 L33.92 -50.31 L40.70 -50.00 L47.49 -49.64 L54.27 -49.22 L61.05 -48.75 L67.84 -48.22 Q81.41 -47.00 75.68 -34.64 L72.75 -28.50 L69.76 -22.39 L66.73 -16.31 L63.65 -10.25 L60.53 -4.22 L57.35 1.78 L54.13 7.75 L50.85 13.69 L47.54 19.61 L44.17 25.50 L40.75 31.36 L37.29 37.19 L33.77 43.00 L30.21 48.78 L26.61 54.53 L22.95 60.25 L19.25 65.94 L15.49 71.61 L11.69 77.25 L7.84 82.86 Q0.00 94.00 -7.84 82.86 Z"];
+function parsePath(d){const tok=d.match(/[MLQZ]|-?[\d.]+/g),pts=[];let i=0,cur=null;while(i<tok.length){const t=tok[i++];if(t==='M'||t==='L'){cur=[+tok[i++],+tok[i++]];pts.push(cur)}else if(t==='Q'){const c=[+tok[i++],+tok[i++]],e=[+tok[i++],+tok[i++]],s=cur;for(let k=1;k<=6;k++){const u=k/6;pts.push([(1-u)*(1-u)*s[0]+2*(1-u)*u*c[0]+u*u*e[0],(1-u)*(1-u)*s[1]+2*(1-u)*u*c[1]+u*u*e[1]])}cur=e}else if(t==='Z'){pts.push(pts[0])}}return pts}
+function resample(pts,n){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const tot=L[L.length-1],out=[];let j=0;for(let k=0;k<n;k++){const d=tot*k/(n-1);while(j<L.length-2&&L[j+1]<d)j++;const u=(d-L[j])/((L[j+1]-L[j])||1);out.push([pts[j][0]+(pts[j+1][0]-pts[j][0])*u,pts[j][1]+(pts[j+1][1]-pts[j][1])*u])}return out}
+const NP=90, TRC=RAW.slice(0,3).map(d=>{let p=resample(parsePath(d),NP);if(p[0][1]>p[NP-1][1])p=p.slice().reverse();return p}), TRI=resample(parsePath(RAW[3]),NP);
+const TRO=[0,1,2].sort((a,b)=>TRC[a].reduce((s,p)=>s+p[0],0)-TRC[b].reduce((s,p)=>s+p[0],0));
+const toD=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const clamp = v => Math.min(1, Math.max(0, v));
+
+const GEND = 560, EDGE = 760, L = 520, DROP = 420, TOT = L + DROP, KACC = 3, PULL = 60, QA = 0.42, QB = 0.5, QORB = QB, QHAND = 0.93;
+// Snap point: where the hung length reaches L on the waterfall curve.
+const QSNAP = QB + (QHAND - QB) * Math.pow(L / TOT, 1 / KACC), QC = QSNAP;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lin = (a, b, x) => clamp((x - a) / (b - a));
+const seg = (a, b, x) => ease(lin(a, b, x));
+const backOut = x => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// q = scroll progress over the whole hero. fill (0..QA) | run to the lip (QA..QB) | waterfall (QB..QHAND): the hung length follows u^KACC — slow start, momentum builds, rear snaps when the hung length passes L (QSNAP), the piece keeps falling to L+DROP with no pause | orbit+dim (QORB=QB..QHAND) | flat (QHAND..1)
+function geo(q, t) {
+  const p = Math.min(1, q / QA) * GEND / 3100;
+  // Rubber-band recoil at the lip: the hanging weight stretches the line thin at the edge; on release only the hung length L falls, the rest snaps back ~20px onto the track and settles while a bright pulse runs back along it.
+  const run = EDGE - GEND;
+  const over = q < QB ? 0 : TOT * Math.pow(lin(QB, QHAND, q), KACC);
+  const broke = over >= L, ten = 0, pull = 0;
+  const kr = lin(QSNAP, QSNAP + 0.1, q);
+  const head = q < QA ? p * 3100 : GEND + run * seg(QA, QB, q);
+  // On snap the rear recoils back ≤50px onto the track and settles flush again while a bright pulse runs back along it.
+  const rear = broke ? EDGE - Math.max(0, 50 * Math.sin(kr * 12)) * Math.exp(-3.5 * kr) : head;
+  const hangW = Math.min(over, L), hangX = Math.max(0, over - L);
+  const jx = 0, glowBlur = 6, popZ = 0;
+  const neckH = 16, neckW = 0;
+  const kp = lin(QSNAP, QSNAP + 0.07, q), pulseX = EDGE * (1 - kp);
+  const hung = over >= L, charge = hung ? seg(QSNAP + 0.02, QHAND, q) : 0, mid = hangX + hangW / 2;
+  return { p, rear, fragX: 0, fragW: 0, hangX, hangW, jx, glowBlur, popZ, neckX: EDGE - pull - 4, neckW, neckH, neckY0: 11 - neckH / 2, neckY1: 45 - neckH / 2, neckY2: 79 - neckH / 2, pulseX, pulseOp: broke && kp < 1 ? 1 - kp : 0, chargeOp: hung ? 1 : 0, cA: mid - charge * (hangW / 2 - 8), cB: mid + charge * (hangW / 2 - 8), padK: backOut(lin(QHAND, 1, q)), dotOp: 1 - lin(QHAND, 0.975, q), sp: charge * 30, burstU: 0, anchorX: hangX + hangW / 2, headX: head, k1: seg(0.42, 0.52, q), uo: seg(QORB, QHAND, q), hand: q >= QHAND, flatK: lin(QHAND, 1, q), sparkFade: 1 - lin(QA + 0.6 * (QB - QA), QB, q) };
+}
+
+const BW = 2800, BH = 2600, G = 16, TW = 3.5, C0 = 24;
+const CHIP = { x: 1640, y: 1100, w: 400, h: 400 };
+const CY = CHIP.y + CHIP.h / 2, CNY = CHIP.y - 22, CSY = CHIP.y + CHIP.h + 22, CWX = CHIP.x - 22;
+const DIR = { E: [1, 0], W: [-1, 0], N: [0, -1], S: [0, 1] };
+const left = (d) => [d[1], -d[0]];
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lseg = (a, b, v) => clamp01((v - a) / (b - a));
+const sm = (v) => v * v * (3 - 2 * v);
+const dirName = (d) => Object.keys(DIR).find(k => DIR[k] === d);
+
+function centre(from, dir, segs) {
+  const V = [from.slice()], D = [];
+  let d = DIR[dir], p = from.slice();
+  for (const s of segs) {
+    if (typeof s === 'string') { d = DIR[s]; continue; }
+    let len = s;
+    if (typeof s === 'object') len = d[0] ? (s.to - p[0]) * d[0] : (s.to - p[1]) * d[1];
+    p = [p[0] + d[0] * len, p[1] + d[1] * len];
+    V.push(p.slice()); D.push(d);
+  }
+  let len = 0;
+  for (let i = 1; i < V.length; i++) len += Math.abs(V[i][0] - V[i - 1][0]) + Math.abs(V[i][1] - V[i - 1][1]);
+  return { V, D, len };
+}
+
+function bundle(spec) {
+  const c = centre(spec.from, spec.dir, spec.segs), n = spec.n, gap = spec.gap || G, out = [];
+  for (let i = 0; i < n; i++) {
+    const off = ((n - 1) / 2 - i) * gap, P = [];
+    for (let j = 0; j < c.V.length; j++) {
+      let nx = 0, ny = 0, k = 0;
+      if (j > 0) { const l = left(c.D[j - 1]); nx += l[0]; ny += l[1]; k++; }
+      if (j < c.D.length) { const l = left(c.D[j]); if (!(j > 0 && c.D[j - 1] === c.D[j])) { nx += l[0]; ny += l[1]; } }
+      P.push([c.V[j][0] + off * nx, c.V[j][1] + off * ny]);
+    }
+    const pts = [P[0]];
+    for (let j = 1; j < P.length - 1; j++) {
+      const a = c.D[j - 1], b = c.D[j];
+      if (a === b) { pts.push(P[j]); continue; }
+      const lt = left(a), isLeft = b[0] === lt[0] && b[1] === lt[1];
+      const ch = Math.max(5, C0 + (isLeft ? -off : off) * 0.4142);
+      pts.push([P[j][0] - a[0] * ch, P[j][1] - a[1] * ch], [P[j][0] + b[0] * ch, P[j][1] + b[1] * ch]);
+    }
+    pts.push(P[P.length - 1]);
+    const cum = [0];
+    for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+    out.push({ pts, cum, len: cum[cum.length - 1], d0: spec.d0, w: spec.w || TW, off, end: P[P.length - 1] });
+  }
+  const b = { c, hw: (n - 1) / 2 * gap + (spec.w || TW) / 2, lines: out, spec, end: { pt: c.V[c.V.length - 1], dir: c.D[c.D.length - 1], dist: spec.d0 + c.len }, offs: out.map(o => o.off) };
+  return b;
+}
+
+function child(parent, idx, segs, extra) {
+  const offs = idx.map(i => parent.offs[i]), m = offs.reduce((a, b) => a + b, 0) / offs.length, l = left(parent.end.dir);
+  return bundle(Object.assign({ from: [parent.end.pt[0] + l[0] * m, parent.end.pt[1] + l[1] * m], dir: dirName(parent.end.dir), n: idx.length, gap: parent.spec.gap || G, d0: parent.end.dist, segs }, extra || {}));
+}
+
+function pointAt(line, s) {
+  const c = line.cum, p = line.pts;
+  if (s <= 0) return p[0];
+  for (let k = 1; k < c.length; k++) if (c[k] >= s) { const t = (s - c[k - 1]) / ((c[k] - c[k - 1]) || 1); return [p[k - 1][0] + (p[k][0] - p[k - 1][0]) * t, p[k - 1][1] + (p[k][1] - p[k - 1][1]) * t]; }
+  return p[p.length - 1];
+}
+
+function target(b, kind, w, d, h) {
+  const e = b.end, dir = dirName(e.dir), cx = e.pt[0], cy = e.pt[1], P = 14;
+  let x, y;
+  if (dir === 'E') { x = cx + P; y = cy - d / 2; } else if (dir === 'W') { x = cx - P - w; y = cy - d / 2; } else if (dir === 'N') { x = cx - w / 2; y = cy - P - d; } else { x = cx - w / 2; y = cy + P; }
+  return { kind, x, y, w, d, h, r: kind === 'can' ? 4 : 6, at: e.dist + 10, feed: b, side: dir };
+}
+
+function fromPart(t, side, n, segs) {
+  const P = 14, cx = t.x + t.w / 2, cy = t.y + t.d / 2;
+  const pt = side === 'E' ? [t.x + t.w + P, cy] : side === 'W' ? [t.x - P, cy] : side === 'N' ? [cx, t.y - P] : [cx, t.y + t.d + P];
+  return bundle({ from: pt, dir: side, n, d0: t.at + 40, segs, srcPart: t, srcSide: side });
+}
+
+function build() {
+  const B = [], T = [];
+  const main = bundle({ from: [170, CY - 60], dir: 'E', n: 3, gap: 60, w: 16, d0: 0, segs: [450] });
+  B.push(main);
+  const sp = (i, segs) => bundle({ from: main.lines[i].end, dir: 'E', n: 6, d0: main.end.dist + 30, segs });
+
+  const T1 = sp(0, [36, 'N', 300]);
+  const TX = child(T1, [0, 1], [70, 'W', 250, 'N', 150]);
+  const T2 = child(T1, [2, 3, 4, 5], [210, 'E', 400]);
+  const TA = child(T2, [0, 1], [40, 'N', 170, 'E', 260]);
+  const TB = child(T2, [2, 3], [{ to: 1740 }, 'S', { to: CNY }]);
+  B.push(T1, TX, T2, TA, TB);
+  const tTX = target(TX, 'mem', 120, 70, 14), tTA = target(TA, 'ic', 150, 110, 16);
+  T.push(tTX, tTA);
+
+  const M1 = sp(1, [120, 'S', 100, 'E', 220, 'N', 100, 'E', 200]);
+  const MA = child(M1, [0, 1], [50, 'N', 130, 'E', 150]);
+  const MB = child(M1, [2, 3, 4, 5], [{ to: CWX }]);
+  B.push(M1, MA, MB);
+  T.push(target(MA, 'ic', 110, 110, 12));
+
+  const B1 = sp(2, [36, 'S', 300]);
+  const BX = child(B1, [4, 5], [70, 'W', 250, 'S', 150]);
+  const B2 = child(B1, [0, 1, 2, 3], [210, 'E', 400]);
+  const BA = child(B2, [2, 3], [40, 'S', 170, 'E', 260]);
+  const BB = child(B2, [0, 1], [{ to: 1930 }, 'N', { to: CSY }]);
+  B.push(B1, BX, B2, BA, BB);
+  const tBX = target(BX, 'mem', 120, 70, 14), tBA = target(BA, 'ic', 150, 110, 16);
+  T.push(tBX, tBA);
+
+  const NB = fromPart(tTX, 'N', 4, [170, 'E', { to: 1840 }, 'S', { to: CNY }]);
+  const SB = fromPart(tBX, 'E', 4, [{ to: 560 }, 'S', 270, 'E', { to: 1990 }, 'N', { to: CSY }]);
+  const TH = fromPart(tTA, 'N', 6, [{ to: 124 }]);
+  const BH2 = fromPart(tBX, 'S', 6, [{ to: BH - 124 }]);
+  const TM = fromPart(tTA, 'E', 6, [{ to: 2150 }, 'S', 150]);
+  const BM = fromPart(tBA, 'E', 6, [{ to: 2150 }, 'N', 150]);
+  B.push(NB, SB, TH, BH2, TM, BM);
+  T.push(target(TH, 'hdr', 130, 40, 10), target(BH2, 'hdr', 130, 40, 10), target(TM, 'mem', 140, 76, 14), target(BM, 'mem', 140, 76, 14));
+
+  const chipAt = Math.max(TB.end.dist, BB.end.dist, MB.end.dist, NB.end.dist, SB.end.dist);
+  const EX = CHIP.x + CHIP.w + 22;
+  const E1 = bundle({ from: [EX, CY - 128], dir: 'E', n: 6, d0: chipAt + 30, segs: [70, 'N', 250, 'E', 300] });
+  const E2 = bundle({ from: [EX, CY + 128], dir: 'E', n: 6, d0: chipAt + 30, segs: [70, 'S', 250, 'E', 300] });
+  const E3 = child(E1, [0, 1, 2], [50, 'N', 160, 'E', 150]);
+  const E4 = child(E2, [3, 4, 5], [50, 'S', 160, 'E', 110]);
+  const E1b = child(E1, [3, 4, 5], [150]);
+  const E2b = child(E2, [0, 1, 2], [150]);
+  B.push(E1, E2, E3, E4, E1b, E2b);
+  const t1 = target(E1b, 'ic', 110, 90, 14), t2 = target(E2b, 'ic', 110, 90, 14);
+  T.push(target(E3, 'led', 40, 60, 12), target(E4, 'can', 160, 140, 22), t1, t2);
+  const R3 = fromPart(t1, 'N', 4, [60, 'W', 120, 'N', { to: 420 }]);
+  const R4 = fromPart(t2, 'S', 4, [60, 'W', 120, 'S', { to: BH - 420 }]);
+  B.push(R3, R4);
+  T.push(target(R3, 'mem', 120, 70, 14), target(R4, 'mem', 120, 70, 14));
+
+  const OUT = bundle({ from: [CHIP.x + CHIP.w, CY], dir: 'E', n: 3, gap: 34, w: 16, d0: 0, segs: [760] });
+
+  const lines = [];
+  B.forEach(b => b.lines.forEach(l => lines.push(l)));
+  let dMax = 0;
+  lines.forEach(l => { dMax = Math.max(dMax, l.d0 + l.len); });
+  T.forEach(t => { dMax = Math.max(dMax, t.at); });
+  return { lines, chipAt, dMax, main, OUT, targets: T, B };
+}
+
+const FIXED = [
+  { kind: 'conn', x: 40, y: 1120, w: 130, d: 360, h: 50, r: 8 },
+  { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
+  { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
+  { kind: 'ecap', x: 230, y: 1530, w: 84, d: 84, h: 64, r: 42 },
+  { kind: 'ecap', x: 340, y: 1530, w: 84, d: 84, h: 64, r: 42 },
+  { kind: 'ecap', x: 450, y: 1530, w: 84, d: 84, h: 64, r: 42 },
+  { kind: 'xtal', x: 2120, y: 1700, w: 110, d: 60, h: 20, r: 30 },
+  { kind: 'mem', x: 1000, y: 960, w: 150, d: 76, h: 14, r: 6 },
+  { kind: 'mem', x: 1000, y: 1560, w: 150, d: 76, h: 14, r: 6 },
+  { kind: 'ic', x: 1440, y: 760, w: 120, d: 120, h: 12, r: 6 },
+  { kind: 'ic', x: 1440, y: 1720, w: 120, d: 120, h: 12, r: 6 },
+  { kind: 'reg', x: 160, y: 300, w: 130, d: 90, h: 24, r: 6 },
+  { kind: 'reg', x: 160, y: 2210, w: 130, d: 90, h: 24, r: 6 },
+  { kind: 'ind', x: 2540, y: 1180, w: 110, d: 110, h: 40, r: 16 }
+];
+
+
+const PC = 0.902, SV = 6.4;
+let PQ0 = 0.6;
+class Component extends DCLogic {
+  state = { P: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null };
+  heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); box0Ref = React.createRef(); box1Ref = React.createRef(); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
+  onScroll = () => {
+    const el = this.heroRef.current; if (!el) return;
+    this.geo();
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight || 1, y = -r.top;
+    const Pp = clamp(y / (SV * vh)), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const fit = Math.min(window.innerWidth / 1500, window.innerHeight / 960);
+    const next = {};
+    if (Math.abs(Pp - this.state.P) > 0.0003 || Pp === 0 || Pp === 1) next.P = Pp;
+    if (q !== this.state.q) next.q = q;
+    if (q2 !== this.state.q2) next.q2 = q2;
+    if (fit !== this.state.fit) next.fit = fit;
+    if (q2 >= 1) { const bx = [this.box0Ref, this.box1Ref].map(rf => { const e = rf.current; if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx; }
+    if (q < QHAND && this.state.hand) next.hand = null;
+    if (Object.keys(next).length) this.setState(next);
+  };
+  onResize = () => { if (this.state.hand) this.setState({ hand: null }); this.onScroll(); };
+  sparks(k, p, x, fade) {
+    const E = React.createElement, t = this.state.t || 0;
+    if (p <= 0.005 || fade <= 0) return null;
+    const g = [], N = 16;
+    for (let i = 0; i < N; i++) {
+      const cyc = t * 2.4 + i / N + k * 0.37;
+      const ph = cyc % 1, seed = Math.floor(cyc) * 31 + i * 7 + k * 101;
+      const ang = -Math.PI / 2 + (-0.85 + hash(seed) * 1.7) * Math.PI / 2;
+      const sp = 30 + hash(seed + 1) * 80;
+      const vx = Math.cos(ang) * sp, vy0 = Math.sin(ang) * sp;
+      const oy = (hash(seed + 4) - 0.5) * 16, dx = vx * ph, dy = oy + vy0 * ph + ph * ph * 70;
+      const vy = vy0 + ph * 140, m = Math.hypot(vx, vy) || 1, tl = 4 + hash(seed + 2) * 8;
+      g.push(E('line', { key: i, x1: dx, y1: dy, x2: dx - vx / m * tl, y2: dy - vy / m * tl, stroke: hash(seed + 3) > 0.5 ? '#ffffff' : '#9fd0ff', strokeWidth: 2, strokeLinecap: 'round', opacity: 1 - ph }));
+    }
+    return E('g', { transform: 'translate(' + x + ' 220)', opacity: fade }, g);
+  }
+  burst(k, u) {
+    if (u <= 0 || u >= 1) return null;
+    const E = React.createElement, g = [], N = 26;
+    for (let i = 0; i < N; i++) {
+      const sd = i * 7 + k * 101 + 999;
+      const ang = Math.PI + hash(sd) * 1.75;
+      const sp = 70 + hash(sd + 1) * 170, ph = Math.min(1, u * (0.8 + hash(sd + 2) * 0.7));
+      const vx = Math.cos(ang) * sp, vy0 = Math.sin(ang) * sp;
+      const dx = vx * ph, dy = vy0 * ph + ph * ph * 110, vy = vy0 + ph * 220, m = Math.hypot(vx, vy) || 1, tl = 6 + hash(sd + 3) * 12;
+      g.push(E('line', { key: i, x1: dx, y1: dy, x2: dx - vx / m * tl, y2: dy - vy / m * tl, stroke: hash(sd + 4) > 0.5 ? '#ffffff' : '#9fd0ff', strokeWidth: 2.2, strokeLinecap: 'round', opacity: 1 - ph }));
+    }
+    g.push(E('circle', { key: 'f', r: 4 + 22 * (1 - u), fill: '#ffffff', opacity: Math.pow(1 - u, 2), style: { filter: 'drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #58abf6)' } }));
+    return E('g', { transform: 'translate(' + (GEND - L) + ' 220)' }, g);
+  }
+  frame(k, g, p) { return React.createElement('g', null, g.sparkFade > 0 ? this.sparks(k, p, g.headX, g.sparkFade) : null, this.burst(k, g.burstU)); }
+  componentDidMount() { window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); }
+  componentDidUpdate() {
+    const g = this.g;
+    if (g && g.hand && !this.state.hand && this.hangRef.current) {
+      const hs = Array.from(this.hangRef.current.querySelectorAll('rect')).map(e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
+      if (hs.length === 3 && hs[0].h > 0) this.setState({ hand: hs });
+    }
+  }
+  geo() {
+    if (this.G) return this.G;
+    const g = build();
+    const segsAll = [];
+    g.lines.forEach(l => { for (let k = 1; k < l.pts.length; k++) segsAll.push({ a: l.pts[k - 1], b: l.pts[k], l, k, pad: l.w / 2 + 10 }); });
+    g.OUT.lines.forEach(l => segsAll.push({ a: l.pts[0], b: l.pts[1], l: null, pad: 22 }));
+    const near = (x, y, w, h, extra) => segsAll.some(s => { const p = s.pad + (extra || 0); return x < Math.max(s.a[0], s.b[0]) + p && x + w > Math.min(s.a[0], s.b[0]) - p && y < Math.max(s.a[1], s.b[1]) + p && y + h > Math.min(s.a[1], s.b[1]) - p; });
+    const arrive = (cx, cy, R) => {
+      let best = Infinity, hit = null;
+      segsAll.forEach(s => {
+        if (!s.l) return;
+        const dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], L2 = dx * dx + dy * dy || 1;
+        const t = clamp01(((cx - s.a[0]) * dx + (cy - s.a[1]) * dy) / L2);
+        const px = s.a[0] + dx * t, py = s.a[1] + dy * t, dist = Math.hypot(cx - px, cy - py);
+        if (dist > R) return;
+        const at = s.l.d0 + s.l.cum[s.k - 1] + t * Math.sqrt(L2);
+        if (at < best) { best = at; hit = { px, py, dist, horiz: Math.abs(dy) < 0.5, l: s.l, at }; }
+      });
+      return hit;
+    };
+    const parts = [];
+    const boxes = [{ x: CHIP.x - 40, y: CHIP.y - 40, w: CHIP.w + 80, h: CHIP.h + 80 }];
+    const free = (x, y, w, h, m) => !boxes.some(b => x < b.x + b.w + m && x + w > b.x - m && y < b.y + b.h + m && y + h > b.y - m);
+    const pins = [];
+    const addPart = (c) => {
+      const h = arrive(c.x + c.w / 2, c.y + c.d / 2, 900);
+      if (c.at == null) c.at = h ? h.at + 30 : g.chipAt * 0.5;
+      parts.push(c); boxes.push({ x: c.x - 12, y: c.y - 12, w: c.w + 24, h: c.d + 24 });
+    };
+    g.targets.forEach(addPart);
+    FIXED.forEach(c => { if (free(c.x, c.y, c.w, c.d, 6) && !near(c.x, c.y, c.w, c.d, 0)) addPart(Object.assign({}, c)); });
+    const pinRow = (c, side, lines) => {
+      const ends = (lines || []).map(l => side === 'E' || side === 'W' ? l.end[1] : l.end[0]);
+      const span = side === 'E' || side === 'W' ? [c.y, c.d] : [c.x, c.w];
+      for (let v = span[0] + 12; v <= span[0] + span[1] - 12; v += 16) {
+        if (ends.some(e => Math.abs(e - v) < 9)) continue;
+        if (side === 'N') pins.push({ x: v - 3, y: c.y - 10, w: 6, h: 10, at: c.at });
+        if (side === 'S') pins.push({ x: v - 3, y: c.y + c.d, w: 6, h: 10, at: c.at });
+        if (side === 'W') pins.push({ x: c.x - 10, y: v - 3, w: 10, h: 6, at: c.at });
+        if (side === 'E') pins.push({ x: c.x + c.w, y: v - 3, w: 10, h: 6, at: c.at });
+      }
+      (lines || []).forEach(l => {
+        const e = l.end, at = l.d0 + l.len;
+        if (side === 'W') pins.push({ x: e[0], y: e[1] - 3, w: c.x - e[0], h: 6, at });
+        if (side === 'E') pins.push({ x: c.x + c.w, y: e[1] - 3, w: e[0] - c.x - c.w, h: 6, at });
+        if (side === 'N') pins.push({ x: e[0] - 3, y: e[1], w: 6, h: c.y - e[1], at });
+        if (side === 'S') pins.push({ x: e[0] - 3, y: c.y + c.d, w: 6, h: e[1] - c.y - c.d, at });
+      });
+    };
+    const opp = { E: 'W', W: 'E', N: 'S', S: 'N' };
+    parts.forEach(c => {
+      if (c.kind !== 'ic' && c.kind !== 'mem') return;
+      ['N', 'S', 'E', 'W'].forEach(sd => { if (c.kind === 'mem' && (sd === 'E' || sd === 'W') && c.side !== opp[sd] && c.side !== sd) return; pinRow(c, sd, c.feed && opp[c.side] === sd ? c.feed.lines : null); });
+    });
+    const chipFeeds = { N: [], S: [], W: [], E: [] };
+    g.lines.forEach(l => {
+      const e = l.end;
+      if (Math.abs(e[1] - (CHIP.y - 22)) < 3 && e[0] > CHIP.x && e[0] < CHIP.x + CHIP.w) chipFeeds.N.push(l);
+      if (Math.abs(e[1] - (CHIP.y + CHIP.h + 22)) < 3 && e[0] > CHIP.x && e[0] < CHIP.x + CHIP.w) chipFeeds.S.push(l);
+      if (Math.abs(e[0] - (CHIP.x - 22)) < 3) chipFeeds.W.push(l);
+    });
+    const cc = { x: CHIP.x, y: CHIP.y, w: CHIP.w, d: CHIP.h, at: g.chipAt };
+    ['N', 'S', 'W', 'E'].forEach(sd => {
+      const ends = chipFeeds[sd].map(l => sd === 'W' || sd === 'E' ? l.end[1] : l.end[0]);
+      const outY = sd === 'E' ? [CY - 34, CY, CY + 34] : [];
+      for (let v = (sd === 'W' || sd === 'E' ? CHIP.y : CHIP.x) + 14; v <= (sd === 'W' || sd === 'E' ? CHIP.y + CHIP.h : CHIP.x + CHIP.w) - 14; v += 16) {
+        if (ends.some(e => Math.abs(e - v) < 9) || outY.some(o => Math.abs(o - v) < 18)) continue;
+        if (sd === 'N') pins.push({ x: v - 3, y: CHIP.y - 22, w: 6, h: 22, at: g.chipAt });
+        if (sd === 'S') pins.push({ x: v - 3, y: CHIP.y + CHIP.h, w: 6, h: 22, at: g.chipAt });
+        if (sd === 'W') pins.push({ x: CHIP.x - 22, y: v - 3, w: 22, h: 6, at: g.chipAt });
+        if (sd === 'E') pins.push({ x: CHIP.x + CHIP.w, y: v - 3, w: 22, h: 6, at: g.chipAt });
+      }
+      chipFeeds[sd].forEach(l => { const e = l.end, at = l.d0 + l.len; if (sd === 'N') pins.push({ x: e[0] - 3, y: e[1], w: 6, h: 22, at }); if (sd === 'S') pins.push({ x: e[0] - 3, y: e[1] - 22, w: 6, h: 22, at }); if (sd === 'W') pins.push({ x: e[0], y: e[1] - 3, w: 22, h: 6, at }); });
+    });
+    const smd = [], stubs = [];
+    const chipC = [CHIP.x + CHIP.w / 2, CHIP.y + CHIP.h / 2];
+    const place = (x, y, rot, kind, stubR) => {
+      const w = rot ? 14 : 30, h = rot ? 30 : 14;
+      x = Math.round(x - w / 2); y = Math.round(y - h / 2);
+      if (x < 60 || y < 60 || x + w > BW - 60 || y + h > BH - 60) return false;
+      if (!free(x, y, w, h, 5) || near(x, y, w, h, 2)) return false;
+      const hit = arrive(x + w / 2, y + h / 2, 160);
+      const at = hit ? hit.at + 20 + hit.dist * 0.4 : g.chipAt + 60 + Math.hypot(x - chipC[0], y - chipC[1]) * 0.35;
+      boxes.push({ x: x - 3, y: y - 3, w: w + 6, h: h + 6 });
+      smd.push({ x, y, w, h, rot, kind, at });
+      if (hit && hit.dist < (stubR || 70)) {
+        const cx = x + w / 2, cy = y + h / 2;
+        const p0 = hit.horiz ? [cx, cy > hit.py ? y : y + h] : [cx > hit.px ? x : x + w, cy];
+        const p1 = hit.horiz ? [cx, hit.py] : [hit.px, cy];
+        const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+        if (len > 4) stubs.push({ pts: [p1, p0], cum: [0, len], len, d0: hit.at, w: 2.5, off: 0, end: p0 });
+      }
+      return true;
+    };
+    let n = 0;
+    g.B.forEach((bd, bi) => {
+      if (bd.spec.w > 8) return;
+      const V = bd.c.V, Dd = bd.c.D;
+      for (let k = 0; k < Dd.length; k++) {
+        const a = V[k], b2 = V[k + 1], d = Dd[k], L = Math.abs(b2[0] - a[0]) + Math.abs(b2[1] - a[1]);
+        if (L < 200) continue;
+        const sideSign = hash(bi * 13 + k) > 0.5 ? 1 : -1, nl = left(d), dist = bd.hw + 30;
+        for (const sgn of [sideSign, -sideSign]) {
+          if (sgn !== sideSign && hash(bi * 7 + k * 3) > 0.45) continue;
+          for (let t = 50; t < L - 50; t += 40) {
+            n++;
+            if (hash(n * 1.7) > 0.78) continue;
+            const x = a[0] + d[0] * t + nl[0] * dist * sgn, y = a[1] + d[1] * t + nl[1] * dist * sgn;
+            place(x, y, d[0] !== 0, hash(n + 3) > 0.5 ? 'cap' : 'res', 80);
+          }
+        }
+      }
+    });
+    parts.forEach((c, ci) => {
+      if (['ic', 'mem', 'reg', 'ind', 'can', 'xtal'].indexOf(c.kind) < 0) return;
+      const cand = [];
+      for (let t = 0.2; t <= 0.8; t += 0.3) {
+        cand.push([c.x + c.w * t, c.y - 38, true], [c.x + c.w * t, c.y + c.d + 38, true], [c.x - 40, c.y + c.d * t, false], [c.x + c.w + 40, c.y + c.d * t, false]);
+      }
+      cand.forEach((q, j) => { if (hash(ci * 31 + j) < 0.7) place(q[0], q[1], q[2], hash(ci + j * 5) > 0.5 ? 'cap' : 'res', 60); });
+    });
+    for (let y = 110; y < BH - 100; y += 70) {
+      for (let x = 110; x < BW - 100; x += 90) {
+        n++;
+        if (hash(n * 2.3) > 0.16) continue;
+        const rot = hash(n + 7) > 0.5;
+        place(x, y, rot, 'res', 40);
+        place(x + (rot ? 22 : 0), y + (rot ? 0 : 22), rot, 'cap', 40);
+      }
+    }
+    const holes = [[90, 90], [BW - 90, 90], [90, BH - 90], [BW - 90, BH - 90]].map(h => ({ x: h[0], y: h[1], r: 34, sw: 6 }));
+    for (let i = 0; i < 140; i++) {
+      const x = 80 + hash(i * 3 + 1) * (BW - 160), y = 80 + hash(i * 3 + 2) * (BH - 160);
+      if (free(x - 6, y - 6, 12, 12, 2) && !near(x - 6, y - 6, 12, 12, 0)) { holes.push({ x, y, r: 5, sw: 2 }); boxes.push({ x: x - 8, y: y - 8, w: 16, h: 16 }); }
+    }
+    const chipP = 0.02 + g.chipAt / (g.dMax + 160) * 0.6;
+    PQ0 = (chipP + 0.14) * PC;
+    const TX = 3, TY = 3, TW_ = BW / TX, TH_ = BH / TY;
+    const tileIdx = (x0, y0, x1, y1) => { const out = []; for (let j = Math.max(0, Math.floor(y0 / TH_)); j <= Math.min(TY - 1, Math.floor(y1 / TH_)); j++) for (let i = Math.max(0, Math.floor(x0 / TW_)); i <= Math.min(TX - 1, Math.floor(x1 / TW_)); i++) out.push(j * TX + i); return out; };
+    const allLines = g.lines.concat(stubs);
+    allLines.forEach(l => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; l.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); l.tiles = tileIdx(x0 - 12, y0 - 12, x1 + 12, y1 + 12); l.dStr = 'M' + l.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); });
+    pins.forEach(pn => { pn.tiles = tileIdx(pn.x, pn.y, pn.x + pn.w, pn.y + pn.h); });
+    holes.forEach(h => { h.tiles = tileIdx(h.x - h.r - 4, h.y - h.r - 4, h.x + h.r + 4, h.y + h.r + 4); });
+    const tileGeo = []; for (let j = 0; j < TY; j++) for (let i = 0; i < TX; i++) tileGeo.push({ x: i * TW_, y: j * TH_, w: TW_, h: TH_, vb: (i * TW_) + ' ' + (j * TH_) + ' ' + TW_ + ' ' + TH_ });
+    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileIdx });
+    return this.G;
+  }
+  renderVals() {
+    const { q, hand } = this.state, t = this.state.t || 0, P = this.state.P, pc = clamp01(P / PC);
+    const g0 = geo(q, t); this.g = g0;
+    const p = Math.min(1, q / QA);
+    const g = this.geo();
+    const DT = g.dMax + 160, D = lseg(0.02, 0.62, pc) * DT;
+    const uo = g0.uo;
+    const boardOp = (1 - 0.92 * uo).toFixed(3), matOp = Math.max(0, 1 - 1.1 * uo).toFixed(3), glowOp = Math.max(0, 1 - 3 * uo).toFixed(3);
+    const cp = g.chipP, done = lseg(cp + 0.07, cp + 0.14, pc);
+    const tiles = g.tileGeo.map(tg => ({ x: tg.x, y: tg.y, w: tg.w, h: tg.h, vb: tg.vb, op: boardOp, holes: [], lines: [], pins: [], pads: [], heads: [] }));
+    g.allLines.forEach(l => {
+      const drawn = Math.max(0, Math.min(l.len, D - l.d0)), full = drawn >= l.len - 0.5;
+      const v = { d: l.dStr, w: l.w, dash: drawn.toFixed(1) + ' ' + (l.len + 200).toFixed(0), op: drawn > 0 ? 1 : 0, fw: Math.max(1.6, l.w * 0.5), flowOp: full ? (0.2 + 0.4 * done).toFixed(2) : 0 };
+      l.tiles.forEach(ti => tiles[ti].lines.push(v));
+      if (drawn > 0 && !full && l.w > 3) { const q = pointAt(l, drawn), r = l.w > 8 ? 8 : 3.5; g.tileIdx(q[0] - r, q[1] - r, q[0] + r, q[1] + r).forEach(ti => tiles[ti].heads.push({ x: q[0], y: q[1], r })); }
+    });
+    g.holes.forEach(h => h.tiles.forEach(ti => tiles[ti].holes.push(h)));
+    const lit = (at) => D >= at;
+    const COL = {
+      conn: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
+      ind: ['#1a2236', '#2a3550', '#6350a1', '#a497cc'],
+      ecap: ['#18233a', '#26354f', '#6350a1', '#a497cc'],
+      reg: ['#141d30', '#24324d', '#1a2a47', '#58abf6'],
+      ic: ['#121c31', '#22304a', '#1d1a3c', '#a497cc'],
+      mem: ['#111a2e', '#1f2c45', '#1a1f3d', '#58abf6'],
+      can: ['#1a253c', '#2c3a56', '#2e3a55', '#d9d3ee'],
+      hdr: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
+      hdrv: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
+      xtal: ['#1e2a42', '#33435f', '#607090', '#f3f1ec'],
+      led: ['#16213a', '#26354f', '#58abf6', '#e9f4ff']
+    };
+    const parts = g.parts.map(c => {
+      const on = lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
+      let mk;
+      if (c.kind === 'ic' || c.kind === 'mem') mk = { mx: 10, my: 10, mw: 10, mh: 10, mr: 999 };
+      else if (c.kind === 'ecap') mk = { mx: c.w * 0.2, my: c.d * 0.2, mw: c.w * 0.6, mh: c.d * 0.6, mr: 999 };
+      else if (c.kind === 'conn') mk = { mx: 34, my: 44, mw: 60, mh: c.d - 88, mr: 6 };
+      else if (c.kind === 'reg') mk = { mx: 0, my: 0, mw: c.w, mh: 24, mr: 4 };
+      else if (c.kind === 'can') mk = { mx: 16, my: 16, mw: c.w - 32, mh: 6, mr: 3 };
+      else if (c.kind === 'hdr') mk = { mx: 10, my: 14, mw: c.w - 20, mh: 12, mr: 3 };
+      else if (c.kind === 'hdrv') mk = { mx: 14, my: 10, mw: 12, mh: c.d - 20, mr: 3 };
+      else mk = { mx: c.w * 0.25, my: c.d * 0.25, mw: c.w * 0.5, mh: c.d * 0.5, mr: 4 };
+      return Object.assign({ x: c.x, y: c.y, w: c.w, d: c.d, h: c.h, r, wi: Math.max(0, c.w - 2 * r), di: Math.max(0, c.d - 2 * r), top: on ? col[2] : col[0], rim: on ? col[3] : col[1], south: '#0c1424', east: '#0a111f', mark: on ? col[3] : col[1], hm: c.h + 1, op: boardOp }, mk);
+    });
+    g.pins.forEach(pn => { const v = { x: pn.x, y: pn.y, w: pn.w, h: pn.h, fill: lit(pn.at) ? '#a497cc' : '#24324d' }; pn.tiles.forEach(ti => tiles[ti].pins.push(v)); });
+    const smd = g.smd.map(s => {
+      const on = lit(s.at), body = on ? (s.kind === 'cap' ? '#a497cc' : '#58abf6') : (s.kind === 'cap' ? '#1c2840' : '#141d30'), term = on ? '#e9f4ff' : '#2a3854';
+      const top = 'linear-gradient(' + (s.rot ? '180deg' : '90deg') + ',' + term + ' 0 6px,' + body + ' 6px calc(100% - 6px),' + term + ' calc(100% - 6px))';
+      return { x: s.x, y: s.y, w: s.w, h: s.h, top, south: on ? '#0d1626' : '#0a1220', east: on ? '#0a1220' : '#08101c', op: boardOp };
+    });
+    g.main.lines.forEach(l => { const on = D >= l.d0 + l.len, v = { x: l.end[0] - 6, y: l.end[1] - 58, w: 26, h: 116, fill: on ? '#1a2a47' : '#121d33', stroke: on ? '#58abf6' : '#24324d' }; g.tileIdx(v.x, v.y, v.x + v.w, v.y + v.h).forEach(ti => tiles[ti].pads.push(v)); });
+    const chipOn = D >= g.chipAt;
+    const chip = { top: chipOn ? '#191c3a' : '#111a2e', rim: chipOn ? '#a497cc' : '#22304a', south: '#0c1424', east: '#0a111f', dot: chipOn ? '#58abf6' : '#1d2b47', ink: chipOn ? '#f3f1ec' : '#1f2d47', halo: chipOn ? '0 0 ' + (6 + 16 * done).toFixed(1) + 'px rgba(88,171,246,' + (0.3 + 0.35 * done).toFixed(2) + ')' : 'none', sub: chipOn ? '#a497cc' : '#1b2842' };
+    const pSplit = (0.02 + (g.main.end.dist + 40) / DT * 0.6) * PC, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
+    const K = [
+      [0.00, 400, CY, 2.2, 56, 0],
+      [pSplit, 600, CY, 2.0, 56, 0],
+      [pSplit + 0.2 * PC, 1200, CY, 0.98, 55, 0],
+      [(cp - 0.1) * PC, 1380, CY, 0.95, 55, 0],
+      [cp * PC, 1500, CY - 40, 0.94, 55, 0],
+      [(cp + 0.045) * PC, 1150, CY - 200, 1.0, 50, 0],
+      [(cp + 0.09) * PC, 1300, CY - 340, 1.12, 34, 0],
+      [PQ0, CX, CCY, 1.75, 0, 0],
+      [0.70, 2480, CY, 1.4, 58, 36],
+      [0.80, 2760, CY, 1.1, 76, 68],
+      [0.972, 2800, CY, 0.8, 90, 90],
+      [1.00, 2800, CY, 0.8, 90, 90]
+    ];
+    const cam = (j) => {
+      let i = 0; while (i < K.length - 2 && P > K[i + 1][0]) i++;
+      const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
+      const h = k2[0] - k1[0], t = clamp01((P - k1[0]) / h);
+      const m1 = i > 0 ? (k2[j] - k0[j]) / (k2[0] - k0[0]) * h : 0;
+      const m2 = i + 2 < K.length ? (k3[j] - k1[j]) / (k3[0] - k1[0]) * h : 0;
+      const t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
+    };
+    const rx = Math.max(0, Math.min(90, cam(4))), rz = Math.max(0, Math.min(90, cam(5)));
+    const camT = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) translate(' + (BW / 2 - cam(1)).toFixed(1) + 'px,' + (BH / 2 - cam(2)).toFixed(1) + 'px)';
+    const S = this.state.fit * Math.max(0.5, cam(3));
+    const lift = uo * ((window.innerHeight || 800) * 0.17 + g0.anchorX * S);
+    const fitT = 'translate(0,' + (-lift).toFixed(1) + 'px) scale(' + S.toFixed(4) + ')';
+    const E = React.createElement, gq = g0;
+    const n = Math.round(window.innerWidth * window.innerHeight * 55 / (520 * 320));
+    if (!this.stars || this.starsN !== n) {
+      this.starsN = n;
+      this.stars = E('svg', { className: 'sky', width: '112%', height: '112%', style: { position: 'absolute', left: '-6%', top: '-6%', pointerEvents: 'none' } }, Array.from({ length: n }, (_, i) => {
+        const r = 0.5 + hash(i + 7) * 1.1, twk = hash(i + 3) > 0.75;
+        return E('circle', { key: i, className: twk ? 'st' : undefined, cx: (hash(i) * 100) + '%', cy: (Math.pow(hash(i + 99), 1.15) * 100) + '%', r, fill: hash(i + 13) > 0.8 ? '#c9bfe8' : '#dbe9ff', opacity: twk ? undefined : 0.55 + hash(i + 11) * 0.4, style: twk ? { animationDuration: (2 + hash(i + 5) * 3).toFixed(2) + 's', animationDelay: (-hash(i + 17) * 5).toFixed(2) + 's' } : undefined });
+      }));
+    }
+    const stars = this.stars;
+    const z = { x: 0, y: 0, w: 0, h: 0 }, f = hand || [z, z, z], fl = {};
+    f.forEach((b, i) => { fl['f' + i + 'x'] = b.x; fl['f' + i + 'y'] = b.y; fl['f' + i + 'w'] = b.w; fl['f' + i + 'h'] = b.h; fl['f' + i + 'r'] = b.w / 2; fl['f' + i + 'cx'] = b.x + b.w / 2; fl['f' + i + 'ty'] = b.y + b.w / 2; fl['f' + i + 'by'] = b.y + b.h - b.w / 2; });
+    fl.padR = f[0].w * 1.1 * g0.padK; fl.dotR = Math.max(2, f[0].w * 0.3); fl.dotOp = g0.dotOp;
+    // Pinwheel: bars -> logo traces, rotating 1.5 turns around the bars' centre, then the triangle pops and the wordmark fades in.
+    const q2 = this.state.q2, on = !!hand && q2 > 0, km = seg(0, 0.55, q2), ks = backOut(lin(0.55, 0.72, q2)), ang = (1 - km) * Math.PI * 2;
+    const bars = f.slice().sort((a, b) => a.x - b.x), h0 = bars[0].h || 1, cx0 = (bars[0].x + bars[2].x + bars[2].w) / 2, cy0 = bars[0].y + h0 / 2, sc = h0 / 400;
+    const rot = p => { const s = Math.sin(ang), c = Math.cos(ang), dx = p[0] - cx0, dy = p[1] - cy0; return [cx0 + dx * c - dy * s, cy0 + dx * s + dy * c]; };
+    const L = { barsOp: on ? 0 : 1, logoOp: on ? 1 : 0, lw: on ? bars[0].w + (21 * sc - bars[0].w) * km : 0, lpr: on ? fl.padR + (22.5 * sc - fl.padR) * km : 0, dTri: '', triOp: ks > 0 ? 1 : 0, triT: 'translate(' + cx0 + ' ' + cy0 + ') scale(' + ks + ') translate(' + (-cx0) + ' ' + (-cy0) + ')', wordOp: seg(0.3, 0.8, q2), txS: h0 * 0.19, txY: cy0 + h0 * 0.07, txL: cx0 - 215 * sc, txR: cx0 + 215 * sc };
+    for (let i = 0; i < 3; i++) {
+      const b = bars[i], bx = b.x + b.w / 2, T = TRC[TRO[i]], pts = [];
+      if (on) for (let j = 0; j < NP; j++) { const u = j / (NP - 1), ax = bx, ay = b.y + b.w / 2 + (b.h - b.w) * u, tx = cx0 + T[j][0] * sc, ty = cy0 + T[j][1] * sc; pts.push(rot([ax + (tx - ax) * km, ay + (ty - ay) * km])); }
+      L['d' + i] = on ? toD(pts) : ''; const pa = pts[0] || [0, 0], pb = pts[NP - 1] || [0, 0];
+      L['p' + i + 'ax'] = pa[0]; L['p' + i + 'ay'] = pa[1]; L['p' + i + 'bx'] = pb[0]; L['p' + i + 'by'] = pb[1];
+    }
+    if (on) L.dTri = toD(TRI.map(p => [cx0 + p[0] * sc, cy0 + p[1] * sc]));
+    // Phase 8: the logo unlocks by "iris-opening" onto info box 0 and settling into three small L-brackets (TL, BL, BR); for every later box the brackets flow along a route onto the next box ("current flows"). Boxes are measured in viewport coords; sh removes the flat group's translate.
+    const boxes = this.state.bx || [], vh = window.innerHeight || 1;
+    if (on && q2 >= 1 && boxes[0]) {
+      const sh = g0.flatK * vh * 0.08, b0 = boxes[0], r0 = b0.y / vh, k1 = seg(1, 0.6, r0), k2 = seg(0.78, 0.5, r0);
+      if (k1 > 0) {
+        // Bracket catalogue (templates/landing/Bracket Layouts.html): [corner, hLen, vLen]; legs joined by a 45° chamfer. Order per box from CLAUDE.md.
+        const LEN = { L: 92, S: 22, E: 50 }, LAY = { 1: [['TL','L','S'],['BL','E','E'],['BR','L','S']], 4: [['TL','E','E'],['TR','L','S'],['BL','L','S']], 5: [['TR','L','S'],['BL','S','L'],['BR','E','E']], 3: [['TL','L','S'],['TR','S','L'],['BR','L','S']], 2: [['TL','S','L'],['BL','L','S'],['BR','S','L']], 10: [['TR','L','S'],['BR','L','S'],['BL','S','L']], 14: [['TL','L','S'],['BR','L','S']], 15: [['TR','S','L'],['BL','S','L']] }, ORDER = [1, 4, 5, 3, 2, 10, 14, 15];
+        const BRK = (b, bi, i) => { const lay = LAY[ORDER[bi % ORDER.length]], [cn, hl, vl] = lay[i % lay.length], O = 20, CHm = 14, h = LEN[hl], v = LEN[vl], x = b.x, y = b.y - sh, sx = cn[1] === 'L' ? 1 : -1, sy = cn[0] === 'T' ? 1 : -1, cx = cn[1] === 'L' ? x - O : x + b.w + O, cy = cn[0] === 'T' ? y - O : y + b.h + O; return [[cx + sx * (CHm + h), cy], [cx + sx * CHm, cy], [cx, cy + sy * CHm], [cx, cy + sy * (CHm + v)]]; };
+        const Lpts = (P) => { const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const tot = C[C.length - 1]; return Array.from({ length: NP }, (_, j) => { const d = tot * j / (NP - 1); let k = 0; while (k < C.length - 2 && C[k + 1] < d) k++; const u = clamp((d - C[k]) / ((C[k + 1] - C[k]) || 1)); return [P[k][0] + (P[k + 1][0] - P[k][0]) * u, P[k][1] + (P[k + 1][1] - P[k][1]) * u]; }); };
+        const cum = P => { const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return C; };
+        const win = (P, C, s0, s1) => { const out = []; let j = 0; for (let k = 0; k < NP; k++) { const d = s0 + (s1 - s0) * k / (NP - 1); while (j < C.length - 2 && C[j + 1] < d) j++; const u = clamp((d - C[j]) / ((C[j + 1] - C[j]) || 1)); out.push([P[j][0] + (P[j + 1][0] - P[j][0]) * u, P[j][1] + (P[j + 1][1] - P[j][1]) * u]); } return out; };
+        let cur = [0, 1, 2].map(i => Lpts(BRK(b0, 0, i)));
+        for (let j = 1; j < boxes.length; j++) { const bj = boxes[j]; if (!bj) break; const kf = seg(0.72, 0.32, bj.y / vh); if (kf <= 0) break; const nxt = [0, 1, 2].map(i => Lpts(BRK(bj, j, i))); if (kf >= 1) { cur = nxt; continue; } cur = cur.map((S, i) => { const P = S.concat(nxt[i]), C = cum(P), LS = C[NP - 1], LT = C[C.length - 1] - C[NP], s0 = C[NP] * kf; return win(P, C, s0, s0 + LS + (LT - LS) * kf); }); }
+        const s = sc * (1 + 0.75 * k1), ox = cx0 + (b0.x + b0.w / 2 - cx0) * k1, oy = cy0 + (b0.y - sh + b0.h / 2 - cy0) * k1;
+        for (let i = 0; i < 3; i++) { const T = TRC[TRO[i]], lp = T.map(p => [ox + p[0] * s, oy + p[1] * s]), pts = lp.map((p, j) => [p[0] + (cur[i][j][0] - p[0]) * k2, p[1] + (cur[i][j][1] - p[1]) * k2]); L['d' + i] = toD(pts); L['p' + i + 'ax'] = pts[0][0]; L['p' + i + 'ay'] = pts[0][1]; L['p' + i + 'bx'] = pts[NP - 1][0]; L['p' + i + 'by'] = pts[NP - 1][1]; }
+        L.lw = 21 * s + (5 - 21 * s) * k2; L.lpr = 22.5 * s + (6 - 22.5 * s) * k2;
+        L.dTri = toD(TRI.map(p => [ox + p[0] * s, oy + p[1] * s])); L.triOp = ks > 0 ? 1 - lin(0, 0.6, k1) : 0; L.triT = '';
+        L.wordOp *= 1 - lin(0, 0.4, k1);
+      }
+    }
+    Object.assign(fl, L);
+    return { stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, box0Ref: this.box0Ref, box1Ref: this.box1Ref, stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
+      tiles, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
+      fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
+      hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',
+      neckX: g0.neckX, neckW: g0.neckW, neckH: g0.neckH, neckY0: g0.neckY0, neckY1: g0.neckY1, neckY2: g0.neckY2, pulseX: g0.pulseX, pulseOp: g0.pulseOp,
+      flatDisp: hand ? 'block' : 'none', flatT: 'translate(0 ' + (g0.flatK * window.innerHeight * 0.08) + ')', ...fl };
+  }
+}
+</script>
+</body>
+</html>

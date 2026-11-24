@@ -1,0 +1,63 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "logos": {
+      "files": {},
+      "name": "logos",
+      "order": []
+    },
+    "notes": {
+      "files": {},
+      "name": "notes",
+      "order": []
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-24T12:24:51.291Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/docs/components/timeline/Timeline.prompt.md",
+      "project/ui_kits/website/README.md",
+      "project/uploads/TISB-Hacks-2027-design-system.md",
+      "project/uploads/tisb-hacks-2027-design-system/BRAND-BOOK.md",
+      "project/uploads/tisb-hacks-2027-design-system/DESIGN-SYSTEM.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/Button/README.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/Card/README.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/Field/README.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/Nav/README.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/Notice/README.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/PrizeCard/README.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/Stat/README.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/Tag/README.md",
+      "project/uploads/tisb-hacks-2027-design-system/components/Timeline/README.md"
+    ]
+  },
+  "groups": [
+    "logos",
+    "notes"
+  ],
+  "layout": "files",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "TISBHacks2027Website_f901a2",
+  "sections": {},
+  "title": "TISB Hacks 2027 Website",
+  "lastChange": {
+    "by": "Advait",
+    "at": "2026-11-24T13:02:00Z",
+    "via": "Claude (chat)",
+    "note": "Removed the showcase loader cards (they did not render on the page)"
+  }
+}

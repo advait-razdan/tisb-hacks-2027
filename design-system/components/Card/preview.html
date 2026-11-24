@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=230 subtitle="Theme card as a link" -->
+<style>.pv{padding:20px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbl{font:var(--text-eyebrow);color:var(--ink-muted);letter-spacing:.04em;margin:0 0 6px}</style>
+<div id="root"></div>
+<script>
+const h = React.createElement;
+const NS = window.TISBHacks2027Website_f901a2;
+const { Card } = NS;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'pv', style: { maxWidth: 360 } },
+    h(Card, { href: '#', eyebrow: 'theme 03', title: 'Sustainability and climate',
+      body: 'Prototype ideas that cut emissions or waste in your school or city.', tags: ['climate', 'energy'] })));
+</script>

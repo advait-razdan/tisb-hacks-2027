@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Building options</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+body{margin:0;background:#0b1526;color:#f3f1ec;font-family:var(--font-body, system-ui, sans-serif)}
+a{color:#a497cc}a:hover{color:#f3f1ec}
+.wrap{max-width:1400px;margin:0 auto;padding:32px 24px 64px}
+h1{font-family:Unbounded, system-ui, sans-serif;font-size:28px;margin:0 0 6px;letter-spacing:-0.02em}
+.sub{color:#8e9bb3;margin:0 0 24px;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.tog{font:inherit;font-size:14px;color:#f3f1ec;background:#132038;border:1px solid #24324d;border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.seg button[aria-pressed="true"],.tog[aria-pressed="true"]{border-color:#a497cc;background:#2e2552}
+.sw{display:flex}.sw i{width:12px;height:12px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#0e182b;border:1px solid #24324d;border-radius:12px;overflow:hidden}
+.stage{height:440px;position:relative;overflow:hidden;perspective:1400px;perspective-origin:50% 0%}
+.scene{position:absolute;left:50%;top:76%;width:0;height:0;transform-style:preserve-3d;transform:scale(0.78) rotateX(68deg) rotateZ(28deg)}
+.scene *{transform-style:preserve-3d}
+.meta{display:flex;gap:10px;align-items:baseline;padding:12px 16px;border-top:1px solid #24324d}
+.id{font-family:Unbounded, system-ui, sans-serif;font-size:13px;color:#a497cc}
+.nm{font-size:15px}
+.cmph{font-family:Unbounded, system-ui, sans-serif;font-size:18px;margin:32px 0 12px;font-weight:600}
+.cmpg{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.ds{font-size:13px;color:#8e9bb3;margin-left:auto}
+</style></head>
+<body><div class="wrap">
+<h1>Building designs</h1>
+<p class="sub">Your picks (B2, B4, B5, B6) in Mixed district vs Violet variants. Lights toggle applies to both.</p>
+<div class="bar"><div class="seg" id="pals"></div><button class="tog" id="lights" aria-pressed="false">Lights on</button></div>
+<div id="cmp"></div>
+<h2 class="cmph">All designs</h2>
+<div class="grid" id="grid"></div>
+</div>
+<script>
+const PALS={
+ P1:{name:'Midnight steel',top:'#22355a',front:'#132038',side:'#0f1a2e',trim:'#2d3f63',acc:'#2d3f63'},
+ P2:{name:'Twilight violet',top:'#4a3b80',front:'#2e2552',side:'#221c3f',trim:'#6350a1',acc:'#a497cc'},
+ P3:{name:'Sky glass',top:'#2a5d8f',front:'#173a5e',side:'#112c48',trim:'#3a78b4',acc:'#58abf6'},
+ P4:{name:'Mixed district',mix:['P1','P2','P3']},
+ P5:{name:'Violet variants',mix:['V1','P2','V3','V4']}
+};
+const VAR={
+ V1:{top:'#3d2a6b',front:'#261a47',side:'#1c1336',trim:'#54408f',acc:'#a497cc'},
+ V3:{top:'#5b4d94',front:'#3b3268',side:'#2c2550',trim:'#7a6bb8',acc:'#c9bfe8'},
+ V4:{top:'#36367a',front:'#22224f',side:'#19193c',trim:'#4b4b9e',acc:'#a497cc'}
+};
+const P=k=>PALS[k]||VAR[k];
+const PICK=['B2','B4','B5','B6'];
+let pal='P4',lit=false;
+const el=(p,css)=>{const d=document.createElement('div');d.style.cssText='position:absolute;'+css;p.appendChild(d);return d};
+function win(face,n,c,vertical,ww,row){
+ face.style.display='flex';face.style.flexDirection=row?'row':'column';face.style.justifyContent='space-evenly';face.style.alignItems='center';
+ for(let i=0;i<n;i++){const w=document.createElement('div');w.style.cssText=`position:relative;width:${ww||(row?14:vertical?22:34)}%;height:${row?38:Math.min(26,70/n)}%;${row?'margin-top:18%;':''}background:${lit?'#a497cc':'#0b1526'};border:2px solid ${c.trim};box-sizing:border-box;${lit?'box-shadow:0 0 16px 3px #a497cc':''}`;
+  w.innerHTML=`<i style="position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:${c.trim}"></i><i style="position:absolute;top:50%;left:0;right:0;height:3px;margin-top:-1.5px;background:${c.trim}"></i>`;face.appendChild(w)}
+}
+function box(s,{x,y,z=0,w,d,h},c,o={}){
+ const b=el(s,`left:${x}px;top:${y}px;width:${w}px;height:${d}px;transform:translateZ(${z}px)`);
+ const bd=`border:1px solid ${c.trim};box-sizing:border-box;`;
+ el(b,`left:0;top:-${h}px;width:${w}px;height:${h}px;transform-origin:bottom;transform:rotateX(-90deg);background:${c.side};${bd}`);
+ el(b,`left:-${h}px;top:0;width:${h}px;height:${d}px;transform-origin:right;transform:rotateY(90deg);background:${c.side};${bd}`);
+ const r=el(b,`left:${w}px;top:0;width:${h}px;height:${d}px;transform-origin:left;transform:rotateY(-90deg);background:${c.side};${bd}`);
+ const f=el(b,`left:0;top:${d-h}px;width:${w}px;height:${h}px;transform-origin:bottom;transform:rotateX(-90deg);background:${c.front};${bd}`);
+ el(b,`left:0;top:0;width:${w}px;height:${d}px;background:${c.top};${bd}transform:translateZ(${h}px)`);
+ if(o.band)el(f,`left:0;right:0;top:${o.band}%;height:6px;background:${c.acc};box-shadow:0 0 10px ${c.acc}`);
+ if(o.stripe)el(f,`top:0;bottom:0;left:${o.stripe}%;width:5px;background:${c.acc}`);
+ if(o.win)win(f,o.win,c,o.vertical,o.ww,o.row);
+ if(o.sideWin){r.style.display='flex';r.style.alignItems='center';r.style.justifyContent='center';const w=document.createElement('div');w.style.cssText=`position:relative;width:16%;height:${Math.min(55,3000/h)}%;background:${lit?'#a497cc':'#0b1526'};border:2px solid ${c.trim};box-sizing:border-box;${lit?'box-shadow:0 0 16px 3px #a497cc':''}`;w.innerHTML=`<i style="position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:${c.trim}"></i>`;r.appendChild(w)}
+ return b;
+}
+const DESIGNS=[
+ {id:'B1',name:'Setback tower',ds:'3 stepped tiers',build:(s,c)=>{box(s,{x:-60,y:-50,w:120,d:100,h:110},c,{win:2});box(s,{x:-45,y:-38,z:110,w:90,d:76,h:90},c,{win:1,band:8});box(s,{x:-30,y:-26,z:200,w:60,d:52,h:70},c,{win:1})}},
+ {id:'B2',name:'Twin towers',ds:'Joined by a skybridge',build:(s,c)=>{box(s,{x:-90,y:-40,w:70,d:80,h:260},c,{win:3,vertical:1,ww:34});box(s,{x:20,y:-40,w:70,d:80,h:220},c,{win:3,vertical:1,ww:34});box(s,{x:-20,y:-30,z:150,w:40,d:60,h:24},c,{band:40})}},
+ {id:'B3',name:'Water-tank slab',ds:'Rooftop tank + antenna',build:(s,c)=>{box(s,{x:-70,y:-45,w:140,d:90,h:200},c,{win:2,stripe:80});box(s,{x:-40,y:-20,z:200,w:36,d:36,h:40},c);box(s,{x:30,y:-5,z:200,w:6,d:6,h:110},c)}},
+ {id:'B4',name:'L-block',ds:'Two wings at a corner',build:(s,c)=>{box(s,{x:-90,y:-60,w:70,d:130,h:190},c,{win:2,sideWin:1});box(s,{x:-20,y:10,w:110,d:60,h:120},c,{win:2,band:3})}},
+ {id:'B5',name:'Crown tower',ds:'Slim shaft, lit crown, spire',build:(s,c)=>{box(s,{x:-40,y:-40,w:80,d:80,h:280},c,{win:3,vertical:1,ww:34});box(s,{x:-48,y:-48,z:280,w:96,d:96,h:14},c,{band:30});box(s,{x:-25,y:-25,z:294,w:50,d:50,h:30},c);box(s,{x:-3,y:-3,z:324,w:6,d:6,h:70},c)}},
+ {id:'B6',name:'Data centre',ds:'Low, wide, rooftop units',build:(s,c)=>{box(s,{x:-110,y:-60,w:220,d:120,h:80},c,{band:14,win:4,row:1});[-80,-30,20].forEach(x=>box(s,{x,y:-30,z:80,w:36,d:36,h:20},c));box(s,{x:70,y:-40,z:80,w:16,d:16,h:60},c)}},
+ {id:'B7',name:'Ledge tower',ds:'Floor slabs stick out',build:(s,c)=>{[0,86,168].forEach((z,i)=>{box(s,{x:-45,y:-45,z,w:90,d:90,h:i?78:82},c,{win:1,vertical:1,stripe:12});box(s,{x:-50,y:-50,z:z+(i?78:82),w:100,d:100,h:4},c,{band:1})})}},
+ {id:'B8',name:'Podium + tower',ds:'Wide base, offset tower',build:(s,c)=>{box(s,{x:-100,y:-55,w:200,d:110,h:60},c,{win:1,band:15});box(s,{x:10,y:-45,z:60,w:70,d:70,h:210},c,{win:3,vertical:1,sideWin:1})}}
+];
+function compare(){
+ const host=document.getElementById('cmp');host.innerHTML='';
+ ['P4','P5'].forEach(k=>{const m=PALS[k].mix;
+  const sec=document.createElement('div');sec.innerHTML='<h2 class="cmph">'+k+' · '+PALS[k].name+'</h2><div class="grid cmpg"></div>';
+  const g=sec.querySelector('.cmpg');
+  DESIGNS.filter(D=>PICK.includes(D.id)).forEach((D,i)=>{const c=P(m[i%m.length]);
+   const card=document.createElement('div');card.className='card';
+   card.innerHTML='<div class="stage"><div class="scene"></div></div><div class="meta"><span class="id">'+D.id+'</span><span class="nm">'+D.name+'</span></div>';
+   const s=card.querySelector('.scene');el(s,'left:-160px;top:-130px;width:320px;height:260px;background:#0d1830;border:1px solid #24324d');D.build(s,c);g.appendChild(card)});
+  host.appendChild(sec)});
+}
+function render(){
+ compare();
+ const g=document.getElementById('grid');g.innerHTML='';
+ DESIGNS.forEach((D,i)=>{
+  const m=PALS[pal].mix,c=m?P(m[i%m.length]):PALS[pal];
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML=`<div class="stage"><div class="scene"></div></div><div class="meta"><span class="id">${D.id}</span><span class="nm">${D.name}</span><span class="ds">${D.ds}</span></div>`;
+  const s=card.querySelector('.scene');
+  el(s,`left:-160px;top:-130px;width:320px;height:260px;background:#0d1830;border:1px solid #24324d`);
+  D.build(s,c);g.appendChild(card);
+ });
+ document.getElementById('pals').innerHTML=Object.entries(PALS).map(([k,p])=>{const cs=p.mix?p.mix.map(m=>P(m).front):[p.top,p.front,p.acc];return `<button data-k="${k}" aria-pressed="${k===pal}"><span class="sw">${cs.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${k} · ${p.name}</button>`}).join('');
+}
+document.getElementById('pals').onclick=e=>{const b=e.target.closest('button');if(b){pal=b.dataset.k;render()}};
+document.getElementById('lights').onclick=e=>{lit=!lit;e.currentTarget.setAttribute('aria-pressed',lit);render()};
+render();
+</script>
+</body></html>

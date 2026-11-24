@@ -1,0 +1,26 @@
+<!-- @dsCard group="Actions" height=160 subtitle="Primary, secondary and ghost buttons" -->
+<style>.pv{padding:20px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbl{font:var(--text-eyebrow);color:var(--ink-muted);letter-spacing:.04em;margin:0 0 6px}</style>
+<div id="root"></div>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+const h = React.createElement;
+const NS = window.TISBHacks2027Website_f901a2;
+const { Button } = NS;
+const ic = (n) => h('i', { 'data-lucide': n });
+function App() {
+  React.useEffect(() => { window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5, width: 18, height: 18 } }); });
+  return h('div', { className: 'pv' },
+    h('div', null, h('p', { className: 'lbl' }, 'variants · 44px'),
+      h('div', { className: 'row' },
+        h(Button, null, 'Register your team'),
+        h(Button, { variant: 'secondary' }, 'Add to calendar'),
+        h(Button, { variant: 'ghost' }, 'Read the rules'))),
+    h('div', null, h('p', { className: 'lbl' }, 'sm · 36px · with icon · disabled'),
+      h('div', { className: 'row' },
+        h(Button, { size: 'sm' }, 'Register'),
+        h(Button, { size: 'sm', variant: 'secondary', icon: ic('calendar') }, 'Add to calendar'),
+        h(Button, { size: 'sm', variant: 'ghost', iconEnd: ic('arrow-right') }, 'View prizes'),
+        h(Button, { size: 'sm', variant: 'secondary', disabled: true, style: { opacity: .5, cursor: 'not-allowed' } }, 'Closed'))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>

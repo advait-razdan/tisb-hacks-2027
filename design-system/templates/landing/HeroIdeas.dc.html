@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><script src="./ds-base.js"></script><style>html,body{margin:0;background:#070e1b}</style></helmet>
+<div style="min-height:100vh;background:#070e1b;padding:48px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,520px));gap:40px;justify-content:center;align-content:center;font-family:'Chakra Petch',ui-monospace,monospace;color:#9fb3d6">
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;letter-spacing:.12em;text-transform:uppercase">1 · Night sky + horizon glow</div>
+<div style="position:relative;height:320px;background:#0b1526;overflow:hidden;border:1px solid #1c2a45">
+<div style="position:absolute;left:-10%;right:-10%;bottom:-120px;height:300px;background:radial-gradient(ellipse at 35% 100%,#58abf640,transparent 60%),radial-gradient(ellipse at 70% 100%,#7a6bb84d,transparent 62%)"></div>
+{{ stars }}
+<div style="position:absolute;left:0;right:0;top:44%;text-align:center;font-family:Unbounded,sans-serif;font-weight:500;font-size:30px;color:#f4fbff;text-shadow:0 2px 0 #1d3550,0 0 8px #8cc8ff,0 0 18px #58abf6">TISB Hacks</div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;letter-spacing:.12em;text-transform:uppercase">3 · Blueprint ground grid</div>
+<div style="position:relative;height:320px;background:#0b1526;overflow:hidden;border:1px solid #1c2a45;perspective:420px">
+<div style="position:absolute;left:-60%;right:-60%;top:46%;height:520px;transform-origin:top;transform:rotateX(68deg);background-image:linear-gradient(#58abf633 1px,transparent 1px),linear-gradient(90deg,#58abf633 1px,transparent 1px),linear-gradient(#58abf614 1px,transparent 1px),linear-gradient(90deg,#58abf614 1px,transparent 1px);background-size:80px 80px,80px 80px,20px 20px,20px 20px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)"></div>
+<div style="position:absolute;left:0;right:0;top:30%;text-align:center;font-family:Unbounded,sans-serif;font-weight:500;font-size:30px;color:#f4fbff;text-shadow:0 2px 0 #1d3550,0 0 8px #8cc8ff,0 0 18px #58abf6">TISB Hacks</div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;letter-spacing:.12em;text-transform:uppercase">4 · Drifting data motes</div>
+<div style="position:relative;height:320px;background:#0b1526;overflow:hidden;border:1px solid #1c2a45">
+{{ motes }}
+<div style="position:absolute;left:0;right:0;top:44%;text-align:center;font-family:Unbounded,sans-serif;font-weight:500;font-size:30px;color:#f4fbff;text-shadow:0 2px 0 #1d3550,0 0 8px #8cc8ff,0 0 18px #58abf6">TISB Hacks</div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;letter-spacing:.12em;text-transform:uppercase">6 · Distant skyline layer</div>
+<div style="position:relative;height:320px;background:#0b1526;overflow:hidden;border:1px solid #1c2a45">
+<div style="position:absolute;left:0;right:0;bottom:0;height:150px;display:flex;align-items:flex-end;gap:4px;padding:0 6px;opacity:.9">
+<div style="width:38px;height:62px;background:#111d33"></div><div style="width:24px;height:96px;background:#13203a"></div><div style="width:46px;height:74px;background:#111d33;position:relative"><div style="position:absolute;left:10px;top:14px;width:4px;height:5px;background:#a497cc99"></div></div><div style="width:30px;height:128px;background:#15233e;position:relative"><div style="position:absolute;left:8px;top:22px;width:4px;height:5px;background:#a497cc"></div><div style="position:absolute;left:18px;top:52px;width:4px;height:5px;background:#a497cc88"></div></div><div style="width:52px;height:58px;background:#111d33"></div><div style="width:20px;height:84px;background:#13203a"></div><div style="width:40px;height:110px;background:#15233e;position:relative"><div style="position:absolute;left:12px;top:30px;width:4px;height:5px;background:#58abf6aa"></div></div><div style="width:34px;height:70px;background:#111d33"></div><div style="width:44px;height:140px;background:#13203a;position:relative"><div style="position:absolute;left:10px;top:20px;width:4px;height:5px;background:#a497cc"></div><div style="position:absolute;left:26px;top:64px;width:4px;height:5px;background:#a497cc77"></div></div><div style="width:28px;height:90px;background:#111d33"></div><div style="width:50px;height:66px;background:#15233e;position:relative"><div style="position:absolute;left:20px;top:18px;width:4px;height:5px;background:#58abf699"></div></div><div style="width:26px;height:104px;background:#13203a"></div><div style="width:42px;height:78px;background:#111d33"></div>
+</div>
+<div style="position:absolute;left:0;right:0;top:30%;text-align:center;font-family:Unbounded,sans-serif;font-weight:500;font-size:30px;color:#f4fbff;text-shadow:0 2px 0 #1d3550,0 0 8px #8cc8ff,0 0 18px #58abf6">TISB Hacks</div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:14px;letter-spacing:.12em;text-transform:uppercase">7 · Ambient light pools</div>
+<div style="position:relative;height:320px;background:#0b1526;overflow:hidden;border:1px solid #1c2a45">
+<div style="position:absolute;left:40px;top:200px;width:200px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#a497cc55,transparent)"></div>
+<div style="position:absolute;left:280px;top:215px;width:220px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#58abf650,transparent)"></div>
+<div style="position:absolute;left:180px;top:180px;width:170px;height:70px;border-radius:50%;background:radial-gradient(closest-side,#7a6bb855,transparent)"></div>
+<div style="position:absolute;left:115px;top:170px;width:50px;height:80px;background:#3b3268;border:1px solid #7a6bb8"></div>
+<div style="position:absolute;left:245px;top:150px;width:40px;height:85px;background:#2e2552;border:1px solid #6350a1"></div>
+<div style="position:absolute;left:370px;top:185px;width:60px;height:70px;background:#2e2552;border:1px solid #6350a1"></div>
+<div style="position:absolute;left:0;right:0;top:22%;text-align:center;font-family:Unbounded,sans-serif;font-weight:500;font-size:30px;color:#f4fbff;text-shadow:0 2px 0 #1d3550,0 0 8px #8cc8ff,0 0 18px #58abf6">TISB Hacks</div>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+class Component extends DCLogic {
+  state = { t: 0 };
+  tick = ts => { this.setState({ t: ts / 1000 }); this.raf = requestAnimationFrame(this.tick); };
+  componentDidMount() { this.raf = requestAnimationFrame(this.tick); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  renderVals() {
+    const E = React.createElement, t = this.state.t;
+    const svg = kids => E('svg', { width: 520, height: 320, style: { position: 'absolute', left: 0, top: 0 } }, kids);
+    const stars = svg(Array.from({ length: 70 }, (_, i) => {
+      const x = hash(i) * 520, y = Math.pow(hash(i + 99), 1.4) * 240, r = 0.5 + hash(i + 7) * 1.1;
+      const tw = hash(i + 3) > 0.75 ? 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (1 + hash(i + 5) * 2) + i)) : 0.55 + hash(i + 11) * 0.4;
+      return E('circle', { key: i, cx: x, cy: y, r, fill: hash(i + 13) > 0.8 ? '#c9bfe8' : '#dbe9ff', opacity: tw });
+    }));
+    const motes = svg(Array.from({ length: 28 }, (_, i) => {
+      const sp = 8 + hash(i + 2) * 14, ph = (t * sp / 360 + hash(i + 4)) % 1;
+      const y = 330 - ph * 360, x = hash(i) * 520 + Math.sin(t * 0.6 + i) * 10;
+      const op = Math.sin(ph * Math.PI) * (0.5 + hash(i + 6) * 0.5), r = 1 + hash(i + 8) * 1.6;
+      return E('circle', { key: i, cx: x, cy: y, r, fill: hash(i + 9) > 0.5 ? '#9fd0ff' : '#c9bfe8', opacity: op, style: { filter: 'drop-shadow(0 0 3px #58abf6)' } });
+    }));
+    return { stars, motes };
+  }
+}
+</script>
+</body>
+</html>

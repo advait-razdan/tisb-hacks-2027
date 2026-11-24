@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:relative;width:620px;height:160px;background:#132038;border:2px solid #2d3f63;box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px #58abf633,inset 0 2px 0 #3a4f78,inset 0 -8px 16px #0b152699;overflow:hidden">
+<sc-if value="{{ bulbs }}" hint-placeholder-val="{{ false }}">{{ bulbsEl }}</sc-if>
+<sc-if value="{{ plainBig }}" hint-placeholder-val="{{ false }}"><h1 style="margin:0;font-family:Unbounded, 'Chakra Petch', system-ui, sans-serif;font-weight:700;font-size:84px;line-height:1;letter-spacing:-0.03em;color:#f3f1ec;white-space:nowrap;text-shadow:0 1px 0 #d6d2c8,0 2px 0 #bcb7ab,0 3px 0 #a19c90,0 4px 0 #878275,0 7px 12px rgba(0,0,0,.55)">TISB Hacks</h1></sc-if>
+<sc-if value="{{ plainSmall }}" hint-placeholder-val="{{ false }}"><h1 style="margin:0;font-family:Unbounded, 'Chakra Petch', system-ui, sans-serif;font-weight:700;font-size:70px;line-height:1;letter-spacing:-0.03em;color:#f3f1ec;white-space:nowrap;text-shadow:0 1px 0 #d6d2c8,0 2px 0 #bcb7ab,0 3px 0 #a19c90,0 4px 0 #878275,0 7px 12px rgba(0,0,0,.55)">TISB Hacks</h1></sc-if>
+<sc-if value="{{ neonBig }}" hint-placeholder-val="{{ false }}">{{ neonBigEl }}</sc-if>
+<sc-if value="{{ neonSmall }}" hint-placeholder-val="{{ false }}">{{ neonSmallEl }}</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:620,&quot;height&quot;:160},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;plain&quot;,&quot;neon&quot;,&quot;marquee&quot;,&quot;both&quot;],&quot;default&quot;:&quot;neon&quot;,&quot;tsType&quot;:&quot;'plain'|'neon'|'marquee'|'both'&quot;}}">
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const TEXT = 'TISB Hacks'.split('');
+const BULBS = (() => {
+  const pts = [], x0 = 13, x1 = 603, y0 = 13, y1 = 143, nx = 28, ny = 6;
+  for (let i = 0; i < nx; i++) pts.push([x0 + (x1 - x0) * i / nx, y0]);
+  for (let i = 0; i < ny; i++) pts.push([x1, y0 + (y1 - y0) * i / ny]);
+  for (let i = 0; i < nx; i++) pts.push([x1 - (x1 - x0) * i / nx, y1]);
+  for (let i = 0; i < ny; i++) pts.push([x0, y1 - (y1 - y0) * i / ny]);
+  return pts;
+})();
+
+class Component extends DCLogic {
+  state = { t: 0 };
+  spans = [];
+  refFns = TEXT.map((_, i) => el => { if (el) this.spans[i] = el; });
+  measure = () => { const s = this.spans; if (s.length < TEXT.length || s.some(e => !e)) return; this.cx = s.map(e => e.offsetLeft + e.offsetWidth / 2); };
+  tick = ts => { if (this.t0 == null) this.t0 = ts; this.setState({ t: (ts - this.t0) / 1000 }); this.raf = requestAnimationFrame(this.tick); };
+  componentDidMount() { this.raf = requestAnimationFrame(this.tick); this.mt = setInterval(this.measure, 500); if (document.fonts) document.fonts.ready.then(this.measure); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.mt); }
+  renderVals() {
+    const v = this.props.variant ?? 'neon', t = this.state.t;
+    const neon = v === 'neon' || v === 'both', bulbs = v === 'marquee' || v === 'both';
+    const reach = this.props.reach == null ? null : Number(this.props.reach);
+    this.onAt = this.onAt || [];
+    const letters = TEXT.map((ch, i) => {
+      let crossed;
+      if (reach != null) { if (!this.cx) this.measure(); crossed = !!this.cx && this.cx[i] <= reach; }
+      else crossed = t >= 0.4 + i * 0.14;
+      if (!crossed) { this.onAt[i] = null; return { ch, on: false }; }
+      if (this.onAt[i] == null) this.onAt[i] = t;
+      const on = t - this.onAt[i] < 0.25 ? hash(Math.floor(t * 20) + i * 7) > 0.4 : hash(Math.floor(t * 5) + i * 17) < 0.997;
+      return { ch, on };
+    });
+    const ONS = { color: '#f4fbff', textShadow: '0 3px 0 #1d3550,0 0 3px #ffffff,0 0 10px #8cc8ff,0 0 22px #58abf6,0 0 44px #58abf6aa' };
+    const OFFS = { color: '#2b4568', textShadow: '0 3px 0 #15253c' };
+    const neonH = size => React.createElement('h1', { style: { margin: 0, fontFamily: "Unbounded, 'Chakra Petch', system-ui, sans-serif", fontWeight: 500, fontSize: size, lineHeight: 1, letterSpacing: '-0.02em', whiteSpace: 'pre', display: 'flex' } }, letters.map((l, i) => React.createElement('span', { key: i, ref: this.refFns[i], style: l.on ? ONS : OFFS }, l.ch)));
+    const step = Math.floor(t * 9);
+    const E = React.createElement;
+    const bulbsEl = E('svg', { width: 616, height: 156, style: { position: 'absolute', left: 0, top: 0, overflow: 'visible' } }, BULBS.map(([x, y], i) => {
+      const lit = (i + step) % 3 === 0;
+      return E('circle', { key: i, cx: x, cy: y, r: 4.5, fill: lit ? '#fff3d1' : '#4a3d27', style: lit ? { filter: 'drop-shadow(0 0 3px #ffd480) drop-shadow(0 0 8px #ffb84d)' } : null });
+    }));
+    return { bulbs, bulbsEl, neonBigEl: neon && !bulbs ? neonH(84) : null, neonSmallEl: neon && bulbs ? neonH(70) : null, plainBig: !neon && !bulbs, plainSmall: !neon && bulbs, neonBig: neon && !bulbs, neonSmall: neon && bulbs };
+  }
+}
+</script>
+</body>
+</html>

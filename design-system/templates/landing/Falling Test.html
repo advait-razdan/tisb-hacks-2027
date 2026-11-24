@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Falling test</title>
+<style>
+html,body{margin:0;background:#0b1526;font-family:"JetBrains Mono",ui-monospace,monospace}body{height:500vh}
+a{color:#58abf6}a:hover{color:#bfe0ff}
+#view{position:fixed;inset:0;overflow:hidden}
+#cam{position:absolute;inset:0;perspective:1800px;perspective-origin:50% calc(30% + 7.5vh)}
+#fit{position:absolute;left:50%;top:calc(50% + 7.5vh);width:0;height:0;transform-style:preserve-3d}
+#stage{position:absolute;left:-700px;top:-500px;width:1400px;height:1000px;transform-style:preserve-3d;transform:translateY(60px) rotateX(76deg) rotateZ(-12deg)}
+#grp{position:absolute;left:-531px;top:-1026px;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0;transform:rotate(52deg)}
+#grp>div{position:absolute}
+.g{background:#0b1526}
+.rail{left:0;width:2650px;height:22px;background:#0d1830;border-radius:11px;mask-image:linear-gradient(to right,#000 2150px,transparent 2650px);transform:translateZ(-12px)}
+.wall{left:0;width:2650px;height:12px;mask-image:linear-gradient(to right,#000 2150px,transparent 2650px);transform-origin:top;transform:rotateX(-90deg)}
+.bld{position:absolute;transform-style:preserve-3d}.bld>div{position:absolute}
+#panel{position:fixed;left:16px;top:16px;z-index:10;background:rgba(11,21,38,.9);border:1px solid #1a2a47;border-radius:10px;padding:12px 14px;color:#dbe9ff;font-size:12px;line-height:1.5;width:260px}
+#panel h1{font:600 13px/1.2 inherit;margin:0 0 8px;color:#fff}
+#panel label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}#panel label span{opacity:.85}
+#panel input{margin:3px 0 0;accent-color:#58abf6}
+#panel input[type=range]{width:90px;margin:4px 0 0}#panel b{color:#fff;font-weight:600}
+#ro{margin-top:8px;color:#8cc6ff;font-size:11px;white-space:pre}
+#hint{position:fixed;right:16px;bottom:16px;z-index:10;color:#8cc6ff;font-size:12px;opacity:.8}
+</style></head><body>
+<div id="panel"><h1>Falling — scroll-linked</h1><div style="opacity:.6;margin-bottom:6px">camera moves from the lip (q 0.50)</div>
+<label><input type="range" id="k" min="1" max="8" step="0.05" value="2"><span>Acceleration curve <b id="kv">2.00</b></span></label>
+<label><input type="range" id="span" min="0.05" max="0.43" step="0.005" value="0.36"><span>Fall length (scroll) <b id="spanv">0.360</b></span></label>
+<div id="ro"></div></div>
+<div id="hint">scroll ↓ — the line starts falling at q 0.50</div>
+<div id="view"><div id="cam"><div id="fit"><div id="stage"><div id="grp">
+<div class="g" style="left:-1500px;top:-1400px;width:4200px;height:1400px"></div>
+<div class="g" style="left:-1500px;top:22px;width:4150px;height:12px"></div>
+<div class="g" style="left:-1500px;top:56px;width:4150px;height:12px"></div>
+<div class="g" style="left:-1500px;top:90px;width:4200px;height:1600px"></div>
+<div class="g" style="left:-1500px;top:0;width:1500px;height:90px"></div>
+<div class="g" style="left:2650px;top:0;width:50px;height:90px"></div>
+<div class="rail" style="top:0"></div><div class="wall" style="top:0;background:#24324d"></div><div class="wall" style="top:22px;background:#1a2a47"></div>
+<div class="rail" style="top:34px"></div><div class="wall" style="top:34px;background:#24324d"></div><div class="wall" style="top:56px;background:#1a2a47"></div>
+<div class="rail" style="top:68px"></div><div class="wall" style="top:68px;background:#24324d"></div><div class="wall" style="top:90px;background:#1a2a47"></div>
+<div id="blds" style="left:0;top:0;transform-style:preserve-3d"></div>
+<div data-keep="1" style="left:0;top:0;width:2650px;height:90px;transform:translate3d(0,0,1px)">
+<svg width="2650" height="90" style="display:block;overflow:visible;filter:drop-shadow(0 0 6px #58abf6)"><rect class="rr" x="0" y="3" height="16" rx="8" width="0" fill="#58abf6"></rect><rect class="rr" x="0" y="37" height="16" rx="8" width="0" fill="#58abf6"></rect><rect class="rr" x="0" y="71" height="16" rx="8" width="0" fill="#58abf6"></rect><g id="pulse" opacity="0"><rect class="pr" y="3" height="16" rx="8" width="70" fill="#bfe0ff"></rect><rect class="pr" y="37" height="16" rx="8" width="70" fill="#bfe0ff"></rect><rect class="pr" y="71" height="16" rx="8" width="70" fill="#bfe0ff"></rect><circle class="pc" cy="11" r="6" fill="#fff"></circle><circle class="pc" cy="45" r="6" fill="#fff"></circle><circle class="pc" cy="79" r="6" fill="#fff"></circle></g></svg>
+</div>
+<div data-keep="1" style="left:2700px;top:0;width:2400px;height:90px;transform-origin:0 0;transform:translateZ(1px) rotateY(90deg);transform-style:preserve-3d">
+<div id="whip" style="position:absolute;inset:0">
+<svg width="2400" height="90" style="display:block;overflow:visible;filter:drop-shadow(0 0 6px #58abf6)">
+<g id="piece"><rect class="hb" y="3" height="16" rx="8" fill="#58abf6"></rect><rect class="hb" y="37" height="16" rx="8" fill="#58abf6"></rect><rect class="hb" y="71" height="16" rx="8" fill="#58abf6"></rect></g>
+</svg>
+</div>
+<div id="edge" style="position:absolute;left:0;top:45px;width:1px;height:1px"></div>
+<div id="mark" style="position:absolute;left:0;top:45px;width:1px;height:1px"></div>
+</div>
+</div></div></div></div></div>
+<script>
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},lin=(a,b,x)=>clamp((x-a)/(b-a)),seg=(a,b,x)=>ease(lin(a,b,x));
+const GEND=2500,EDGE=2700,L=520,DROP=420,QA=0.42,QB=0.5,QC=0.62,QSNAP=0.68,QORB=0.66,QHAND=0.93;
+const $=id=>document.getElementById(id),O=k=>$('o'+k).checked;
+// Two plain buildings in track-group coords (x along the track, y across, z up).
+function box(x,y,w,d,h){return `<div class="bld" style="left:${x}px;top:${y}px;width:${w}px;height:${d}px"><div class="f" style="left:0;top:0;width:${w}px;height:${d}px;background:#1f2e4d;transform:translateZ(${h}px)"></div><div class="f" style="left:0;top:0;width:${w}px;height:${h}px;background:#0f1b33;transform-origin:top;transform:rotateX(90deg)"></div><div class="f" style="left:0;top:${d}px;width:${w}px;height:${h}px;background:#16243f;transform-origin:top;transform:rotateX(90deg)"></div><div class="f" style="left:0;top:0;width:${h}px;height:${d}px;background:#24324d;transform-origin:left;transform:rotateY(-90deg)"></div><div class="f" style="left:${w}px;top:0;width:${h}px;height:${d}px;background:#101c33;transform-origin:left;transform:rotateY(-90deg)"></div></div>`}
+$('blds').innerHTML=box(2150,-560,280,280,420)+box(2380,230,200,240,260);
+const stage=$('stage'),cam=$('cam'),fit=$('fit'),mark=$('mark'),edge=$('edge');
+const rr=[...document.querySelectorAll('.rr')],pr=[...document.querySelectorAll('.pr')],pc=[...document.querySelectorAll('.pc')],hb=[...document.querySelectorAll('.hb')];
+const R=id=>+$(id).value;let A=null,lastDim=null,dimEls=null;
+addEventListener('resize',()=>{A=null});
+addEventListener('input',()=>{$('kv').textContent=R('k').toFixed(2);$('spanv').textContent=R('span').toFixed(3)});
+function frame(){
+  const vh=innerHeight||1,q=clamp(scrollY/(3.4*vh));
+  const f=Math.min(innerWidth/1500,innerHeight/1100);fit.style.transform='scale('+f+')';
+  const p=Math.min(1,q/QA)*GEND/3100,run=EDGE-GEND;
+  const head=q<QA?p*3100:GEND+run*seg(QA,QB,q);
+  // --- scroll-linked waterfall: from the lip (QB) the hanging length follows u^K over SPAN of scroll — slow start, momentum builds, no pause. Snap when the hung length reaches L; keep going to L+DROP.
+  const K=R('k'),SPAN=R('span'),TOT=L+DROP,u=lin(QB,QB+SPAN,q);
+  const over=TOT*Math.pow(u,K),vn=Math.pow(u,K-1); // vn = slope relative to landing slope
+  const uB=Math.pow(L/TOT,1/K),qB=QB+SPAN*uB,broke=over>=L,landed=u>=1;
+  const hangW0=Math.min(over,L),hangX=Math.max(0,over-L);
+  // rear recoil + pulse, keyed off the snap point
+  const kr=broke?lin(qB,qB+0.1,q):0,kp=broke?lin(qB,qB+0.07,q):0;
+  const rear=broke?EDGE-Math.max(0,50*Math.sin(kr*12))*Math.exp(-3.5*kr):head;
+  rr.forEach(r=>r.setAttribute('width',rear));
+  const px=EDGE*(1-kp);pr.forEach(r=>r.setAttribute('x',px));pc.forEach(c=>c.setAttribute('cx',px));$('pulse').setAttribute('opacity',broke&&kp<1?1-kp:0);
+  hb.forEach(r=>{r.setAttribute('x',hangX);r.setAttribute('width',hangW0)});
+  mark.style.left=(hangX+hangW0/2)+'px';
+  // camera: pan (k1) then orbit from QCAM → QHAND
+  const k1=seg(0.42,0.52,q),uo=seg(QB,QHAND,q); // orbit starts the moment the line leaves the lip
+  const sc=1-0.3*uo,base='translateY(60px) rotateX(76deg) rotateZ(-12deg)';
+  const cur=uo>0?'translateY(60px) rotateX('+(76+14*uo)+'deg) rotateZ('+(-12+50*uo)+'deg) scale3d('+sc+','+sc+','+sc+')':base;
+  stage.style.transform=cur;
+  const W=innerWidth,H=innerHeight;
+  if(k1<=0&&uo<=0){cam.style.transform='none';A=null}
+  else{cam.style.transform='none';if(!A){if(uo>0)stage.style.transform=base;const r=edge.getBoundingClientRect();A={x:r.left,y:r.top};if(uo>0)stage.style.transform=cur}
+    const r=mark.getBoundingClientRect();let tx2=A.x+(Math.min(A.x,W*0.84)-A.x)*k1,ty2=A.y+(Math.min(A.y,H*0.8)-A.y)*k1;tx2+=(W/2-tx2)*uo;ty2+=(H*0.37-ty2)*uo;
+    cam.style.transform='translate('+(tx2-r.left)+'px,'+(ty2-r.top)+'px)'}
+  const d=1-0.9*uo;
+  if(d!==lastDim){lastDim=d;if(!dimEls)dimEls=[...document.querySelectorAll('#grp>div:not([data-keep]):not(#blds),.bld>div')];for(const el of dimEls)el.style.opacity=el.classList.contains('g')?Math.max(0,1-4*uo):d}
+  $('ro').textContent='q '+q.toFixed(3)+'  '+(q<QA?'fill':q<QB?'run':!broke?'pouring':landed?'landed':'falling')+'  snap@'+qB.toFixed(2)+'\nspeed '+Math.round(vn*100)+'%';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+<!-- @dsCard group="Timeline" height=330 subtitle="Done, current and upcoming phases" -->
+<style>.pv{padding:20px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbl{font:var(--text-eyebrow);color:var(--ink-muted);letter-spacing:.04em;margin:0 0 6px}</style>
+<div id="root"></div>
+<script>
+const h = React.createElement;
+const NS = window.TISBHacks2027Website_f901a2;
+const { Timeline } = NS;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'pv' }, h(Timeline, { items: [
+    { state: 'done', eyebrow: 'phase 1 · 1–5 feb', title: 'Build and preparation', body: 'Teams form, pick a theme and scope their idea. Online.' },
+    { state: 'current', eyebrow: 'phase 2 · 6 feb, 11:59 pm', title: 'Submission deadline', body: 'Upload your repo and a two-minute demo video. Online.' },
+    { eyebrow: 'phase 3 · 7 feb', title: 'Finals', body: 'Shortlisted teams present to judges on campus.' }] })));
+</script>

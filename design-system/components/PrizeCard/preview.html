@@ -1,0 +1,13 @@
+<!-- @dsCard group="Prizes" height=190 subtitle="First, second and third place" -->
+<style>.pv{padding:20px;display:flex;flex-direction:column;gap:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lbl{font:var(--text-eyebrow);color:var(--ink-muted);letter-spacing:.04em;margin:0 0 6px}</style>
+<div id="root"></div>
+<script>
+const h = React.createElement;
+const NS = window.TISBHacks2027Website_f901a2;
+const { PrizeCard } = NS;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'pv', style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 } },
+    h(PrizeCard, { first: true, place: '1', suffix: 'st', category: 'Senior', amount: '₹25,000', extra: 'Plus a certificate and a live demo slot.' }),
+    h(PrizeCard, { place: '2', suffix: 'nd', category: 'Senior', amount: '₹12,000', extra: 'Plus ₹4,000 in Emergent credits.' }),
+    h(PrizeCard, { place: '3', suffix: 'rd', category: 'Senior', amount: '₹8,000', extra: 'Plus a certificate.' })));
+</script>
