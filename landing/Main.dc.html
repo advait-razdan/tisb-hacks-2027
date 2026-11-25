@@ -913,15 +913,17 @@ class Component extends DCLogic {
     const corePts = [Q0].concat(bez(Q0, [-620, CYL - 560], [-600, CYL - 520], Q1, 18), bez(Q1, [-560, CYL - 330], [-700, CYL - 210], Q2, 22), bez(Q2, [-560, CYL - 80], [-580, CYL + 90], Q3, 22), bez(Q3, [-360, CYL + 110], [-330, CYL], Q4, 18));
     const core = poly(corePts, 10, 0, { cab: true });
     const cordPts = [[-940, CYL - 560]].concat(bez([-940, CYL - 560], [-1040, CYL - 560], [-1080, CYL - 700], [-1250, CYL - 820], 14));
-    const fan = [-60, 0, 60].map(dy => poly([[76, CYL + dy], [170, CYL + dy]], 16, core.len + 60, { cab: true }));
-    const cabMax = core.len + 60 + 94, cabT = (d) => 0.1 + 0.85 * d / cabMax;
-    const cabLines = [core].concat(fan);
+    // Port stubs: the lines' first stretch, from under the receptacle to x = 170 where the original lines begin. D runs negative from -L0 at P = 0 (L0 = the distance D covers in the 0.02 lead-in), so the charge arrives at x = 170 at exactly the moment and speed the original lines started with.
+    const DT0 = g.dMax + 160, L0 = DT0 / 30, xs = Math.max(0, 170 - L0), d0s = -(170 - xs);
+    const portStubs = [-60, 0, 60].map(dy => poly([[xs, CYL + dy], [170, CYL + dy]], 16, d0s));
+    const HK = 0.55, Lc = core.len, Lh = HK * (xs + 228); // cable core, then the hidden stretch through the plug and receptacle to the stub start, counted at HK of its length so the unseen part passes quicker (the charge still reappears at board speed)
+    const cabLines = [core];
     const cabStatic = [{ pts: corePts, w: 30, c: '#0e1627' }, { pts: corePts, w: 24, c: '#222e4b' }, { pts: corePts, w: 12, c: '#2b3858' }, { pts: corePts, w: 4, c: '#3a4a72' }, { pts: cordPts, w: 28, c: 'url(#cordG)' }];
-    [{ kind: 'usb', x: 0, y: CYL - 80, w: 70, d: 160, h: 20, r: 3, z: 0, cabAt: cabT(core.len + 60) },
+    [{ kind: 'usb', x: 0, y: CYL - 80, w: 70, d: 160, h: 20, r: 3, z: 0, cabAt: Lc + HK * 228 },
      { kind: 'tongue', x: -12, y: CYL - 44, w: 12, d: 88, h: 12, r: 2, z: 4, cabAt: 2 },
-     { kind: 'plug', x: -168, y: CYL - 58, w: 156, d: 116, h: 30, r: 8, z: -5, cabAt: cabT(core.len) },
+     { kind: 'plug', x: -168, y: CYL - 58, w: 156, d: 116, h: 30, r: 8, z: -5, cabAt: Lc + 10 },
      { kind: 'relief', x: -228, y: CYL - 26, w: 60, d: 52, h: 24, r: 6, z: -2, cabAt: 2 },
-     { kind: 'brick', x: -940, y: CYL - 660, w: 240, d: 160, h: 56, r: 12, z: 0, cabAt: 0.08 },
+     { kind: 'brick', x: -940, y: CYL - 660, w: 240, d: 160, h: 56, r: 12, z: 0, cabAt: -1 },
      { kind: 'plate', x: -880, y: CYL - 600, w: 110, d: 44, h: 1, r: 4, z: 56, cabAt: 2 }].forEach(c => parts.push(Object.assign({ at: Infinity }, c)));
     const pinRow = (c, side, lines) => {
       const ends = (lines || []).map(l => side === 'E' || side === 'W' ? l.end[1] : l.end[0]);
@@ -1035,7 +1037,7 @@ class Component extends DCLogic {
     const hitBox = (pts, pad, t) => { for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; if (Math.min(a[0], b[0]) - pad < t.x + t.w && Math.max(a[0], b[0]) + pad > t.x && Math.min(a[1], b[1]) - pad < t.y + t.h && Math.max(a[1], b[1]) + pad > t.y) return true; } return false; };
     const cabKeep = cabTiles.filter(t => hitBox(corePts, 16, t) || hitBox(cordPts, 14, t));
     const tileIdx = (x0, y0, x1, y1) => { const out = []; for (let j = Math.max(0, Math.floor(y0 / TH_)); j <= Math.min(TY - 1, Math.floor(y1 / TH_)); j++) for (let i = Math.max(0, Math.floor(x0 / TW_)); i <= Math.min(TX - 1, Math.floor(x1 / TW_)); i++) out.push(j * TX + i); cabKeep.forEach((t, k) => { if (x0 < t.x + t.w && x1 > t.x && y0 < t.y + t.h && y1 > t.y) out.push(TX * TY + k); }); return out; };
-    const allLines = g.lines.concat(stubs, cabLines);
+    const allLines = g.lines.concat(stubs, portStubs, cabLines);
     allLines.forEach(l => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; l.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); l.tiles = tileIdx(x0 - 12, y0 - 12, x1 + 12, y1 + 12); l.dStr = 'M' + l.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); });
     // Lit traces are drawn per segment (one <line> each, fixed order per tile) so a growing trace only repaints the segment its head is in, never the whole path's bbox.
     const tileSegs = []; for (let i = 0; i < TX * TY + cabKeep.length; i++) tileSegs.push([]);
@@ -1045,7 +1047,7 @@ class Component extends DCLogic {
     const tileGeo = []; for (let j = 0; j < TY; j++) for (let i = 0; i < TX; i++) tileGeo.push({ x: i * TW_, y: j * TH_, w: TW_, h: TH_, vb: (i * TW_) + ' ' + (j * TH_) + ' ' + TW_ + ' ' + TH_ });
     cabKeep.forEach(t => tileGeo.push({ x: t.x, y: t.y, w: t.w, h: t.h, vb: t.x.toFixed(1) + ' ' + t.y.toFixed(1) + ' ' + t.w.toFixed(1) + ' ' + t.h.toFixed(1) }));
     cabStatic.forEach(cs => { cs.d = 'M' + cs.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; cs.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); cs.tiles = tileIdx(x0 - 16, y0 - 16, x1 + 16, y1 + 16); });
-    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileSegs, tileIdx, cabStatic, cabMax });
+    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileSegs, tileIdx, cabStatic, core, Lc, Lh, HK, L0, d0s, F0: [-520, CY - 310] });
     return this.G;
   }
   renderVals() {
@@ -1053,7 +1055,9 @@ class Component extends DCLogic {
     const g0 = geo(q, t); this.g = g0;
     const p = Math.min(1, q / QA);
     const g = this.geo();
-    const DT = g.dMax + 160, D = lseg(0.02, 0.62, pc) * DT, cabS = lseg(0.1, 0.95, cu) * g.cabMax;
+    const DT = g.dMax + 160, D = Math.min(DT, Math.max(-g.L0, (pc - 0.02) / 0.6 * DT));
+    const vB = DT / (0.6 * PC * (1 - PW)), XQ = 0.9 * PW, Ltot = g.Lc + g.Lh, aQ = (Ltot - vB * XQ) / (XQ * XQ), xq = Math.max(0, PW - PR);
+    const cabS = PR >= PW ? Ltot : Math.max(0, Ltot - (vB * xq + aQ * xq * xq)); // charge distance from the brick; its speed at the port equals dD/dPR
     const drawnOf = (l) => Math.max(0, Math.min(l.len, (l.cab ? cabS : D) - l.d0));
     const uo = g0.uo;
     const boardOp = (1 - 0.92 * uo).toFixed(3), matOp = Math.max(0, 1 - 1.1 * uo).toFixed(3), glowOp = Math.max(0, 1 - 3 * uo).toFixed(3);
@@ -1092,7 +1096,7 @@ class Component extends DCLogic {
       plate: ['#141c30', '#2b3754', '#141c30', '#2b3754']
     };
     const parts = g.parts.map(c => {
-      const on = c.cabAt != null ? cu >= c.cabAt : lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
+      const on = c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
       let mk;
       if (c.kind === 'ic' || c.kind === 'mem') mk = { mx: 10, my: 10, mw: 10, mh: 10, mr: 999 };
       else if (c.kind === 'ecap') mk = { mx: c.w * 0.2, my: c.d * 0.2, mw: c.w * 0.6, mh: c.d * 0.6, mr: 999 };
@@ -1119,7 +1123,7 @@ class Component extends DCLogic {
     const pSplit = (0.02 + (g.main.end.dist + 40) / DT * 0.6) * PC, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
     const rp = (p) => PW + p * (1 - PW); // board-story P -> raw hero fraction
     const K0 = [
-      [0.012, 400, CY, 2.2, 56, 0],
+      [0.00, 400, CY, 2.2, 56, 0],
       [pSplit, 600, CY, 2.0, 56, 0],
       [pSplit + 0.2 * PC, 1200, CY + 140, 0.70, 55, 0],
       ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
@@ -1131,7 +1135,7 @@ class Component extends DCLogic {
     ];
     // Power phase (PR 0..PW): open on the brick, cable and plug, then follow the charge to the port; K0[0] is where the board story used to start.
     const pm = window.innerWidth < 720 ? 1.5 : 1; // phones: fit is width-bound, so the cable scene needs more zoom to read
-    const K = [[0, -520, CY - 310, 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 80, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY - 60, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
+    const K = [[0, g.F0[0], g.F0[1], 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 80, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY - 60, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
     const cam = (j) => {
       let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
       const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
@@ -1142,7 +1146,17 @@ class Component extends DCLogic {
       return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
     };
     const rx = Math.max(0, Math.min(90, cam(4))), rz = Math.max(0, Math.min(90, cam(5)));
-    const camT = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) translate(' + (BW / 2 - cam(1)).toFixed(1) + 'px,' + (BH / 2 - cam(2)).toFixed(1) + 'px)';
+    // Focus follows the charge from the brick to the split, so the camera never parks: on the cable a straight glide from the scene centre (F0) to the opening framing, pulled toward the charge mid-way; on the board the head plus a lead that shrinks to meet the pSplit keyframe (600, CY).
+    let fx = cam(1), fy = cam(2);
+    if (P < pSplit) {
+      const headX = 170 + Math.min(450, Math.max(D, g.d0s)), lead = 230 - 250 * Math.min(1, P / pSplit), F1 = [170 + Math.max(-g.L0, g.d0s) + 230, CY];
+      if (PR < PW) {
+        const tq = Ltot ? cabS / Ltot : 1, hp = cabS <= g.Lc ? pointAt(g.core, cabS) : [-228 + (cabS - g.Lc) / g.HK, CY - 60], w = 1.8 * tq * (1 - tq);
+        fx = g.F0[0] + (F1[0] - g.F0[0]) * tq; fy = g.F0[1] + (F1[1] - g.F0[1]) * tq;
+        fx += w * (hp[0] - fx); fy += w * (hp[1] - fy);
+      } else { fx = headX + lead; fy = CY; }
+    }
+    const camT = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) translate(' + (BW / 2 - fx).toFixed(1) + 'px,' + (BH / 2 - fy).toFixed(1) + 'px)';
     const S = this.state.fit * Math.max(0.5, cam(3));
     const lift = uo * ((window.innerHeight || 800) * 0.17 + g0.anchorX * S);
     const fitT = 'translate(0,' + (-lift).toFixed(1) + 'px) scale(' + S.toFixed(4) + ')';

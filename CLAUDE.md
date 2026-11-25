@@ -23,10 +23,16 @@ keyframes for the phase are in PR; the board story's `K0` is remapped through `r
    relief and a bezier cable to a brick (all `parts` with a `z` offset where needed, drawn in the
    board plane left of x = 0; the far grid is 1150px below, so nothing "rests" on it and the wall
    is off screen: the brick's mains cord fades out top-left with a gradient stroke). The cable's
-   lit core and the three fan stubs into the lines are per-segment lines like the traces, driven
-   by `cabS` (progress `cu`), in their own off-board tiles (`cabKeep`). Brick LED on at cu 0.08,
-   plug indicator and receptacle rim when the charge reaches them (`cabAt`). Camera opens wide on
-   the brick, follows the charge to the port, then swings onto the lines (phones get 1.5× zoom).
+   lit core is a per-segment line like the traces, in its own off-board tiles (`cabKeep`). One
+   charge, no seam: `cabS` (distance from the brick, quadratic in scroll so it decelerates to the
+   board speed at the port) runs the cable and the hidden stretch under the plug/receptacle
+   (counted at `HK` of its length); then `D` takes over at exactly −L0 (= DT/30, what D covers in
+   its 0.02 lead-in) along three `portStubs` from under the receptacle to x = 170, so the original
+   lines start at their original moment and speed. Brick LED on at cu 0.06, plug indicator and
+   receptacle rim when the charge reaches them (`cabAt` in cabS distance). Camera: zoom/tilt from
+   keyframes, but the focus tracks the charge until pSplit (glide F0 → opening framing on the
+   cable, head + shrinking lead on the board, meeting the (600, CY) keyframe), so it never parks.
+   Phones get 1.5× zoom in the phase.
    `landing/Scaffold-2026-11-26.dc.html` and tag `scaffold-2026-11-26` are the page before this.
 1. P 0 → ~0.45: three thick lines leave the receptacle, split into 6-line bundles with
    45° cut corners, power the board. Camera: close on the lines, zooms out when they split.
