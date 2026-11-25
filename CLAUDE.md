@@ -57,12 +57,15 @@ in `ORDER`; keep the About cards first, the logo overlay hovers over whatever fo
 Advait's rule: the blue lines must never be off screen. So the handoff to the next box starts
 when the next box's top reaches 72% of the viewport OR the current box's bottom reaches 55%,
 whichever is first (scroll only fires the handoff: next top above 40% or current bottom above
-20%, hysteresis to 60%/40%; the travel itself runs on a clock, `FLOW_MS` = 1200 ms via a short
+20%, hysteresis to 60%/40%; the travel itself runs on a clock, `FLOW_MS` = 1600 ms via a short
 rAF loop in `flowStep`, so the lines rest on each block and glide at the same speed however fast
 the page scrolls; the one sanctioned exception to "no per-frame setState"); targets include their section heading so a bracket never
 runs through text; legs on a shared edge shrink to keep a 48px gap; a `data-split` grid taller than 0.7vh (phone) is split into its child cards
 (never the FAQ list or a card: on a short laptop screen it zig-zagged between questions); a target
-beside the previous one (same row) is skipped; the photo strip is deliberately not a target. Only
+beside the previous one (same row) is skipped; the photo strip is deliberately not a target. The FAQ list
+(`data-brk-top`) gets a top-and-sides layout, TL + TR only, so open answers are never covered; its
+third bracket fades out (`o2`) while resting there, and it leaves when its top nears the edge;
+each `<details>` calls `remeasure` on toggle. Only
 3-bracket layouts (two-bracket ones draw the third on top of the first = overlapping lines), and
 each bracket flows to the nearest corner of the next box (`this.LAYS`) so paths never cross. Verify with a 40px-step
 scroll sweep that checks a bracket path intersects the viewport at every step (both widths). → Details (stats + countdown to the next
