@@ -56,7 +56,9 @@ in document order; the brackets flow from one to the next with a different layou
 in `ORDER`; keep the About cards first, the logo overlay hovers over whatever follows the hero).
 Advait's rule: the blue lines must never be off screen. So the handoff to the next box starts
 when the next box's top reaches 72% of the viewport OR the current box's bottom reaches 55%,
-whichever is first; a `data-split` grid taller than 0.7vh (phone) is split into its child cards
+whichever is first (short travel windows: next top 62%→38%, current bottom 42%→20%, so the
+lines rest more than they travel); targets include their section heading so a bracket never
+runs through text; legs on a shared edge shrink to keep a 48px gap; a `data-split` grid taller than 0.7vh (phone) is split into its child cards
 (never the FAQ list or a card: on a short laptop screen it zig-zagged between questions); a target
 beside the previous one (same row) is skipped; the photo strip is deliberately not a target. Only
 3-bracket layouts (two-bracket ones draw the third on top of the first = overlapping lines), and
