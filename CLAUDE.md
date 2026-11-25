@@ -51,13 +51,16 @@ in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 
 ## After the hero (Main.dc.html, sections in order)
 Fixed nav (fades in at P>0.05; links About · Themes · Timeline · Sub-events · Prizes · FAQ + Register)
-→ About (the first two of fifteen bracket targets, `boxRefs[i]` = `box<i>Ref` in the template,
+→ About (the first two of fourteen bracket targets, `boxRefs[i]` = `box<i>Ref` in the template,
 in document order; the brackets flow from one to the next with a different layout each, order
 in `ORDER`; keep the About cards first, the logo overlay hovers over whatever follows the hero).
 Advait's rule: the blue lines must never be off screen. So the handoff to the next box starts
 when the next box's top reaches 72% of the viewport OR the current box's bottom reaches 55%,
-whichever is first; a target taller than 0.7vh (phone grids, photo strip) is split into its
-children; a target beside the previous one (same row) is skipped. Verify with a 40px-step
+whichever is first; a `data-split` grid taller than 0.7vh (phone) is split into its child cards
+(never the FAQ list or a card: on a short laptop screen it zig-zagged between questions); a target
+beside the previous one (same row) is skipped; the photo strip is deliberately not a target. Only
+3-bracket layouts (two-bracket ones draw the third on top of the first = overlapping lines), and
+each bracket flows to the nearest corner of the next box (`this.LAYS`) so paths never cross. Verify with a 40px-step
 scroll sweep that checks a bracket path intersects the viewport at every step (both widths). → Details (stats + countdown to the next
 milestone) → Themes → Timeline (5 phases + finals-day agenda) → Sub-events → Prizes →
 Sponsors → FAQ (`<details>`) → Team → Register (in-page form) → footer.
