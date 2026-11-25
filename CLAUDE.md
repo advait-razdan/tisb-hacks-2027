@@ -13,8 +13,21 @@ whose `renderVals()` returns the template's inputs. `./support.js` is the runtim
 They run in any browser from `scripts/serve.py`. Keep the `<script src="./support.js">`
 head line exactly as is.
 
-## The hero, in order (scroll fraction P of the 800vh hero)
-1. P 0 → ~0.45: three thick lines enter from a connector, split into 6-line bundles with
+## The hero, in order
+The hero is 864vh. `PR` = raw scroll fraction (`y / (SV·vh)`, `SV = SV0 + PWV` = 6.4 + 0.64); the
+first `PW` (= PWV/SV ≈ 0.09) of it is the USB-C power phase, and `P = lin(PW, 1, PR)` is the board
+story below, so every P-keyed timing (chipP, PQ0, the loop) is untouched by the phase. Camera
+keyframes for the phase are in PR; the board story's `K0` is remapped through `rp()`.
+0. PR 0 → PW: USB-C power. A receptacle on the board's left edge (x 0..70 at CY), a plug, strain
+   relief and a bezier cable to a brick (all `parts` with a `z` offset where needed, drawn in the
+   board plane left of x = 0; the far grid is 1150px below, so nothing "rests" on it and the wall
+   is off screen: the brick's mains cord fades out top-left with a gradient stroke). The cable's
+   lit core and the three fan stubs into the lines are per-segment lines like the traces, driven
+   by `cabS` (progress `cu`), in their own off-board tiles (`cabKeep`). Brick LED on at cu 0.08,
+   plug indicator and receptacle rim when the charge reaches them (`cabAt`). Camera opens wide on
+   the brick, follows the charge to the port, then swings onto the lines (phones get 1.5× zoom).
+   `landing/Scaffold-2026-11-26.dc.html` and tag `scaffold-2026-11-26` are the page before this.
+1. P 0 → ~0.45: three thick lines leave the receptacle, split into 6-line bundles with
    45° cut corners, power the board. Camera: close on the lines, zooms out when they split.
 2. The chip lights (`chipP`, computed from geometry) → camera loop: drift left, lift,
    sweep right and down to a top-down view of the "TISB HACKS" chip (`PQ0`).
@@ -47,6 +60,8 @@ in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 - A growing trace is per-segment `<line>`s (only the head segment changes per frame), never
   a long `<path>` with an animated `stroke-dasharray` — that repaints the whole path bbox
   every frame. No CSS animation on anything inside the trace tiles.
+- No `transform` on the `parts` containers unless the part needs a z offset (`zt` is 'none'
+  otherwise): a `translateZ(0)` on all of them doubled compositor tile memory mid-hero.
 - Never put `opacity` on an element whose children need `transform-style: preserve-3d`
   — it flattens them. Dim leaves individually (`boardOp`, `matOp`).
 - No per-frame `setState`. Stars twinkle/drift with CSS animations.

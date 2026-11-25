@@ -93,7 +93,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <a href="#about" onclick="{{ closeMenu }}">About</a><a href="#themes" onclick="{{ closeMenu }}">Themes</a><a href="#timeline" onclick="{{ closeMenu }}">Timeline</a><a href="#sub-events" onclick="{{ closeMenu }}">Sub-events</a><a href="#prizes" onclick="{{ closeMenu }}">Prizes</a><a href="#sponsors" onclick="{{ closeMenu }}">Sponsors</a><a href="#faq" onclick="{{ closeMenu }}">FAQ</a><a href="#register" onclick="{{ closeMenu }}">{{ ctaLabel }}</a>
 </nav>
 </sc-if>
-<section ref="{{ heroRef }}" id="top" data-screen-label="Hero" style="position:relative;height:800vh;z-index:1">
+<section ref="{{ heroRef }}" id="top" data-screen-label="Hero" style="position:relative;height:864vh;z-index:1">
 <div style="position:sticky;top:0;height:100vh;overflow:hidden">
 <div style="position:absolute;inset:0;perspective:2000px;perspective-origin:50% 30%">
 <div style="position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d;transform:{{ fitT }}">
@@ -109,7 +109,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <svg width="{{ tile.w }}" height="{{ tile.h }}" viewBox="{{ tile.vb }}" aria-hidden="true" style="position:absolute;left:{{ tile.x }}px;top:{{ tile.y }}px;overflow:hidden;opacity:{{ tile.op }}">
 <rect x="0" y="0" width="2800" height="2600" rx="32" fill="#0f1a30" stroke="#1a2a47" stroke-width="4"></rect>
 <sc-for list="{{ tile.holes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ v.r }}" fill="#0b1526" stroke="#24324d" stroke-width="{{ v.sw }}"></circle></sc-for>
-<sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="#1b2944" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
+<defs><linearGradient id="cordG" gradientUnits="userSpaceOnUse" x1="-940" y1="740" x2="-1250" y2="480"><stop offset="0" stop-color="#253150"></stop><stop offset="1" stop-color="#253150" stop-opacity="0"></stop></linearGradient></defs>
+<sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="{{ l.c }}" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
 <sc-for list="{{ tile.segs }}" as="s" hint-placeholder-count="0"><line x1="{{ s.x1 }}" y1="{{ s.y1 }}" x2="{{ s.x2 }}" y2="{{ s.y2 }}" stroke="#58abf6" stroke-width="{{ s.w }}" stroke-linecap="round" opacity="{{ s.op }}"></line></sc-for>
 <sc-for list="{{ tile.pins }}" as="pn" hint-placeholder-count="0"><rect x="{{ pn.x }}" y="{{ pn.y }}" width="{{ pn.w }}" height="{{ pn.h }}" rx="1.5" fill="{{ pn.fill }}"></rect></sc-for>
 <sc-for list="{{ tile.pads }}" as="pd" hint-placeholder-count="0"><rect x="{{ pd.x }}" y="{{ pd.y }}" width="{{ pd.w }}" height="{{ pd.h }}" rx="6" fill="{{ pd.fill }}" stroke="{{ pd.stroke }}" stroke-width="2"></rect></sc-for>
@@ -125,7 +126,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </div>
 </sc-for>
 <sc-for list="{{ parts }}" as="c" hint-placeholder-count="0">
-<div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.d }}px;transform-style:preserve-3d">
+<div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.d }}px;transform-style:preserve-3d;transform:{{ c.zt }}">
 <div style="position:absolute;left:0;top:0;width:{{ c.w }}px;height:{{ c.d }}px;border-radius:{{ c.r }}px;background:{{ c.top }};box-shadow:inset 0 0 0 2px {{ c.rim }};transform:translateZ({{ c.h }}px);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;left:{{ c.r }}px;top:{{ c.d }}px;width:{{ c.wi }}px;height:{{ c.h }}px;background:{{ c.south }};transform-origin:top;transform:translateZ({{ c.h }}px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;left:{{ c.w }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:left;transform:translateZ({{ c.h }}px) rotateY(90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
@@ -655,7 +656,6 @@ function build() {
 }
 
 const FIXED = [
-  { kind: 'conn', x: 40, y: 1120, w: 130, d: 360, h: 50, r: 8 },
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
   { kind: 'ecap', x: 230, y: 1530, w: 84, d: 84, h: 64, r: 42 },
@@ -672,7 +672,7 @@ const FIXED = [
 ];
 
 
-const PC = 0.902, SV = 6.4, FLOW_MS = 1200; // bracket travel time between boxes
+const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes
 // Camera loop onto the chip (keyframes [P, x, y, zoom, rotateX, rotateZ] between the wide view and the top-down landing at PQ0).
 // Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
 // run bottom-right -> top-left, loop late); 'early' = the drift left and lift begin before the chip lights, on an arc.
@@ -731,7 +731,7 @@ const PRIZES = { // Budget.xlsx
 const prizeRows = rows => rows.map(([place, suffix, amount, extra], i) => ({ place, suffix, amount, extra, cls: i === 0 ? 'th-prize--first' : '' }));
 
 class Component extends DCLogic {
-  state = { P: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false };
+  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false };
   cdValRef = React.createRef(); cdLabRef = React.createRef(); subRef = React.createRef();
   toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
   closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
@@ -783,7 +783,7 @@ class Component extends DCLogic {
     if (phases[1].cls.includes('current')) phases[2].cls = '';
     const done = this.state.regDone;
     return {
-      hintOp: 1 - lin(0, 0.05, P), menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
+      hintOp: 1 - lin(0, 0.04, this.state.PR), menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
       toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, remeasure: this.remeasure, setKind: this.setKind, pickSub: this.pickSub, resetReg: this.resetReg, submitReg: this.submitReg,
       ctaLabel: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens ' + fmtDate(EVENT.regOpens, true) : open ? 'Register your team' : 'Registration closed',
       cdValue: cd.value, cdLabel: cd.label, cdTitle: cd.title, cdValRef: this.cdValRef, cdLabRef: this.cdLabRef, subRef: this.subRef,
@@ -802,10 +802,11 @@ class Component extends DCLogic {
     this.geo();
     const r = el.getBoundingClientRect();
     const vh = window.innerHeight || 1, y = -r.top;
-    const Pp = clamp(y / (SV * vh)), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const PR = clamp(y / (SV * vh)), Pp = lin(PW, 1, PR), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
     const fit = Math.min(window.innerWidth / 1500, window.innerHeight / 960);
     const next = {};
     if (Math.abs(Pp - this.state.P) > 0.0003 || Pp === 0 || Pp === 1) next.P = Pp;
+    if (Math.abs(PR - this.state.PR) > 0.0003 || PR === 0 || PR === 1) next.PR = PR;
     if (q !== this.state.q) next.q = q;
     if (q2 !== this.state.q2) next.q2 = q2;
     if (fit !== this.state.fit) next.fit = fit;
@@ -904,6 +905,23 @@ class Component extends DCLogic {
     };
     g.targets.forEach(addPart);
     FIXED.forEach(c => { if (free(c.x, c.y, c.w, c.d, 6) && !near(c.x, c.y, c.w, c.d, 0)) addPart(Object.assign({}, c)); });
+    // USB-C power. A receptacle on the board's left edge, a plug + strain relief and a cable to a brick, all drawn in the board plane left of x = 0 (the far grid is 1150px below, so a wall is off screen: the brick's mains cord fades out toward the top left). Lit by the power phase (cu, before the board story), not by D. cabAt = the cu at which a part lights.
+    const bez = (p0, p1, p2, p3, m) => { const o = []; for (let k = 1; k <= m; k++) { const t = k / m, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
+    const poly = (pts, w, d0, extra) => { const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); return Object.assign({ pts, cum, len: cum[cum.length - 1], d0, w }, extra || {}); };
+    const Q0 = [-700, CY - 560], Q1 = [-580, CY - 420], Q2 = [-640, CY - 150], Q3 = [-470, CY + 100], Q4 = [-228, CY];
+    const corePts = [Q0].concat(bez(Q0, [-620, CY - 560], [-600, CY - 520], Q1, 18), bez(Q1, [-560, CY - 330], [-700, CY - 210], Q2, 22), bez(Q2, [-560, CY - 80], [-580, CY + 90], Q3, 22), bez(Q3, [-360, CY + 110], [-330, CY], Q4, 18));
+    const core = poly(corePts, 10, 0, { cab: true });
+    const cordPts = [[-940, CY - 560]].concat(bez([-940, CY - 560], [-1040, CY - 560], [-1080, CY - 700], [-1250, CY - 820], 14));
+    const fan = [-60, 0, 60].map(dy => poly([[76, CY + dy], [170, CY + dy]], 16, core.len + 60, { cab: true }));
+    const cabMax = core.len + 60 + 94, cabT = (d) => 0.1 + 0.85 * d / cabMax;
+    const cabLines = [core].concat(fan);
+    const cabStatic = [{ pts: corePts, w: 30, c: '#0e1627' }, { pts: corePts, w: 24, c: '#222e4b' }, { pts: corePts, w: 12, c: '#2b3858' }, { pts: corePts, w: 4, c: '#3a4a72' }, { pts: cordPts, w: 28, c: 'url(#cordG)' }];
+    [{ kind: 'usb', x: 0, y: CY - 80, w: 70, d: 160, h: 20, r: 3, z: 0, cabAt: cabT(core.len + 60) },
+     { kind: 'tongue', x: -12, y: CY - 44, w: 12, d: 88, h: 12, r: 2, z: 4, cabAt: 2 },
+     { kind: 'plug', x: -168, y: CY - 58, w: 156, d: 116, h: 30, r: 8, z: -5, cabAt: cabT(core.len) },
+     { kind: 'relief', x: -228, y: CY - 26, w: 60, d: 52, h: 24, r: 6, z: -2, cabAt: 2 },
+     { kind: 'brick', x: -940, y: CY - 660, w: 240, d: 160, h: 56, r: 12, z: 0, cabAt: 0.08 },
+     { kind: 'plate', x: -880, y: CY - 600, w: 110, d: 44, h: 1, r: 4, z: 56, cabAt: 2 }].forEach(c => parts.push(Object.assign({ at: Infinity }, c)));
     const pinRow = (c, side, lines) => {
       const ends = (lines || []).map(l => side === 'E' || side === 'W' ? l.end[1] : l.end[0]);
       const span = side === 'E' || side === 'W' ? [c.y, c.d] : [c.x, c.w];
@@ -1011,38 +1029,46 @@ class Component extends DCLogic {
     const chipP = 0.02 + g.chipAt / (g.dMax + 160) * 0.6;
     PQ0 = (chipP + 0.14) * PC;
     const TX = 6, TY = 6, TW_ = BW / TX, TH_ = BH / TY;
-    const tileIdx = (x0, y0, x1, y1) => { const out = []; for (let j = Math.max(0, Math.floor(y0 / TH_)); j <= Math.min(TY - 1, Math.floor(y1 / TH_)); j++) for (let i = Math.max(0, Math.floor(x0 / TW_)); i <= Math.min(TX - 1, Math.floor(x1 / TW_)); i++) out.push(j * TX + i); return out; };
-    const allLines = g.lines.concat(stubs);
+    // Cable tiles: the off-board region left of the port, cut like the board (small planes), keeping only the tiles the cable or cord passes through.
+    const cabTiles = []; for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) cabTiles.push({ x: -1300 + i * 1300 / 3, y: CY - 860 + j * 500, w: 1300 / 3, h: 500 });
+    const hitBox = (pts, pad, t) => { for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; if (Math.min(a[0], b[0]) - pad < t.x + t.w && Math.max(a[0], b[0]) + pad > t.x && Math.min(a[1], b[1]) - pad < t.y + t.h && Math.max(a[1], b[1]) + pad > t.y) return true; } return false; };
+    const cabKeep = cabTiles.filter(t => hitBox(corePts, 16, t) || hitBox(cordPts, 14, t));
+    const tileIdx = (x0, y0, x1, y1) => { const out = []; for (let j = Math.max(0, Math.floor(y0 / TH_)); j <= Math.min(TY - 1, Math.floor(y1 / TH_)); j++) for (let i = Math.max(0, Math.floor(x0 / TW_)); i <= Math.min(TX - 1, Math.floor(x1 / TW_)); i++) out.push(j * TX + i); cabKeep.forEach((t, k) => { if (x0 < t.x + t.w && x1 > t.x && y0 < t.y + t.h && y1 > t.y) out.push(TX * TY + k); }); return out; };
+    const allLines = g.lines.concat(stubs, cabLines);
     allLines.forEach(l => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; l.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); l.tiles = tileIdx(x0 - 12, y0 - 12, x1 + 12, y1 + 12); l.dStr = 'M' + l.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); });
     // Lit traces are drawn per segment (one <line> each, fixed order per tile) so a growing trace only repaints the segment its head is in, never the whole path's bbox.
-    const tileSegs = []; for (let i = 0; i < TX * TY; i++) tileSegs.push([]);
+    const tileSegs = []; for (let i = 0; i < TX * TY + cabKeep.length; i++) tileSegs.push([]);
     allLines.forEach(l => { for (let k = 1; k < l.pts.length; k++) { const a = l.pts[k - 1], b = l.pts[k], pd = l.w / 2 + 2, s = { l, a, b, s0: l.cum[k - 1], s1: l.cum[k], x1: a[0].toFixed(1), y1: a[1].toFixed(1) }; tileIdx(Math.min(a[0], b[0]) - pd, Math.min(a[1], b[1]) - pd, Math.max(a[0], b[0]) + pd, Math.max(a[1], b[1]) + pd).forEach(ti => tileSegs[ti].push(s)); } });
     pins.forEach(pn => { pn.tiles = tileIdx(pn.x, pn.y, pn.x + pn.w, pn.y + pn.h); });
     holes.forEach(h => { h.tiles = tileIdx(h.x - h.r - 4, h.y - h.r - 4, h.x + h.r + 4, h.y + h.r + 4); });
     const tileGeo = []; for (let j = 0; j < TY; j++) for (let i = 0; i < TX; i++) tileGeo.push({ x: i * TW_, y: j * TH_, w: TW_, h: TH_, vb: (i * TW_) + ' ' + (j * TH_) + ' ' + TW_ + ' ' + TH_ });
-    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileSegs, tileIdx });
+    cabKeep.forEach(t => tileGeo.push({ x: t.x, y: t.y, w: t.w, h: t.h, vb: t.x.toFixed(1) + ' ' + t.y.toFixed(1) + ' ' + t.w.toFixed(1) + ' ' + t.h.toFixed(1) }));
+    cabStatic.forEach(cs => { cs.d = 'M' + cs.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; cs.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); cs.tiles = tileIdx(x0 - 16, y0 - 16, x1 + 16, y1 + 16); });
+    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileSegs, tileIdx, cabStatic, cabMax });
     return this.G;
   }
   renderVals() {
-    const { q, hand } = this.state, t = this.state.t || 0, P = this.state.P, pc = clamp01(P / PC);
+    const { q, hand } = this.state, t = this.state.t || 0, P = this.state.P, PR = this.state.PR, pc = clamp01(P / PC), cu = lseg(0, PW, PR);
     const g0 = geo(q, t); this.g = g0;
     const p = Math.min(1, q / QA);
     const g = this.geo();
-    const DT = g.dMax + 160, D = lseg(0.02, 0.62, pc) * DT;
+    const DT = g.dMax + 160, D = lseg(0.02, 0.62, pc) * DT, cabS = lseg(0.1, 0.95, cu) * g.cabMax;
+    const drawnOf = (l) => Math.max(0, Math.min(l.len, (l.cab ? cabS : D) - l.d0));
     const uo = g0.uo;
     const boardOp = (1 - 0.92 * uo).toFixed(3), matOp = Math.max(0, 1 - 1.1 * uo).toFixed(3), glowOp = Math.max(0, 1 - 3 * uo).toFixed(3);
     const cp = g.chipP, done = lseg(cp + 0.07, cp + 0.14, pc);
     const tiles = g.tileGeo.map((tg, ti) => ({ x: tg.x, y: tg.y, w: tg.w, h: tg.h, vb: tg.vb, op: boardOp, holes: [], lines: [], segs: g.tileSegs[ti].map(s => {
-      const drawn = Math.max(0, Math.min(s.l.len, D - s.l.d0));
+      const drawn = drawnOf(s.l);
       const e = drawn >= s.s1 ? s.b : drawn > s.s0 ? pointAt(s.l, drawn) : s.a;
       return { x1: s.x1, y1: s.y1, x2: e[0].toFixed(1), y2: e[1].toFixed(1), w: s.l.w, op: drawn > s.s0 ? 1 : 0 };
     }), pins: [], pads: [], heads: [] }));
     g.allLines.forEach(l => {
-      const drawn = Math.max(0, Math.min(l.len, D - l.d0)), full = drawn >= l.len - 0.5;
-      const v = { d: l.dStr, w: l.w };
+      const drawn = drawnOf(l), full = drawn >= l.len - 0.5;
+      const v = { d: l.dStr, w: l.w, c: '#1b2944' };
       l.tiles.forEach(ti => tiles[ti].lines.push(v));
       if (drawn > 0 && !full && l.w > 3) { const q = pointAt(l, drawn), r = l.w > 8 ? 8 : 3.5; g.tileIdx(q[0] - r, q[1] - r, q[0] + r, q[1] + r).forEach(ti => tiles[ti].heads.push({ x: q[0], y: q[1], r })); }
     });
+    g.cabStatic.forEach(cs => { const v = { d: cs.d, w: cs.w, c: cs.c }; cs.tiles.forEach(ti => tiles[ti].lines.unshift(v)); });
     g.holes.forEach(h => h.tiles.forEach(ti => tiles[ti].holes.push(h)));
     const lit = (at) => D >= at;
     const COL = {
@@ -1056,20 +1082,29 @@ class Component extends DCLogic {
       hdr: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
       hdrv: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
       xtal: ['#1e2a42', '#33435f', '#607090', '#f3f1ec'],
-      led: ['#16213a', '#26354f', '#58abf6', '#e9f4ff']
+      led: ['#16213a', '#26354f', '#58abf6', '#e9f4ff'],
+      usb: ['#2b3a58', '#4a5f85', '#2b3a58', '#58abf6'],
+      tongue: ['#8ea2c4', '#b7c6e0', '#8ea2c4', '#b7c6e0'],
+      plug: ['#161f36', '#273452', '#161f36', '#58abf6'],
+      relief: ['#131b30', '#1f2a44', '#131b30', '#1f2a44'],
+      brick: ['#1a2238', '#2b3754', '#1a2238', '#bfe0ff'],
+      plate: ['#141c30', '#2b3754', '#141c30', '#2b3754']
     };
     const parts = g.parts.map(c => {
-      const on = lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
+      const on = c.cabAt != null ? cu >= c.cabAt : lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
       let mk;
       if (c.kind === 'ic' || c.kind === 'mem') mk = { mx: 10, my: 10, mw: 10, mh: 10, mr: 999 };
       else if (c.kind === 'ecap') mk = { mx: c.w * 0.2, my: c.d * 0.2, mw: c.w * 0.6, mh: c.d * 0.6, mr: 999 };
-      else if (c.kind === 'conn') mk = { mx: 34, my: 44, mw: 60, mh: c.d - 88, mr: 6 };
+      else if (c.kind === 'plug') mk = { mx: 104, my: 52, mw: 36, mh: 12, mr: 6 };
+      else if (c.kind === 'brick') mk = { mx: 24, my: 24, mw: 16, mh: 16, mr: 999 };
+      else if (c.kind === 'plate') mk = { mx: 12, my: 19, mw: 56, mh: 6, mr: 3 };
+      else if (c.kind === 'usb' || c.kind === 'tongue' || c.kind === 'relief') mk = { mx: 0, my: 0, mw: 0, mh: 0, mr: 0 };
       else if (c.kind === 'reg') mk = { mx: 0, my: 0, mw: c.w, mh: 24, mr: 4 };
       else if (c.kind === 'can') mk = { mx: 16, my: 16, mw: c.w - 32, mh: 6, mr: 3 };
       else if (c.kind === 'hdr') mk = { mx: 10, my: 14, mw: c.w - 20, mh: 12, mr: 3 };
       else if (c.kind === 'hdrv') mk = { mx: 14, my: 10, mw: 12, mh: c.d - 20, mr: 3 };
       else mk = { mx: c.w * 0.25, my: c.d * 0.25, mw: c.w * 0.5, mh: c.d * 0.5, mr: 4 };
-      return Object.assign({ x: c.x, y: c.y, w: c.w, d: c.d, h: c.h, r, wi: Math.max(0, c.w - 2 * r), di: Math.max(0, c.d - 2 * r), top: on ? col[2] : col[0], rim: on ? col[3] : col[1], south: '#0c1424', east: '#0a111f', mark: on ? col[3] : col[1], hm: c.h + 1, op: boardOp }, mk);
+      return Object.assign({ x: c.x, y: c.y, w: c.w, d: c.d, h: c.h, r, wi: Math.max(0, c.w - 2 * r), di: Math.max(0, c.d - 2 * r), top: on ? col[2] : col[0], rim: on && c.kind !== 'brick' ? col[3] : col[1], south: '#0c1424', east: '#0a111f', mark: on ? col[3] : col[1], hm: c.h + 1, op: boardOp, zt: c.z ? 'translateZ(' + c.z + 'px)' : 'none' }, mk);
     });
     g.pins.forEach(pn => { const v = { x: pn.x, y: pn.y, w: pn.w, h: pn.h, fill: lit(pn.at) ? '#a497cc' : '#24324d' }; pn.tiles.forEach(ti => tiles[ti].pins.push(v)); });
     const smd = g.smd.map(s => {
@@ -1081,8 +1116,9 @@ class Component extends DCLogic {
     const chipOn = D >= g.chipAt;
     const chip = { top: chipOn ? '#191c3a' : '#111a2e', rim: chipOn ? '#a497cc' : '#22304a', south: '#0c1424', east: '#0a111f', dot: chipOn ? '#58abf6' : '#1d2b47', ink: chipOn ? '#f3f1ec' : '#1f2d47', halo: chipOn ? '0 0 ' + (6 + 16 * done).toFixed(1) + 'px rgba(88,171,246,' + (0.3 + 0.35 * done).toFixed(2) + ')' : 'none', sub: chipOn ? '#a497cc' : '#1b2842' };
     const pSplit = (0.02 + (g.main.end.dist + 40) / DT * 0.6) * PC, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
-    const K = [
-      [0.00, 400, CY, 2.2, 56, 0],
+    const rp = (p) => PW + p * (1 - PW); // board-story P -> raw hero fraction
+    const K0 = [
+      [0.012, 400, CY, 2.2, 56, 0],
       [pSplit, 600, CY, 2.0, 56, 0],
       [pSplit + 0.2 * PC, 1200, CY + 140, 0.70, 55, 0],
       ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
@@ -1092,10 +1128,13 @@ class Component extends DCLogic {
       [0.972, 2800, CY, 0.8, 90, 90],
       [1.00, 2800, CY, 0.8, 90, 90]
     ];
+    // Power phase (PR 0..PW): open on the brick, cable and plug, then follow the charge to the port; K0[0] is where the board story used to start.
+    const pm = window.innerWidth < 720 ? 1.5 : 1; // phones: fit is width-bound, so the cable scene needs more zoom to read
+    const K = [[0, -520, CY - 250, 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 20, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
     const cam = (j) => {
-      let i = 0; while (i < K.length - 2 && P > K[i + 1][0]) i++;
+      let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
       const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
-      const h = k2[0] - k1[0], t = clamp01((P - k1[0]) / h);
+      const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
       const m1 = i > 0 ? (k2[j] - k0[j]) / (k2[0] - k0[0]) * h : 0;
       const m2 = i + 2 < K.length ? (k3[j] - k1[j]) / (k3[0] - k1[0]) * h : 0;
       const t2 = t * t, t3 = t2 * t;
