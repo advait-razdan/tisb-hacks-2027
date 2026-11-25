@@ -199,7 +199,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <!-- 2. Key facts + countdown to the next milestone -->
 <section id="details" class="pg-sec" data-screen-label="Details" style="padding-top:0">
 <div class="pg-wrap">
-<div class="th-stats">
+<div class="th-stats" ref="{{ box2Ref }}" style="padding:16px 0">
 <div class="th-stat"><span class="th-stat__value">30 Jan 2027</span><span class="th-stat__label">Finals, on campus at TISB</span></div>
 <div class="th-stat"><span class="th-stat__value">23–29 Jan</span><span class="th-stat__label">Build week, online</span></div>
 <div class="th-stat"><span class="th-stat__value">Grades 6–12</span><span class="th-stat__label">Teams of 1 to 4 · free to enter</span></div>
@@ -217,7 +217,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="themes" class="pg-sec" data-screen-label="Themes">
 <div class="pg-wrap">
 <div class="pg-head"><p class="th-eyebrow">themes</p><h2 class="heading-1">Themes</h2><p class="body-lg pg-muted">Pick one. Every theme is open to Juniors and Seniors. The themes are announced when registration opens.</p></div>
-<div class="pg-g3">
+<div class="pg-g3" ref="{{ box3Ref }}">
 <div class="th-card"><p class="th-eyebrow">theme 01</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
 <div class="th-card"><p class="th-eyebrow">theme 02</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
 <div class="th-card"><p class="th-eyebrow">theme 03</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
@@ -230,7 +230,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div class="pg-wrap pg-g2">
 <div style="display:flex;flex-direction:column;gap:32px">
 <div class="pg-head" style="margin:0"><p class="th-eyebrow">how it works</p><h2 class="heading-1">Timeline</h2><p class="body-lg pg-muted">A week online, then a day on stage. Everything before the finals happens wherever your team is.</p></div>
-<div class="th-card">
+<div class="th-card" ref="{{ box4Ref }}">
 <p class="th-eyebrow">finals day · sat 30 jan 2027 · on campus</p>
 <h3 class="th-card__title">The day, hour by hour</h3>
 <dl class="pg-agenda">
@@ -258,7 +258,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="sub-events" class="pg-sec" data-screen-label="Sub-events">
 <div class="pg-wrap">
 <div class="pg-head"><p class="th-eyebrow">on finals day</p><h2 class="heading-1">Sub-events</h2><p class="body-lg pg-muted">Three short competitions on 30 Jan, separate from the hackathon. Each needs its own registration, and you can enter one whether or not you're on a hackathon team.</p></div>
-<div class="pg-g3">
+<div class="pg-g3" ref="{{ box5Ref }}">
 <div class="th-card">
 <p class="th-eyebrow">seniors (grades 9–12) · 11:15 am</p>
 <h3 class="th-card__title">Code It Out</h3>
@@ -304,7 +304,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <h3 class="heading-3" style="margin:0">Where ₹1,07,000 comes from</h3>
 <p class="body pg-muted">Cash prizes add up to ₹1,07,000: ₹77,000 across the two hackathon categories and ₹30,000 across the three sub-events. Every participant gets a certificate.</p>
 </div>
-<div class="th-card" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<div class="th-card" ref="{{ box6Ref }}" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
 <div style="display:flex;flex-direction:column;gap:8px"><p class="th-eyebrow">judging</p><h3 class="th-card__title">Criteria and rules</h3><p class="th-card__body">Placeholder. The judging criteria, submission rules and code of conduct are published before registration opens.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="th-btn th-btn--secondary th-btn--sm" href="Rules.dc.html">Read the rules</a><a class="th-btn th-btn--ghost th-btn--sm" href="AIPolicy.dc.html">AI policy</a></div>
 </div>
@@ -315,7 +315,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="sponsors" class="pg-sec" data-screen-label="Sponsors">
 <div class="pg-wrap">
 <div class="pg-head"><p class="th-eyebrow">sponsors</p><h2 class="heading-1">Sponsors</h2><p class="body-lg pg-muted">The people who make the prizes, the food and the day possible.</p></div>
-<div class="pg-logos">
+<div class="pg-logos" ref="{{ box7Ref }}">
 <div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div>
 </div>
 <p class="body pg-muted" style="margin-top:32px">Want to sponsor TISB Hacks 2027? Write to <a href="mailto:{{ email }}">{{ email }}</a>.</p>
@@ -326,7 +326,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="faq" class="pg-sec" data-screen-label="FAQ">
 <div class="pg-wrap pg-g2">
 <div class="pg-head" style="margin:0"><p class="th-eyebrow">faq</p><h2 class="heading-1">Questions</h2><p class="body-lg pg-muted">Anything else, write to <a href="mailto:{{ email }}">{{ email }}</a>.</p></div>
-<div>
+<div ref="{{ box8Ref }}">
 <details class="pg-faq"><summary>Who can take part?</summary><p>Students in grades 6 to 12. Grades 6–8 compete as Juniors and grades 9–12 as Seniors. A team's category is set by its oldest member.</p></details>
 <details class="pg-faq"><summary>Does it cost anything?</summary><p>No. Registration, the build week and the finals day are free.</p></details>
 <details class="pg-faq"><summary>How big can a team be?</summary><p>One to four people. One person registers for the whole team.</p></details>
@@ -345,7 +345,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="team" class="pg-sec" data-screen-label="Team">
 <div class="pg-wrap">
 <div class="pg-head"><p class="th-eyebrow">organisers</p><h2 class="heading-1">The team</h2><p class="body-lg pg-muted">Organised by students at The International School Bangalore.</p></div>
-<div class="pg-team">
+<div class="pg-team" ref="{{ box9Ref }}">
 <div class="pg-person"><span class="pg-avatar"></span><b>Advait Razdan</b><span>Chief organiser</span></div>
 <div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
 <div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
@@ -359,7 +359,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <!-- 10. Register: in-page form. Posts JSON to EVENT.registerEndpoint when set. -->
 <section id="register" class="pg-sec" data-screen-label="Register" style="border-bottom:0">
 <div class="pg-wrap">
-<div class="pg-band">
+<div class="pg-band" ref="{{ box10Ref }}">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p class="th-eyebrow">{{ regEyebrow }}</p>
 <h2 class="display-lg" style="margin:0">Bring your team.</h2>
@@ -753,7 +753,7 @@ class Component extends DCLogic {
       kindTeam: kind === 'team', kindSub: kind === 'sub', err: errCls, hint, regBusy: this.state.regBusy, submitLabel: this.state.regBusy ? 'Sending' : kind === 'team' ? 'Register your team' : 'Register for the sub-event'
     };
   }
-  heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); box0Ref = React.createRef(); box1Ref = React.createRef(); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
+  heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 11 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
   onScroll = () => {
     const el = this.heroRef.current; if (!el) return;
     this.geo();
@@ -767,7 +767,7 @@ class Component extends DCLogic {
     if (q2 !== this.state.q2) next.q2 = q2;
     if (fit !== this.state.fit) next.fit = fit;
     const navOn = Pp > 0.05; if (navOn !== this.state.navOn) next.navOn = navOn;
-    if (q2 >= 1) { const bx = [this.box0Ref, this.box1Ref].map(rf => { const e = rf.current; if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx; }
+    if (q2 >= 1) { const bx = this.boxRefs.map(rf => { const e = rf.current; if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx; }
     if (q < QHAND && this.state.hand) next.hand = null;
     if (Object.keys(next).length) this.setState(next);
   };
@@ -1092,7 +1092,7 @@ class Component extends DCLogic {
       const sh = g0.flatK * vh * 0.08, b0 = boxes[0], r0 = b0.y / vh, k1 = seg(1, 0.6, r0), k2 = seg(0.78, 0.5, r0);
       if (k1 > 0) {
         // Bracket catalogue (templates/landing/Bracket Layouts.html): [corner, hLen, vLen]; legs joined by a 45° chamfer. Order per box from CLAUDE.md.
-        const LEN = { L: 92, S: 22, E: 50 }, LAY = { 1: [['TL','L','S'],['BL','E','E'],['BR','L','S']], 4: [['TL','E','E'],['TR','L','S'],['BL','L','S']], 5: [['TR','L','S'],['BL','S','L'],['BR','E','E']], 3: [['TL','L','S'],['TR','S','L'],['BR','L','S']], 2: [['TL','S','L'],['BL','L','S'],['BR','S','L']], 10: [['TR','L','S'],['BR','L','S'],['BL','S','L']], 14: [['TL','L','S'],['BR','L','S']], 15: [['TR','S','L'],['BL','S','L']] }, ORDER = [1, 4, 5, 3, 2, 10, 14, 15];
+        const LEN = { L: 92, S: 22, E: 50 }, LAY = { 1: [['TL','L','S'],['BL','E','E'],['BR','L','S']], 4: [['TL','E','E'],['TR','L','S'],['BL','L','S']], 5: [['TR','L','S'],['BL','S','L'],['BR','E','E']], 3: [['TL','L','S'],['TR','S','L'],['BR','L','S']], 2: [['TL','S','L'],['BL','L','S'],['BR','S','L']], 10: [['TR','L','S'],['BR','L','S'],['BL','S','L']], 7: [['TL','L','S'],['BR','S','L'],['TR','S','L']], 9: [['TL','L','S'],['BL','L','S'],['TR','S','L']], 11: [['TL','S','L'],['BR','L','S'],['BL','E','E']], 14: [['TL','L','S'],['BR','L','S']], 15: [['TR','S','L'],['BL','S','L']] }, ORDER = [1, 4, 5, 3, 2, 10, 14, 15, 7, 9, 11];
         const BRK = (b, bi, i) => { const lay = LAY[ORDER[bi % ORDER.length]], [cn, hl, vl] = lay[i % lay.length], O = 20, CHm = 14, h = LEN[hl], v = LEN[vl], x = b.x, y = b.y - sh, sx = cn[1] === 'L' ? 1 : -1, sy = cn[0] === 'T' ? 1 : -1, cx = cn[1] === 'L' ? x - O : x + b.w + O, cy = cn[0] === 'T' ? y - O : y + b.h + O; return [[cx + sx * (CHm + h), cy], [cx + sx * CHm, cy], [cx, cy + sy * CHm], [cx, cy + sy * (CHm + v)]]; };
         const Lpts = (P) => { const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const tot = C[C.length - 1]; return Array.from({ length: NP }, (_, j) => { const d = tot * j / (NP - 1); let k = 0; while (k < C.length - 2 && C[k + 1] < d) k++; const u = clamp((d - C[k]) / ((C[k + 1] - C[k]) || 1)); return [P[k][0] + (P[k + 1][0] - P[k][0]) * u, P[k][1] + (P[k + 1][1] - P[k][1]) * u]; }); };
         const cum = P => { const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return C; };
@@ -1107,7 +1107,7 @@ class Component extends DCLogic {
       }
     }
     Object.assign(fl, L);
-    return { ...this.pageVals(), stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, box0Ref: this.box0Ref, box1Ref: this.box1Ref, stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
+    return { ...this.pageVals(), stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
       tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',

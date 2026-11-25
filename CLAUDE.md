@@ -51,8 +51,9 @@ in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 
 ## After the hero (Main.dc.html, sections in order)
 Fixed nav (fades in at P>0.05; links About · Themes · Timeline · Sub-events · Prizes · FAQ + Register)
-→ About (the two `box0Ref`/`box1Ref` cards the brackets land on; keep them first, the logo
-overlay hovers over whatever follows the hero) → Details (stats + countdown to the next
+→ About (the first two of eleven bracket targets, `boxRefs[0..10]` = `box0Ref`…`box10Ref`
+in the template; the brackets flow from one to the next with a different layout each, order
+in `ORDER`; keep the About cards first, the logo overlay hovers over whatever follows the hero) → Details (stats + countdown to the next
 milestone) → Themes → Timeline (5 phases + finals-day agenda) → Sub-events → Prizes →
 Sponsors → FAQ (`<details>`) → Team → Register (in-page form) → footer.
 Separate pages: `Rules.dc.html`, `AIPolicy.dc.html` (same nav/footer, static).
