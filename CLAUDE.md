@@ -18,7 +18,8 @@ The hero is 864vh. `PR` = raw scroll fraction (`y / (SV·vh)`, `SV = SV0 + PWV` 
 first `PW` (= PWV/SV ≈ 0.09) of it is the USB-C power phase, and `P = lin(PW, 1, PR)` is the board
 story below, so every P-keyed timing (chipP, PQ0, the loop) is untouched by the phase. Camera
 keyframes for the phase are in PR; the board story's `K0` is remapped through `rp()`.
-0. PR 0 → PW: USB-C power. A receptacle on the board's left edge (x 0..70 at CY), a plug, strain
+0. PR 0 → PW: USB-C power. A receptacle on the board's left edge (x 0..70, centred on `CYL` = CY − 60, the
+   bundle's true centre: the lines sit at CY − 120, CY − 60, CY), a plug, strain
    relief and a bezier cable to a brick (all `parts` with a `z` offset where needed, drawn in the
    board plane left of x = 0; the far grid is 1150px below, so nothing "rests" on it and the wall
    is off screen: the brick's mains cord fades out top-left with a gradient stroke). The cable's

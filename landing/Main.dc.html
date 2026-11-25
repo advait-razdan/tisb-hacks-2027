@@ -109,7 +109,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <svg width="{{ tile.w }}" height="{{ tile.h }}" viewBox="{{ tile.vb }}" aria-hidden="true" style="position:absolute;left:{{ tile.x }}px;top:{{ tile.y }}px;overflow:hidden;opacity:{{ tile.op }}">
 <rect x="0" y="0" width="2800" height="2600" rx="32" fill="#0f1a30" stroke="#1a2a47" stroke-width="4"></rect>
 <sc-for list="{{ tile.holes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ v.r }}" fill="#0b1526" stroke="#24324d" stroke-width="{{ v.sw }}"></circle></sc-for>
-<defs><linearGradient id="cordG" gradientUnits="userSpaceOnUse" x1="-940" y1="740" x2="-1250" y2="480"><stop offset="0" stop-color="#253150"></stop><stop offset="1" stop-color="#253150" stop-opacity="0"></stop></linearGradient></defs>
+<defs><linearGradient id="cordG" gradientUnits="userSpaceOnUse" x1="-940" y1="680" x2="-1250" y2="420"><stop offset="0" stop-color="#253150"></stop><stop offset="1" stop-color="#253150" stop-opacity="0"></stop></linearGradient></defs>
 <sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="{{ l.c }}" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
 <sc-for list="{{ tile.segs }}" as="s" hint-placeholder-count="0"><line x1="{{ s.x1 }}" y1="{{ s.y1 }}" x2="{{ s.x2 }}" y2="{{ s.y2 }}" stroke="#58abf6" stroke-width="{{ s.w }}" stroke-linecap="round" opacity="{{ s.op }}"></line></sc-for>
 <sc-for list="{{ tile.pins }}" as="pn" hint-placeholder-count="0"><rect x="{{ pn.x }}" y="{{ pn.y }}" width="{{ pn.w }}" height="{{ pn.h }}" rx="1.5" fill="{{ pn.fill }}"></rect></sc-for>
@@ -905,23 +905,24 @@ class Component extends DCLogic {
     };
     g.targets.forEach(addPart);
     FIXED.forEach(c => { if (free(c.x, c.y, c.w, c.d, 6) && !near(c.x, c.y, c.w, c.d, 0)) addPart(Object.assign({}, c)); });
+    const CYL = CY - 60; // centre of the three main lines (the bundle is laid out from CY - 60 with offsets +60, 0, -60)
     // USB-C power. A receptacle on the board's left edge, a plug + strain relief and a cable to a brick, all drawn in the board plane left of x = 0 (the far grid is 1150px below, so a wall is off screen: the brick's mains cord fades out toward the top left). Lit by the power phase (cu, before the board story), not by D. cabAt = the cu at which a part lights.
     const bez = (p0, p1, p2, p3, m) => { const o = []; for (let k = 1; k <= m; k++) { const t = k / m, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
     const poly = (pts, w, d0, extra) => { const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); return Object.assign({ pts, cum, len: cum[cum.length - 1], d0, w }, extra || {}); };
-    const Q0 = [-700, CY - 560], Q1 = [-580, CY - 420], Q2 = [-640, CY - 150], Q3 = [-470, CY + 100], Q4 = [-228, CY];
-    const corePts = [Q0].concat(bez(Q0, [-620, CY - 560], [-600, CY - 520], Q1, 18), bez(Q1, [-560, CY - 330], [-700, CY - 210], Q2, 22), bez(Q2, [-560, CY - 80], [-580, CY + 90], Q3, 22), bez(Q3, [-360, CY + 110], [-330, CY], Q4, 18));
+    const Q0 = [-700, CYL - 560], Q1 = [-580, CYL - 420], Q2 = [-640, CYL - 150], Q3 = [-470, CYL + 100], Q4 = [-228, CYL];
+    const corePts = [Q0].concat(bez(Q0, [-620, CYL - 560], [-600, CYL - 520], Q1, 18), bez(Q1, [-560, CYL - 330], [-700, CYL - 210], Q2, 22), bez(Q2, [-560, CYL - 80], [-580, CYL + 90], Q3, 22), bez(Q3, [-360, CYL + 110], [-330, CYL], Q4, 18));
     const core = poly(corePts, 10, 0, { cab: true });
-    const cordPts = [[-940, CY - 560]].concat(bez([-940, CY - 560], [-1040, CY - 560], [-1080, CY - 700], [-1250, CY - 820], 14));
-    const fan = [-60, 0, 60].map(dy => poly([[76, CY + dy], [170, CY + dy]], 16, core.len + 60, { cab: true }));
+    const cordPts = [[-940, CYL - 560]].concat(bez([-940, CYL - 560], [-1040, CYL - 560], [-1080, CYL - 700], [-1250, CYL - 820], 14));
+    const fan = [-60, 0, 60].map(dy => poly([[76, CYL + dy], [170, CYL + dy]], 16, core.len + 60, { cab: true }));
     const cabMax = core.len + 60 + 94, cabT = (d) => 0.1 + 0.85 * d / cabMax;
     const cabLines = [core].concat(fan);
     const cabStatic = [{ pts: corePts, w: 30, c: '#0e1627' }, { pts: corePts, w: 24, c: '#222e4b' }, { pts: corePts, w: 12, c: '#2b3858' }, { pts: corePts, w: 4, c: '#3a4a72' }, { pts: cordPts, w: 28, c: 'url(#cordG)' }];
-    [{ kind: 'usb', x: 0, y: CY - 80, w: 70, d: 160, h: 20, r: 3, z: 0, cabAt: cabT(core.len + 60) },
-     { kind: 'tongue', x: -12, y: CY - 44, w: 12, d: 88, h: 12, r: 2, z: 4, cabAt: 2 },
-     { kind: 'plug', x: -168, y: CY - 58, w: 156, d: 116, h: 30, r: 8, z: -5, cabAt: cabT(core.len) },
-     { kind: 'relief', x: -228, y: CY - 26, w: 60, d: 52, h: 24, r: 6, z: -2, cabAt: 2 },
-     { kind: 'brick', x: -940, y: CY - 660, w: 240, d: 160, h: 56, r: 12, z: 0, cabAt: 0.08 },
-     { kind: 'plate', x: -880, y: CY - 600, w: 110, d: 44, h: 1, r: 4, z: 56, cabAt: 2 }].forEach(c => parts.push(Object.assign({ at: Infinity }, c)));
+    [{ kind: 'usb', x: 0, y: CYL - 80, w: 70, d: 160, h: 20, r: 3, z: 0, cabAt: cabT(core.len + 60) },
+     { kind: 'tongue', x: -12, y: CYL - 44, w: 12, d: 88, h: 12, r: 2, z: 4, cabAt: 2 },
+     { kind: 'plug', x: -168, y: CYL - 58, w: 156, d: 116, h: 30, r: 8, z: -5, cabAt: cabT(core.len) },
+     { kind: 'relief', x: -228, y: CYL - 26, w: 60, d: 52, h: 24, r: 6, z: -2, cabAt: 2 },
+     { kind: 'brick', x: -940, y: CYL - 660, w: 240, d: 160, h: 56, r: 12, z: 0, cabAt: 0.08 },
+     { kind: 'plate', x: -880, y: CYL - 600, w: 110, d: 44, h: 1, r: 4, z: 56, cabAt: 2 }].forEach(c => parts.push(Object.assign({ at: Infinity }, c)));
     const pinRow = (c, side, lines) => {
       const ends = (lines || []).map(l => side === 'E' || side === 'W' ? l.end[1] : l.end[0]);
       const span = side === 'E' || side === 'W' ? [c.y, c.d] : [c.x, c.w];
@@ -1030,7 +1031,7 @@ class Component extends DCLogic {
     PQ0 = (chipP + 0.14) * PC;
     const TX = 6, TY = 6, TW_ = BW / TX, TH_ = BH / TY;
     // Cable tiles: the off-board region left of the port, cut like the board (small planes), keeping only the tiles the cable or cord passes through.
-    const cabTiles = []; for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) cabTiles.push({ x: -1300 + i * 1300 / 3, y: CY - 860 + j * 500, w: 1300 / 3, h: 500 });
+    const cabTiles = []; for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) cabTiles.push({ x: -1300 + i * 1300 / 3, y: CYL - 860 + j * 500, w: 1300 / 3, h: 500 });
     const hitBox = (pts, pad, t) => { for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; if (Math.min(a[0], b[0]) - pad < t.x + t.w && Math.max(a[0], b[0]) + pad > t.x && Math.min(a[1], b[1]) - pad < t.y + t.h && Math.max(a[1], b[1]) + pad > t.y) return true; } return false; };
     const cabKeep = cabTiles.filter(t => hitBox(corePts, 16, t) || hitBox(cordPts, 14, t));
     const tileIdx = (x0, y0, x1, y1) => { const out = []; for (let j = Math.max(0, Math.floor(y0 / TH_)); j <= Math.min(TY - 1, Math.floor(y1 / TH_)); j++) for (let i = Math.max(0, Math.floor(x0 / TW_)); i <= Math.min(TX - 1, Math.floor(x1 / TW_)); i++) out.push(j * TX + i); cabKeep.forEach((t, k) => { if (x0 < t.x + t.w && x1 > t.x && y0 < t.y + t.h && y1 > t.y) out.push(TX * TY + k); }); return out; };
@@ -1130,7 +1131,7 @@ class Component extends DCLogic {
     ];
     // Power phase (PR 0..PW): open on the brick, cable and plug, then follow the charge to the port; K0[0] is where the board story used to start.
     const pm = window.innerWidth < 720 ? 1.5 : 1; // phones: fit is width-bound, so the cable scene needs more zoom to read
-    const K = [[0, -520, CY - 250, 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 20, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
+    const K = [[0, -520, CY - 310, 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 80, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY - 60, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
     const cam = (j) => {
       let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
       const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
