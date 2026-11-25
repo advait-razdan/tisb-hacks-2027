@@ -58,6 +58,22 @@
    "page": "circuit",
    "expand": "fill",
    "is_interactive": true
+  },
+  "Rules.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 1256,
+   "title": "Rules and judging criteria",
+   "is_interactive": true
+  },
+  "AIPolicy.dc.html": {
+   "x": 2720,
+   "y": 1376,
+   "w": 1280,
+   "h": 1080,
+   "title": "AI policy",
+   "is_interactive": true
   }
  },
  "order": [
@@ -71,7 +87,7 @@
   "title": {
    "x": 0,
    "y": -300,
-   "text": "TISB Hacks 2027 — landing templates",
+   "text": "TISB Hacks 2027 \u2014 landing templates",
    "kind": "title1",
    "maxW": 2640
   }

@@ -6,6 +6,7 @@
 <title>TISB Hacks 2027 — landing</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/tokens.css">
+<link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/components.css">
 </head>
 <body>
 <x-dc>
@@ -15,9 +16,81 @@
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,24px)}}
 .st{animation:tw 3s ease-in-out infinite alternate}
 .sky{animation:drift 90s linear infinite;transform-origin:50% 50%}
-@media (prefers-reduced-motion: reduce){.st,.sky{animation:none}}</style></helmet>
+@media (prefers-reduced-motion: reduce){.st,.sky{animation:none}}
+/* Page sections after the hero (design-system tokens; hero keeps its own inline styles) */
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.pg-nav{position:fixed;top:0;left:0;right:0;z-index:10;box-sizing:border-box;transition:opacity 150ms ease}
+.pg-nav[data-on="0"]{opacity:0;pointer-events:none}
+.pg-menu-btn{display:none}
+@media (max-width:720px){.pg-menu-btn{display:inline-flex;margin-left:auto}.th-nav .th-btn--primary{display:none}}
+.pg-sheet{position:fixed;top:64px;left:0;right:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow-overlay);padding:8px 24px 16px;display:flex;flex-direction:column}
+.pg-sheet a{font-family:var(--font-ui);font-size:16px;line-height:24px;font-weight:500;color:var(--ink);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.pg-sheet a:last-child{border-bottom:0}
+.pg-sec{position:relative;z-index:1;padding:96px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.pg-wrap{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-5)}
+.pg-head{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.pg-head h2{margin:0}
+.pg-muted{color:var(--ink-muted);margin:0;max-width:var(--measure)}
+.pg-g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.pg-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px}
+.pg-card{min-height:320px;box-sizing:border-box;width:min(720px,84vw)}
+.pg-card ol{margin:0;padding:0 0 0 22px;color:var(--ink-muted);font-size:15px;line-height:24px}
+.pg-card ol li+li{margin-top:8px}
+.pg-card ol b{color:var(--ink);font-weight:600}
+.pg-photo{aspect-ratio:4/3;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);display:flex;align-items:flex-end;padding:16px;box-sizing:border-box}
+.pg-agenda{display:grid;grid-template-columns:118px 1fr;gap:8px 16px;margin:0;font-size:14px;line-height:22px}
+.pg-agenda dt{font-family:var(--font-mono);font-size:12px;line-height:22px;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
+.pg-agenda dd{margin:0;color:var(--ink)}
+.pg-agenda dd small{display:block;color:var(--ink-muted)}
+.pg-prizes{font-family:var(--font-subhead);font-size:21px;line-height:28px;font-weight:600;color:var(--accent)}
+.pg-prizes small{font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-muted)}
+.pg-logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.pg-logo{height:120px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--ink-muted);font-family:var(--font-ui);font-size:14px;font-weight:600}
+.pg-faq{border-top:1px solid var(--line)}
+.pg-faq:last-child{border-bottom:1px solid var(--line)}
+.pg-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-family:var(--font-subhead);font-size:19px;line-height:26px;font-weight:600;color:var(--ink)}
+.pg-faq summary::-webkit-details-marker{display:none}
+.pg-faq summary::after{content:"+";flex:none;width:24px;text-align:center;font-family:var(--font-mono);color:var(--accent);font-weight:400}
+.pg-faq[open] summary::after{content:"\2212"}
+.pg-faq p{margin:0 0 20px;max-width:var(--measure);color:var(--ink-muted);font-size:16px;line-height:26px}
+.pg-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.pg-person{display:flex;flex-direction:column;gap:12px}
+.pg-avatar{width:72px;height:72px;border-radius:var(--radius-pill);background:var(--surface-raised);border:1px solid var(--line)}
+.pg-person b{font-family:var(--font-subhead);font-size:17px;line-height:24px;font-weight:600;color:var(--ink)}
+.pg-person span{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.pg-band{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+.pg-seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden}
+.pg-seg button{height:40px;padding:0 16px;border:0;background:transparent;color:var(--ink-muted);font-family:var(--font-ui);font-size:14px;font-weight:600;cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+.pg-seg button[aria-pressed="true"]{background:var(--surface-raised);color:var(--ink)}
+.pg-form{display:flex;flex-direction:column;gap:20px}
+.pg-form .th-btn[disabled]{opacity:.6;cursor:default}
+.pg-foot{position:relative;z-index:1;padding:48px 0 64px}
+.pg-foot-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+.pg-foot a{color:var(--ink-muted);text-decoration:none;font-size:14px;line-height:22px}
+.pg-foot a:hover{color:var(--ink)}
+.pg-foot-links{display:flex;flex-direction:column;gap:6px}
+.pg-foot small{display:block;color:var(--ink-muted);font-size:14px;line-height:22px}
+@media (max-width:720px){.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-card{min-height:0}}</style></helmet>
 <div style="position:fixed;inset:0;pointer-events:none;z-index:0">{{ stars }}</div>
-<section ref="{{ heroRef }}" data-screen-label="Hero" style="position:relative;height:800vh;z-index:1">
+<header class="th-nav pg-nav" data-on="{{ navOn }}">
+<a class="th-nav__brand" href="#top" onclick="{{ closeMenu }}"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
+<ul class="th-nav__links">
+<li><a class="th-nav__link" href="#about">About</a></li>
+<li><a class="th-nav__link" href="#themes">Themes</a></li>
+<li><a class="th-nav__link" href="#timeline">Timeline</a></li>
+<li><a class="th-nav__link" href="#sub-events">Sub-events</a></li>
+<li><a class="th-nav__link" href="#prizes">Prizes</a></li>
+<li><a class="th-nav__link" href="#faq">FAQ</a></li>
+</ul>
+<a class="th-btn th-btn--primary th-btn--sm" href="#register">{{ ctaLabel }}</a>
+<button class="th-btn th-btn--ghost th-btn--sm pg-menu-btn" type="button" aria-expanded="{{ menuOpen }}" aria-controls="pg-sheet" onclick="{{ toggleMenu }}">{{ menuLabel }}</button>
+</header>
+<sc-if value="{{ menuOpen }}">
+<nav id="pg-sheet" class="pg-sheet" aria-label="Sections">
+<a href="#about" onclick="{{ closeMenu }}">About</a><a href="#themes" onclick="{{ closeMenu }}">Themes</a><a href="#timeline" onclick="{{ closeMenu }}">Timeline</a><a href="#sub-events" onclick="{{ closeMenu }}">Sub-events</a><a href="#prizes" onclick="{{ closeMenu }}">Prizes</a><a href="#sponsors" onclick="{{ closeMenu }}">Sponsors</a><a href="#faq" onclick="{{ closeMenu }}">FAQ</a><a href="#register" onclick="{{ closeMenu }}">{{ ctaLabel }}</a>
+</nav>
+</sc-if>
+<section ref="{{ heroRef }}" id="top" data-screen-label="Hero" style="position:relative;height:800vh;z-index:1">
 <div style="position:sticky;top:0;height:100vh;overflow:hidden">
 <div style="position:absolute;inset:0;perspective:2000px;perspective-origin:50% 30%">
 <div style="position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d;transform:{{ fitT }}">
@@ -97,13 +170,250 @@
 <div style="position:absolute;left:5%;bottom:575px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.85;pointer-events:none"></div>
 <div style="position:absolute;left:10%;bottom:545px;width:3px;height:3px;border-radius:50%;background:#c9bfe8;opacity:.75;pointer-events:none"></div>
 <div style="position:absolute;left:15.5%;bottom:590px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.9;pointer-events:none"></div>
+<div style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:{{ hintOp }};pointer-events:none"><span class="th-eyebrow" style="color:#8e9bb3">scroll</span><span style="width:1px;height:40px;background:#607090"></span></div>
 
 </div>
 </section>
-<section data-screen-label="Info" style="position:relative;z-index:1;padding:18vh 0 50vh;display:flex;flex-direction:column;align-items:center;gap:48px">
-<div ref="{{ box0Ref }}" style="width:min(720px,84vw);height:320px;border:1px solid #1a2a47;border-radius:12px;background:#0d1830"></div>
-<div ref="{{ box1Ref }}" style="width:min(720px,84vw);height:320px;border:1px solid #1a2a47;border-radius:12px;background:#0d1830"></div>
+
+<!-- 1. About: the two cards the logo brackets flow onto (box0Ref/box1Ref are measured in onScroll). -->
+<section id="about" class="pg-sec" data-screen-label="About" style="padding:18vh 0 96px;border-bottom:0">
+<div style="display:flex;flex-direction:column;align-items:center;gap:48px">
+<div ref="{{ box0Ref }}" class="th-card pg-card">
+<p class="th-eyebrow">tisb hacks 2027 · bangalore</p>
+<h2 class="th-card__title" style="font-size:28px;line-height:34px">An inter-school hackathon for grades 6 to 12</h2>
+<p class="pg-muted">Draft copy, to be replaced. TISB Hacks is a student-run hackathon at The International School Bangalore. Teams of one to four spend a week building a project around one of this year's themes, then bring it to campus on 30 Jan 2027 to present to judges. Juniors (grades 6–8) and Seniors (grades 9–12) compete separately. It's free to enter.</p>
+<div class="th-tags"><span class="th-tag th-tag--sky">Juniors (grades 6–8)</span><span class="th-tag th-tag--sky">Seniors (grades 9–12)</span><span class="th-tag th-tag--outline">Free to enter</span></div>
+</div>
+<div ref="{{ box1Ref }}" class="th-card pg-card">
+<p class="th-eyebrow">how it works</p>
+<h2 class="th-card__title" style="font-size:28px;line-height:34px">A week online, then a day on stage</h2>
+<ol>
+<li><b>Register your team.</b> One to four people. One person registers for everyone. Registration closes {{ regCloseText }}.</li>
+<li><b>Build week, 23–29 Jan.</b> Pick a theme, scope the idea and build it, wherever you are. Submit by {{ submitText }}.</li>
+<li><b>Finals, 30 Jan, on campus.</b> Doors at 7:30 am. Prelims in the morning, sub-events through the middle of the day, the final round at 1:45 pm, prizes at 3:45 pm.</li>
+</ol>
+</div>
+</div>
 </section>
+
+<!-- 2. Key facts + countdown to the next milestone -->
+<section id="details" class="pg-sec" data-screen-label="Details" style="padding-top:0">
+<div class="pg-wrap">
+<div class="th-stats">
+<div class="th-stat"><span class="th-stat__value">30 Jan 2027</span><span class="th-stat__label">Finals, on campus at TISB</span></div>
+<div class="th-stat"><span class="th-stat__value">23–29 Jan</span><span class="th-stat__label">Build week, online</span></div>
+<div class="th-stat"><span class="th-stat__value">Grades 6–12</span><span class="th-stat__label">Teams of 1 to 4 · free to enter</span></div>
+<div class="th-stat"><span class="th-stat__value" ref="{{ cdValRef }}" title="{{ cdTitle }}">{{ cdValue }}</span><span class="th-stat__label" ref="{{ cdLabRef }}">{{ cdLabel }}</span></div>
+</div>
+<div class="pg-g3" style="margin-top:48px">
+<div class="pg-photo"><span class="th-eyebrow" style="color:var(--ink-muted)">photo · 2026 finals (placeholder)</span></div>
+<div class="pg-photo"><span class="th-eyebrow" style="color:var(--ink-muted)">photo · teams at work (placeholder)</span></div>
+<div class="pg-photo"><span class="th-eyebrow" style="color:var(--ink-muted)">photo · prize ceremony (placeholder)</span></div>
+</div>
+</div>
+</section>
+
+<!-- 3. Themes (placeholders until announced) -->
+<section id="themes" class="pg-sec" data-screen-label="Themes">
+<div class="pg-wrap">
+<div class="pg-head"><p class="th-eyebrow">themes</p><h2 class="heading-1">Themes</h2><p class="body-lg pg-muted">Pick one. Every theme is open to Juniors and Seniors. The themes are announced when registration opens.</p></div>
+<div class="pg-g3">
+<div class="th-card"><p class="th-eyebrow">theme 01</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
+<div class="th-card"><p class="th-eyebrow">theme 02</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
+<div class="th-card"><p class="th-eyebrow">theme 03</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4. Timeline: five phases, plus the finals-day agenda (from Day Structure.docx) -->
+<section id="timeline" class="pg-sec" data-screen-label="Timeline">
+<div class="pg-wrap pg-g2">
+<div style="display:flex;flex-direction:column;gap:32px">
+<div class="pg-head" style="margin:0"><p class="th-eyebrow">how it works</p><h2 class="heading-1">Timeline</h2><p class="body-lg pg-muted">A week online, then a day on stage. Everything before the finals happens wherever your team is.</p></div>
+<div class="th-card">
+<p class="th-eyebrow">finals day · sat 30 jan 2027 · on campus</p>
+<h3 class="th-card__title">The day, hour by hour</h3>
+<dl class="pg-agenda">
+<dt>7:30 – 8:30</dt><dd>Registration<small>Doors open. Check in your team.</small></dd>
+<dt>8:30 – 9:00</dt><dd>Opening ceremony</dd>
+<dt>9:00 – 11:00</dt><dd>Junior and Senior prelims</dd>
+<dt>11:00 – 11:15</dt><dd>Break</dd>
+<dt>11:15 – 12:15</dt><dd>Code It Out <small>Seniors only · runs alongside the UI/UX Challenge (Juniors only)</small></dd>
+<dt>12:15 – 12:45</dt><dd>Lunch</dd>
+<dt>12:45 – 1:45</dt><dd>Decipher <small>Seniors only</small></dd>
+<dt>1:45 – 3:45</dt><dd>Final round <small>Seniors and Juniors</small></dd>
+<dt>3:45 – 4:15</dt><dd>Prize distribution and closing ceremony</dd>
+</dl>
+</div>
+</div>
+<ol class="th-timeline" style="align-self:center">
+<sc-for list="{{ phases }}" as="ph">
+<li class="th-timeline__item {{ ph.cls }}"><span class="th-timeline__dot"></span><p class="th-eyebrow">{{ ph.eyebrow }}</p><h3 class="th-timeline__title">{{ ph.title }}</h3><p class="th-timeline__body">{{ ph.body }}</p></li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- 5. Sub-events -->
+<section id="sub-events" class="pg-sec" data-screen-label="Sub-events">
+<div class="pg-wrap">
+<div class="pg-head"><p class="th-eyebrow">on finals day</p><h2 class="heading-1">Sub-events</h2><p class="body-lg pg-muted">Three short competitions on 30 Jan, separate from the hackathon. Each needs its own registration, and you can enter one whether or not you're on a hackathon team.</p></div>
+<div class="pg-g3">
+<div class="th-card">
+<p class="th-eyebrow">seniors (grades 9–12) · 11:15 am</p>
+<h3 class="th-card__title">Code It Out</h3>
+<p class="th-card__body">An hour-long algorithmic speed round. Placeholder: confirm the language list and format.</p>
+<p class="pg-prizes">₹5,000 <small>1st</small> · ₹3,000 <small>2nd</small> · ₹2,000 <small>3rd</small></p>
+<div><a class="th-btn th-btn--ghost th-btn--sm" href="#register" onclick="{{ pickSub }}">Register for Code It Out</a></div>
+</div>
+<div class="th-card">
+<p class="th-eyebrow">juniors (grades 6–8) · 11:15 am</p>
+<h3 class="th-card__title">UI/UX Challenge</h3>
+<p class="th-card__body">An hour to design an interface for a brief you get on the day. Placeholder: confirm the tools allowed and the brief format.</p>
+<p class="pg-prizes">₹5,000 <small>1st</small> · ₹3,000 <small>2nd</small> · ₹2,000 <small>3rd</small></p>
+<div><a class="th-btn th-btn--ghost th-btn--sm" href="#register" onclick="{{ pickSub }}">Register for UI/UX Challenge</a></div>
+</div>
+<div class="th-card">
+<p class="th-eyebrow">seniors (grades 9–12) · 12:45 pm</p>
+<h3 class="th-card__title">Decipher</h3>
+<p class="th-card__body">New this year. Format to be announced.</p>
+<p class="pg-prizes">₹5,000 <small>1st</small> · ₹3,000 <small>2nd</small> · ₹2,000 <small>3rd</small></p>
+<div><a class="th-btn th-btn--ghost th-btn--sm" href="#register" onclick="{{ pickSub }}">Register for Decipher</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6. Prizes (amounts from Budget.xlsx) + rules strip -->
+<section id="prizes" class="pg-sec" data-screen-label="Prizes">
+<div class="pg-wrap" style="display:flex;flex-direction:column;gap:48px">
+<div class="pg-head" style="margin:0"><p class="th-eyebrow">prizes</p><h2 class="heading-1">Prizes</h2><p class="body-lg pg-muted">Cash for the top three teams in each category, plus certificates for everyone who takes part.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<h3 class="heading-2" style="margin:0">Seniors (grades 9–12)</h3>
+<div class="pg-g3">
+<sc-for list="{{ seniorPrizes }}" as="pz"><div class="th-prize {{ pz.cls }}"><div class="th-prize__head"><span class="th-prize__place">{{ pz.place }}<sup>{{ pz.suffix }}</sup></span><span class="th-tag th-tag--sky">Senior</span></div><span class="th-prize__amount">{{ pz.amount }}</span><p class="th-prize__extra">{{ pz.extra }}</p></div></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<h3 class="heading-2" style="margin:0">Juniors (grades 6–8)</h3>
+<div class="pg-g3">
+<sc-for list="{{ juniorPrizes }}" as="pz"><div class="th-prize {{ pz.cls }}"><div class="th-prize__head"><span class="th-prize__place">{{ pz.place }}<sup>{{ pz.suffix }}</sup></span><span class="th-tag th-tag--sky">Junior</span></div><span class="th-prize__amount">{{ pz.amount }}</span><p class="th-prize__extra">{{ pz.extra }}</p></div></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<h3 class="heading-3" style="margin:0">Where ₹1,07,000 comes from</h3>
+<p class="body pg-muted">Cash prizes add up to ₹1,07,000: ₹77,000 across the two hackathon categories and ₹30,000 across the three sub-events. Every participant gets a certificate.</p>
+</div>
+<div class="th-card" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px"><p class="th-eyebrow">judging</p><h3 class="th-card__title">Criteria and rules</h3><p class="th-card__body">Placeholder. The judging criteria, submission rules and code of conduct are published before registration opens.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="th-btn th-btn--secondary th-btn--sm" href="Rules.dc.html">Read the rules</a><a class="th-btn th-btn--ghost th-btn--sm" href="AIPolicy.dc.html">AI policy</a></div>
+</div>
+</div>
+</section>
+
+<!-- 7. Sponsors (placeholders) -->
+<section id="sponsors" class="pg-sec" data-screen-label="Sponsors">
+<div class="pg-wrap">
+<div class="pg-head"><p class="th-eyebrow">sponsors</p><h2 class="heading-1">Sponsors</h2><p class="body-lg pg-muted">The people who make the prizes, the food and the day possible.</p></div>
+<div class="pg-logos">
+<div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div>
+</div>
+<p class="body pg-muted" style="margin-top:32px">Want to sponsor TISB Hacks 2027? Write to <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+</div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq" class="pg-sec" data-screen-label="FAQ">
+<div class="pg-wrap pg-g2">
+<div class="pg-head" style="margin:0"><p class="th-eyebrow">faq</p><h2 class="heading-1">Questions</h2><p class="body-lg pg-muted">Anything else, write to <a href="mailto:{{ email }}">{{ email }}</a>.</p></div>
+<div>
+<details class="pg-faq"><summary>Who can take part?</summary><p>Students in grades 6 to 12. Grades 6–8 compete as Juniors and grades 9–12 as Seniors. A team's category is set by its oldest member.</p></details>
+<details class="pg-faq"><summary>Does it cost anything?</summary><p>No. Registration, the build week and the finals day are free.</p></details>
+<details class="pg-faq"><summary>How big can a team be?</summary><p>One to four people. One person registers for the whole team.</p></details>
+<details class="pg-faq"><summary>I've never been to a hackathon. Can I still join?</summary><p>Yes. You pick a theme, build something over the week, and show it on finals day. Placeholder: say what mentoring or workshops are on offer.</p></details>
+<details class="pg-faq"><summary>What do we build?</summary><p>Any project that answers one of the themes. Placeholder: confirm whether hardware projects are allowed and whether work must start during build week.</p></details>
+<details class="pg-faq"><summary>Can we use AI tools?</summary><p>Placeholder. The <a href="AIPolicy.dc.html">AI policy</a> says what is allowed and what you must declare.</p></details>
+<details class="pg-faq"><summary>What do we submit, and when?</summary><p>Placeholder. Submissions close {{ submitText }}. The exact format is announced with the themes.</p></details>
+<details class="pg-faq"><summary>What happens on 30 Jan?</summary><p>Doors open at 7:30 am and the opening ceremony is at 8:30. Prelims run 9 to 11, the sub-events through the middle of the day, the final round from 1:45 to 3:45 pm, and prizes at 3:45. See the timeline for the full agenda.</p></details>
+<details class="pg-faq"><summary>Do the sub-events need a separate registration?</summary><p>Yes. Code It Out, the UI/UX Challenge and Decipher each have their own registration on this page, and you can enter one without being on a hackathon team.</p></details>
+<details class="pg-faq"><summary>What should I bring?</summary><p>A laptop and charger. Placeholder: add ID, consent form and anything else required on the day.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 9. Team (placeholders) -->
+<section id="team" class="pg-sec" data-screen-label="Team">
+<div class="pg-wrap">
+<div class="pg-head"><p class="th-eyebrow">organisers</p><h2 class="heading-1">The team</h2><p class="body-lg pg-muted">Organised by students at The International School Bangalore.</p></div>
+<div class="pg-team">
+<div class="pg-person"><span class="pg-avatar"></span><b>Advait Razdan</b><span>Chief organiser</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Faculty advisor (placeholder)</span></div>
+</div>
+</div>
+</section>
+
+<!-- 10. Register: in-page form. Posts JSON to EVENT.registerEndpoint when set. -->
+<section id="register" class="pg-sec" data-screen-label="Register" style="border-bottom:0">
+<div class="pg-wrap">
+<div class="pg-band">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="th-eyebrow">{{ regEyebrow }}</p>
+<h2 class="display-lg" style="margin:0">Bring your team.</h2>
+<p class="body pg-muted">Teams of one to four. It's free to enter. Sub-events are registered one person at a time.</p>
+<div class="pg-seg" role="group" aria-label="What are you registering?" style="margin-top:12px">
+<button type="button" data-kind="team" aria-pressed="{{ kindTeam }}" onclick="{{ setKind }}">Hackathon team</button>
+<button type="button" data-kind="sub" aria-pressed="{{ kindSub }}" onclick="{{ setKind }}">Sub-event</button>
+</div>
+</div>
+<div>
+<sc-if value="{{ regClosed }}"><div class="th-notice th-notice--warning"><span class="th-notice__dot"></span>{{ regClosedText }}</div></sc-if>
+<sc-if value="{{ regDone }}">
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="th-notice th-notice--success"><span class="th-notice__dot"></span>Registration received. We'll email {{ regDone.email }} with next steps.</div>
+<div class="th-card"><p class="th-eyebrow">what happens next</p><h3 class="th-card__title">{{ regDoneTitle }}</h3><p class="th-card__body">{{ regDoneBody }}</p></div>
+<div><button class="th-btn th-btn--ghost" type="button" onclick="{{ resetReg }}">Register another</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ regOpen }}">
+<form class="pg-form" novalidate onsubmit="{{ submitReg }}">
+<sc-if value="{{ kindTeam }}">
+<div class="th-field {{ err.team }}"><label class="th-field__label" for="f-team">Team name</label><input class="th-field__input" id="f-team" name="team" placeholder="Null Pointers" autocomplete="off"><p class="th-field__hint">{{ hint.team }}</p></div>
+<div class="th-field {{ err.lead }}"><label class="th-field__label" for="f-lead">Team lead</label><input class="th-field__input" id="f-lead" name="lead" placeholder="Your full name" autocomplete="name"><p class="th-field__hint">{{ hint.lead }}</p></div>
+<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email">Email</label><input class="th-field__input" id="f-email" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field"><label class="th-field__label" for="f-grade">Grade of your oldest member</label><select class="th-field__input" id="f-grade" name="grade"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select><p class="th-field__hint">Grades 6–8 compete as Juniors, 9–12 as Seniors.</p></div>
+<div class="th-field {{ err.members }}"><label class="th-field__label" for="f-members">Team members</label><textarea class="th-field__input" id="f-members" name="members" placeholder="Name, grade&#10;Name, grade"></textarea><p class="th-field__hint">{{ hint.members }}</p></div>
+</sc-if>
+<sc-if value="{{ kindSub }}">
+<div class="th-field"><label class="th-field__label" for="f-sub">Sub-event</label><select class="th-field__input" id="f-sub" name="subevent" ref="{{ subRef }}"><option>Code It Out (Seniors, grades 9–12)</option><option>UI/UX Challenge (Juniors, grades 6–8)</option><option>Decipher (Seniors, grades 9–12)</option></select><p class="th-field__hint">One entry per person per sub-event.</p></div>
+<div class="th-field {{ err.name }}"><label class="th-field__label" for="f-name">Your name</label><input class="th-field__input" id="f-name" name="name" placeholder="Full name" autocomplete="name"><p class="th-field__hint">{{ hint.name }}</p></div>
+<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email2">Email</label><input class="th-field__input" id="f-email2" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field"><label class="th-field__label" for="f-grade2">Grade</label><select class="th-field__input" id="f-grade2" name="grade"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+</sc-if>
+<sc-if value="{{ err.form }}"><div class="th-notice th-notice--danger"><span class="th-notice__dot"></span>{{ err.form }}</div></sc-if>
+<div><button class="th-btn th-btn--primary th-btn--block" type="submit" disabled="{{ regBusy }}">{{ submitLabel }}</button></div>
+</form>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="pg-foot">
+<div class="pg-wrap pg-foot-row">
+<div style="display:flex;flex-direction:column;gap:12px">
+<a class="th-nav__brand" href="#top"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
+<small>The International School Bangalore<br>NAFL Valley, Whitefield – Sarjapur Road, near Dommasandra Circle<br>Bengaluru 562125, Karnataka</small>
+</div>
+<div class="pg-foot-links"><a href="#about">About</a><a href="#timeline">Timeline</a><a href="#prizes">Prizes</a><a href="#sponsors">Sponsors</a><a href="#faq">FAQ</a></div>
+<div class="pg-foot-links"><a href="Rules.dc.html">Rules and judging criteria</a><a href="AIPolicy.dc.html">AI policy</a><a href="https://tisbhacks.tisb.org/" rel="noopener">TISB Hacks 2026</a></div>
+<div class="pg-foot-links"><a href="mailto:{{ email }}">{{ email }}</a><a href="#" rel="noopener">Instagram (placeholder)</a><a href="#" rel="noopener">LinkedIn (placeholder)</a></div>
+<small style="width:100%">Built by the TISB Hacks team · © 2027</small>
+</div>
+</footer>
 <div style="position:fixed;inset:0;pointer-events:none;z-index:5"><svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:{{ flatDisp }};filter:drop-shadow(0 0 6px #58abf6)"><g transform="{{ flatT }}"><g opacity="{{ barsOp }}"><rect x="{{ f0x }}" y="{{ f0y }}" width="{{ f0w }}" height="{{ f0h }}" rx="{{ f0r }}" fill="#58abf6"></rect><rect x="{{ f1x }}" y="{{ f1y }}" width="{{ f1w }}" height="{{ f1h }}" rx="{{ f1r }}" fill="#58abf6"></rect><rect x="{{ f2x }}" y="{{ f2y }}" width="{{ f2w }}" height="{{ f2h }}" rx="{{ f2r }}" fill="#58abf6"></rect><circle cx="{{ f0cx }}" cy="{{ f0ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f0cx }}" cy="{{ f0by }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f1cx }}" cy="{{ f1ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f1cx }}" cy="{{ f1by }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f2cx }}" cy="{{ f2ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f2cx }}" cy="{{ f2by }}" r="{{ padR }}" fill="#58abf6"></circle><g opacity="{{ dotOp }}" style="filter:drop-shadow(0 0 4px #ffffff)"><circle cx="{{ f0cx }}" cy="{{ f0ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f0cx }}" cy="{{ f0by }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f1cx }}" cy="{{ f1ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f1cx }}" cy="{{ f1by }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f2cx }}" cy="{{ f2ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f2cx }}" cy="{{ f2by }}" r="{{ dotR }}" fill="#ffffff"></circle></g></g><g opacity="{{ logoOp }}"><path d="{{ d0 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{ d1 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{ d2 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="{{ p0ax }}" cy="{{ p0ay }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p0bx }}" cy="{{ p0by }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p1ax }}" cy="{{ p1ay }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p1bx }}" cy="{{ p1by }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p2ax }}" cy="{{ p2ay }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p2bx }}" cy="{{ p2by }}" r="{{ lpr }}" fill="#58abf6"></circle><path d="{{ dTri }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round" opacity="{{ triOp }}" transform="{{ triT }}"></path><text x="{{ txL }}" y="{{ txY }}" text-anchor="end" fill="#f4fbff" opacity="{{ wordOp }}" style="font-family:Unbounded,'Chakra Petch',system-ui,sans-serif;font-weight:700;letter-spacing:.02em;text-shadow:0 0 12px #8cc8ff" font-size="{{ txS }}">TISB</text><text x="{{ txR }}" y="{{ txY }}" text-anchor="start" fill="#f4fbff" opacity="{{ wordOp }}" style="font-family:Unbounded,'Chakra Petch',system-ui,sans-serif;font-weight:700;letter-spacing:.02em;text-shadow:0 0 12px #8cc8ff" font-size="{{ txS }}">Hacks</text></g></g></svg></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
@@ -354,8 +664,95 @@ const FIXED = [
 const PC = 0.902, SV = 6.4;
 // Backdrop canvases: near region (-1000,-1000)+4800×4600 and the whole (-3600,-3700)+10000×10000 plane; x0/y0 are the region offsets inside that plane.
 let PQ0 = 0.6;
+// ── Event data. Edit here only. Lines marked PLACEHOLDER are awaiting confirmation. ──
+const EVENT = {
+  regOpens: '2026-12-01T09:00:00+05:30',      // PLACEHOLDER
+  regCloses: '2027-01-22T23:59:00+05:30',     // PLACEHOLDER
+  submitDeadline: '2027-01-29T23:59:00+05:30',// PLACEHOLDER
+  finalsStart: '2027-01-30T07:30:00+05:30',   // doors open (Day Structure.docx)
+  results: '2027-01-30T15:45:00+05:30',       // prize distribution starts
+  email: 'hacks@tisb.org',                    // PLACEHOLDER
+  registerEndpoint: ''                        // PLACEHOLDER: Google Apps Script web-app URL (POST JSON). Empty = submissions are only logged to the console.
+};
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (iso, lower) => { const d = new Date(iso), m = lower ? MON[d.getMonth()].toLowerCase() : MON[d.getMonth()]; return d.getDate() + ' ' + m + (lower ? '' : ' ' + d.getFullYear()); };
+const fmtTime = iso => { const d = new Date(iso); let h = d.getHours(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + ap; };
+const fmtWhen = iso => fmtDate(iso) + ', ' + fmtTime(iso);
+const fmtLeft = ms => { const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d > 0 ? d + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm' : h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s % 60).padStart(2, '0') + 's'; };
+// Countdown: the first milestone still in the future. After the last one the tile reads "Results are out".
+const MILESTONES = [[EVENT.regOpens, 'Registration opens in'], [EVENT.regCloses, 'Registration closes in'], [EVENT.submitDeadline, 'Submissions close in'], [EVENT.finalsStart, 'Finals begin in'], [EVENT.results, 'Results in']];
+const countdown = now => { for (const [iso, label] of MILESTONES) { const t = new Date(iso).getTime(); if (t > now) return { value: fmtLeft(t - now), label, title: fmtWhen(iso) }; } return { value: 'Done', label: 'Results are out', title: fmtWhen(EVENT.results) }; };
+const PRIZES = { // Budget.xlsx
+  senior: [['1', 'st', '₹25,000', 'Plus a certificate and a live demo slot.'], ['2', 'nd', '₹15,000', 'Plus a certificate.'], ['3', 'rd', '₹10,000', 'Plus a certificate.']],
+  junior: [['1', 'st', '₹12,000', 'Plus a certificate and a live demo slot.'], ['2', 'nd', '₹10,000', 'Plus a certificate.'], ['3', 'rd', '₹5,000', 'Plus a certificate.']]
+};
+const prizeRows = rows => rows.map(([place, suffix, amount, extra], i) => ({ place, suffix, amount, extra, cls: i === 0 ? 'th-prize--first' : '' }));
+
 class Component extends DCLogic {
-  state = { P: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null };
+  state = { P: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, navOn: false, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false };
+  cdValRef = React.createRef(); cdLabRef = React.createRef(); subRef = React.createRef();
+  toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
+  closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
+  setKind = (e) => this.setState({ regKind: e.currentTarget.dataset.kind, regErr: {}, regDone: null });
+  pickSub = (e) => { const name = e.currentTarget.textContent.replace('Register for ', '').trim(); this.setState({ regKind: 'sub', regErr: {}, regDone: null }, () => { const s = this.subRef.current; if (s) { const o = Array.from(s.options).find(o => o.text.startsWith(name)); if (o) s.value = o.text; } }); };
+  resetReg = () => this.setState({ regDone: null, regErr: {} });
+  submitReg = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget, d = Object.fromEntries(new FormData(form).entries()); d.kind = this.state.regKind;
+    const er = {};
+    if (d.kind === 'team') {
+      if (!(d.team || '').trim()) er.team = 'Enter a team name. You can change it later.';
+      if (!(d.lead || '').trim()) er.lead = "Enter the team lead's full name.";
+      const n = (d.members || '').split('\n').filter(l => l.trim()).length;
+      if (n < 1 || n > 4) er.members = 'List every member with their grade, one per line. One to four people.';
+    } else if (!(d.name || '').trim()) er.name = 'Enter your full name.';
+    if (!/^\S+@\S+\.\S+$/.test(d.email || '')) er.email = 'Enter a full email address, like name@school.org.';
+    this.setState({ regErr: er });
+    if (Object.keys(er).length) return;
+    this.setState({ regBusy: true });
+    try {
+      const body = JSON.stringify({ ...d, category: Number(d.grade) >= 9 ? 'Seniors' : 'Juniors', at: new Date().toISOString() });
+      if (EVENT.registerEndpoint) await fetch(EVENT.registerEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body });
+      else console.log('[register] no endpoint configured; would send', body);
+      form.reset();
+      this.setState({ regBusy: false, regDone: d });
+    } catch (err) {
+      this.setState({ regBusy: false, regErr: { form: "We couldn't send your registration. Try again, or email " + EVENT.email + '.' } });
+    }
+  };
+  tick = () => { const c = countdown(Date.now()); if (this.cdValRef.current) { this.cdValRef.current.textContent = c.value; this.cdValRef.current.title = c.title; } if (this.cdLabRef.current) this.cdLabRef.current.textContent = c.label; };
+  pageVals() {
+    const now = Date.now(), P = this.state.P, open = now >= new Date(EVENT.regOpens).getTime() && now < new Date(EVENT.regCloses).getTime();
+    const cd = countdown(now), err = this.state.regErr, kind = this.state.regKind;
+    const HINT = { team: 'Shown on your certificates.', lead: 'The person we will email.', email: 'We send updates here.', members: 'Name and grade, one per line. Include yourself.', name: '' };
+    const hint = {}; for (const k of Object.keys(HINT)) hint[k] = err[k] || HINT[k];
+    const errCls = {}; for (const k of Object.keys(err)) errCls[k] = 'th-field--error'; if (err.form) errCls.form = err.form;
+    const t = [new Date(EVENT.regCloses), new Date(EVENT.submitDeadline), new Date(EVENT.finalsStart), new Date(EVENT.results)].map(d => d.getTime());
+    const st = i => now >= t[i] ? 'th-timeline__item--done' : (i === 0 || now >= t[i - 1]) ? 'th-timeline__item--current' : '';
+    const phases = [
+      { cls: st(0), eyebrow: 'phase 0 · until ' + fmtDate(EVENT.regCloses, true), title: 'Registration', body: 'Register your team of one to four. Online. Closes ' + fmtWhen(EVENT.regCloses) + '.' },
+      { cls: now >= t[1] ? 'th-timeline__item--done' : now >= t[0] ? 'th-timeline__item--current' : '', eyebrow: 'phase 1 · 23–29 jan', title: 'Build week', body: 'Pick a theme, scope the idea and build it. Online.' },
+      { cls: st(1), eyebrow: 'phase 2 · ' + fmtDate(EVENT.submitDeadline, true) + ', ' + fmtTime(EVENT.submitDeadline), title: 'Submission deadline', body: 'Upload your project and demo. Online.' },
+      { cls: st(2), eyebrow: 'phase 3 · 30 jan, 7:30 am', title: 'Finals', body: 'Prelims, sub-events and the final round. On campus at TISB.' },
+      { cls: st(3), eyebrow: 'phase 4 · 30 jan, 3:45 pm', title: 'Results and awards', body: 'Prize distribution and closing ceremony. On campus.' }
+    ];
+    // exactly one "current": phase 1 (build week) takes it once registration has closed
+    if (phases[1].cls.includes('current')) phases[2].cls = '';
+    const done = this.state.regDone;
+    return {
+      navOn: this.state.navOn ? 1 : 0, hintOp: 1 - lin(0, 0.05, P), menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
+      toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, setKind: this.setKind, pickSub: this.pickSub, resetReg: this.resetReg, submitReg: this.submitReg,
+      ctaLabel: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens ' + fmtDate(EVENT.regOpens, true) : open ? 'Register your team' : 'Registration closed',
+      cdValue: cd.value, cdLabel: cd.label, cdTitle: cd.title, cdValRef: this.cdValRef, cdLabRef: this.cdLabRef, subRef: this.subRef,
+      regCloseText: fmtWhen(EVENT.regCloses), submitText: fmtWhen(EVENT.submitDeadline), email: EVENT.email,
+      phases, seniorPrizes: prizeRows(PRIZES.senior), juniorPrizes: prizeRows(PRIZES.junior),
+      regEyebrow: open ? 'registrations close ' + fmtDate(EVENT.regCloses, true) : now < new Date(EVENT.regOpens).getTime() ? 'registration opens ' + fmtDate(EVENT.regOpens, true) : 'registration closed',
+      regOpen: open && !done, regDone: done, regClosed: !open,
+      regClosedText: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens on ' + fmtWhen(EVENT.regOpens) + '.' : 'Registration closed on ' + fmtDate(EVENT.regCloses) + '. See you on 30 Jan.',
+      regDoneTitle: done ? (done.kind === 'team' ? done.team : done.subevent) : '', regDoneBody: done ? (done.kind === 'team' ? 'Build week starts 23 Jan. You get the theme briefs by email before then.' : 'Be on campus by 7:30 am on 30 Jan. Timings for each sub-event are in the timeline.') : '',
+      kindTeam: kind === 'team', kindSub: kind === 'sub', err: errCls, hint, regBusy: this.state.regBusy, submitLabel: this.state.regBusy ? 'Sending' : kind === 'team' ? 'Register your team' : 'Register for the sub-event'
+    };
+  }
   heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); box0Ref = React.createRef(); box1Ref = React.createRef(); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
   onScroll = () => {
     const el = this.heroRef.current; if (!el) return;
@@ -369,6 +766,7 @@ class Component extends DCLogic {
     if (q !== this.state.q) next.q = q;
     if (q2 !== this.state.q2) next.q2 = q2;
     if (fit !== this.state.fit) next.fit = fit;
+    const navOn = Pp > 0.05; if (navOn !== this.state.navOn) next.navOn = navOn;
     if (q2 >= 1) { const bx = [this.box0Ref, this.box1Ref].map(rf => { const e = rf.current; if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx; }
     if (q < QHAND && this.state.hand) next.hand = null;
     if (Object.keys(next).length) this.setState(next);
@@ -418,8 +816,8 @@ class Component extends DCLogic {
     x.save(); x.translate(5000, 5000); x.scale(1, ry / rx); g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(0,0,0,0.6)'); g.addColorStop(0.7, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(-rx, -rx, 2 * rx, 2 * rx); x.restore();
   }
   drawBackdrop() { this.paintBackdrop(this.bgFarRef.current, 0, 0, 10000, 10000); this.paintBackdrop(this.bgNearRef.current, 2600, 2700, 4800, 4600); }
-  componentDidMount() { this.drawBackdrop(); window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); }
+  componentDidMount() { this.drawBackdrop(); window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); this.cdTimer = setInterval(this.tick, 1000); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); }
   componentDidUpdate() {
     const g = this.g;
     if (g && g.hand && !this.state.hand && this.hangRef.current) {
@@ -709,7 +1107,7 @@ class Component extends DCLogic {
       }
     }
     Object.assign(fl, L);
-    return { stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, box0Ref: this.box0Ref, box1Ref: this.box1Ref, stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
+    return { ...this.pageVals(), stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, box0Ref: this.box0Ref, box1Ref: this.box1Ref, stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
       tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',

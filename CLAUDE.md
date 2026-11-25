@@ -49,6 +49,28 @@ in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 - Advait wants: no sparks on the falling lines; the loop to start the instant the chip
   lights; the camera never to slow before the dive onto the chip; nothing to flatten.
 
+## After the hero (Main.dc.html, sections in order)
+Fixed nav (fades in at P>0.05; links About · Themes · Timeline · Sub-events · Prizes · FAQ + Register)
+→ About (the two `box0Ref`/`box1Ref` cards the brackets land on; keep them first, the logo
+overlay hovers over whatever follows the hero) → Details (stats + countdown to the next
+milestone) → Themes → Timeline (5 phases + finals-day agenda) → Sub-events → Prizes →
+Sponsors → FAQ (`<details>`) → Team → Register (in-page form) → footer.
+Separate pages: `Rules.dc.html`, `AIPolicy.dc.html` (same nav/footer, static).
+
+- All event data lives in the `EVENT` / `PRIZES` constants at the top of the script; lines
+  marked PLACEHOLDER are unconfirmed. Prize amounts come from Advait's Budget.xlsx, the
+  finals-day agenda from Day Structure.docx (doors 7:30, prizes 3:45 pm, 30 Jan 2027).
+- Registration is integrated in the page, not an external form. `submitReg` POSTs JSON to
+  `EVENT.registerEndpoint` (intended: a Google Apps Script web app writing to a Sheet,
+  `mode:'no-cors'` + `text/plain` body to skip preflight). Empty endpoint = console.log only.
+  Sub-events (Code It Out, UI/UX Challenge, Decipher) register separately, one person each.
+- Content rules from Advait: grades 6–12, teams of 1–4, free; don't mention schools in
+  eligibility copy; Decipher's format is undecided (keep as placeholder).
+- Body sections follow `design-system/README.md`: `th-` classes from
+  `landing/ds/.../components.css`, no motion beyond 150ms hovers and the countdown tick.
+- Render check: `scripts/render.py` needs Playwright (none installed system-wide; a venv in
+  the scratchpad works). Countdown/registration states can be tested by overriding `Date`.
+
 ## Syncing with claude.ai
 - Landing canvas: https://claude.ai/artifact/6cR6Lx5UX4n9EiishPDoed
   (files live under `project/` there: `project/Main.dc.html` etc.)

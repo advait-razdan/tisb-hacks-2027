@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI policy — TISB Hacks 2027</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/tokens.css">
+<link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/components.css">
+</head>
+<body>
+<x-dc>
+<!-- @template name="AI policy" description="TISB Hacks 2027 — policy on using AI tools (placeholder text)" -->
+<helmet><style>
+.pg-wrap{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-5)}
+.pg-doc{max-width:72ch;padding:64px 0 96px;display:flex;flex-direction:column;gap:32px}
+.pg-doc h1{margin:0}.pg-doc h2{margin:32px 0 0;font-family:var(--font-subhead);font-size:24px;line-height:30px;font-weight:600}
+.pg-doc p,.pg-doc li{color:var(--ink-muted);margin:0}.pg-doc ul,.pg-doc ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.pg-foot{padding:48px 0 64px;border-top:1px solid var(--line)}
+.pg-foot small{display:block;color:var(--ink-muted);font-size:14px;line-height:22px}
+.pg-foot a{color:var(--ink-muted);text-decoration:none;font-size:14px}
+@media (max-width:720px){.pg-wrap{padding:0 var(--space-4)}}
+</style></helmet>
+<header class="th-nav" style="position:sticky;top:0;z-index:10">
+<a class="th-nav__brand" href="Main.dc.html"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
+<ul class="th-nav__links">
+<li><a class="th-nav__link" href="Main.dc.html#about">About</a></li>
+<li><a class="th-nav__link" href="Main.dc.html#timeline">Timeline</a></li>
+<li><a class="th-nav__link" href="Main.dc.html#prizes">Prizes</a></li>
+<li><a class="th-nav__link" href="Rules.dc.html">Rules</a></li>
+<li><a class="th-nav__link" href="AIPolicy.dc.html" aria-current="page">AI policy</a></li>
+<li><a class="th-nav__link" href="Main.dc.html#faq">FAQ</a></li>
+</ul>
+<a class="th-btn th-btn--primary th-btn--sm" href="Main.dc.html#register">Register your team</a>
+</header>
+<main class="pg-wrap">
+<article class="pg-doc">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="th-eyebrow">ai policy · updated {{ updated }}</p>
+<h1 class="display-lg">Using AI tools</h1>
+<p class="body-lg">Placeholder text throughout. The organising team confirms this policy before registration opens.</p>
+</div>
+<div class="th-notice th-notice--info"><span class="th-notice__dot"></span>Draft. Not yet the final policy.</div>
+
+<h2>What you may use</h2>
+<ul>
+<li>Placeholder: code assistants and chat models are allowed for writing, debugging and explaining code.</li>
+<li>Placeholder: generated images, audio and copy are allowed if labelled.</li>
+</ul>
+
+<h2>What you must declare</h2>
+<ul>
+<li>Placeholder: list the tools you used and what for, in your write-up.</li>
+<li>Placeholder: be ready to explain any part of your code to a judge without the tool.</li>
+</ul>
+
+<h2>What is not allowed</h2>
+<ul>
+<li>Placeholder: submitting a project you cannot explain or did not build during build week.</li>
+<li>Placeholder: passing off a tutorial, template or someone else's repository as your own.</li>
+<li>Placeholder: using AI tools in Code It Out, the UI/UX Challenge or Decipher unless the brief says so.</li>
+</ul>
+
+<h2>How judges check</h2>
+<p>Placeholder: judges may ask any team member to walk through the code or design live. Undeclared or misrepresented AI use leads to disqualification.</p>
+
+<p>Questions: <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<div><a class="th-btn th-btn--secondary" href="Main.dc.html">Back to the site</a></div>
+</article>
+</main>
+<footer class="pg-foot"><div class="pg-wrap" style="display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between">
+<small>TISB Hacks 2027 · The International School Bangalore, NAFL Valley, Whitefield – Sarjapur Road, Bengaluru 562125</small>
+<div style="display:flex;gap:24px"><a href="Main.dc.html">Home</a><a href="Rules.dc.html">Rules</a><a href="mailto:{{ email }}">{{ email }}</a></div>
+</div></footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const EMAIL = 'hacks@tisb.org'; // PLACEHOLDER, keep in sync with Main.dc.html
+class Component extends DCLogic {
+  renderVals() { return { email: EMAIL, updated: '25 nov 2026' }; }
+}
+</script>
+</body>
+</html>
