@@ -19,8 +19,7 @@
 @media (prefers-reduced-motion: reduce){.st,.sky{animation:none}}
 /* Page sections after the hero (design-system tokens; hero keeps its own inline styles) */
 html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-.pg-nav{position:fixed;top:0;left:0;right:0;z-index:10;box-sizing:border-box;transition:opacity 150ms ease}
-.pg-nav[data-on="0"]{opacity:0;pointer-events:none}
+.pg-nav{position:fixed;top:0;left:0;right:0;z-index:10;box-sizing:border-box}
 .pg-menu-btn{display:none}
 @media (max-width:720px){.pg-menu-btn{display:inline-flex;margin-left:auto}.th-nav .th-btn--primary{display:none}}
 .pg-sheet{position:fixed;top:64px;left:0;right:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow-overlay);padding:8px 24px 16px;display:flex;flex-direction:column}
@@ -72,7 +71,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .pg-foot small{display:block;color:var(--ink-muted);font-size:14px;line-height:22px}
 @media (max-width:720px){#details .pg-g3{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}#details .pg-photo{flex:0 0 78vw;scroll-snap-align:start}.pg-card .th-card__title{font-size:22px!important;line-height:28px!important}.pg-card .pg-muted,.pg-card ol{font-size:14px;line-height:21px}.pg-card .th-tags{display:none}.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-card{min-height:0}}</style></helmet>
 <div style="position:fixed;inset:0;pointer-events:none;z-index:0">{{ stars }}</div>
-<header class="th-nav pg-nav" data-on="{{ navOn }}">
+<header class="th-nav pg-nav">
 <a class="th-nav__brand" href="#top" onclick="{{ closeMenu }}"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
 <ul class="th-nav__links">
 <li><a class="th-nav__link" href="#about">About</a></li>
@@ -170,7 +169,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="position:absolute;left:5%;bottom:575px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.85;pointer-events:none"></div>
 <div style="position:absolute;left:10%;bottom:545px;width:3px;height:3px;border-radius:50%;background:#c9bfe8;opacity:.75;pointer-events:none"></div>
 <div style="position:absolute;left:15.5%;bottom:590px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.9;pointer-events:none"></div>
-<div style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:{{ hintOp }};pointer-events:none"><span class="th-eyebrow" style="color:#8e9bb3">scroll</span><span style="width:1px;height:40px;background:#607090"></span></div>
+<div style="position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 22px;border-radius:999px;background:#6350a1;color:#ffffff;font-family:var(--font-subhead,'Chakra Petch',sans-serif);font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 8px 24px #0b152680;opacity:{{ hintOp }};pointer-events:none">scroll<svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l6 6 6-6"></path><path d="M2 9l6 6 6-6"></path></svg></div>
 
 </div>
 </section>
@@ -728,7 +727,7 @@ const PRIZES = { // Budget.xlsx
 const prizeRows = rows => rows.map(([place, suffix, amount, extra], i) => ({ place, suffix, amount, extra, cls: i === 0 ? 'th-prize--first' : '' }));
 
 class Component extends DCLogic {
-  state = { P: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, navOn: false, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false };
+  state = { P: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false };
   cdValRef = React.createRef(); cdLabRef = React.createRef(); subRef = React.createRef();
   toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
   closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
@@ -780,7 +779,7 @@ class Component extends DCLogic {
     if (phases[1].cls.includes('current')) phases[2].cls = '';
     const done = this.state.regDone;
     return {
-      navOn: this.state.navOn ? 1 : 0, hintOp: 1 - lin(0, 0.05, P), menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
+      hintOp: 1 - lin(0, 0.05, P), menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
       toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, remeasure: this.remeasure, setKind: this.setKind, pickSub: this.pickSub, resetReg: this.resetReg, submitReg: this.submitReg,
       ctaLabel: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens ' + fmtDate(EVENT.regOpens, true) : open ? 'Register your team' : 'Registration closed',
       cdValue: cd.value, cdLabel: cd.label, cdTitle: cd.title, cdValRef: this.cdValRef, cdLabRef: this.cdLabRef, subRef: this.subRef,
@@ -806,7 +805,6 @@ class Component extends DCLogic {
     if (q !== this.state.q) next.q = q;
     if (q2 !== this.state.q2) next.q2 = q2;
     if (fit !== this.state.fit) next.fit = fit;
-    const navOn = Pp > 0.05; if (navOn !== this.state.navOn) next.navOn = navOn;
     if (q2 >= 1) { const R = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, top: e.hasAttribute('data-brk-top') ? 1 : 0 }; }, bx = []; this.boxRefs.forEach((rf, i) => { const e = rf.current; if (!e) { bx.push(null); return; } const b = R(e), sp = b.h > vh * 0.7 ? (e.hasAttribute('data-split') ? e : e.querySelector('[data-split]')) : null, kids = sp ? Array.from(sp.children).filter(c => c.offsetHeight > 0) : []; const last = bx[bx.length - 1]; if (last && b.y < last.y + last.h * 0.5) return; if (kids.length >= 2) kids.forEach(c => bx.push(R(c))); else bx.push(b); }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx;
       // Bracket handoff: scroll decides WHEN (next box top above 40% of the viewport, or current box bottom above 20%, with hysteresis); the travel itself runs on a clock (FLOW_MS) so it is the same speed however fast the page scrolls.
       const tg = []; for (let j = 1; j < bx.length; j++) { const bj = bx[j], pj = bx[j - 1]; if (!bj || !pj) break; const prev = (this.flowTarget && this.flowTarget[j]) || 0, pb = pj.top ? pj.y / vh + 0.08 : (pj.y + pj.h) / vh, on = bj.y / vh < 0.40 || pb < 0.20, off = bj.y / vh > 0.60 && pb > 0.40; tg[j] = on ? 1 : off ? 0 : prev; }
