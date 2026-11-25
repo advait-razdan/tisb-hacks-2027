@@ -26,6 +26,9 @@ head line exactly as is.
 4. q2 (0.6vh after the hero): pinwheel — bars become the logo, wordmark fades in.
    Then the logo flows onto the info boxes as brackets.
 
+Camera loop onto the chip is switchable: `CAM_LOOP` = 'early' (current: drift + lift begin
+before the chip lights, on an arc) or 'classic' (the path up to 25 Nov 2026); both keyframe sets
+live in `CAM_LOOPS` next to it, so a revert is a one-word change.
 Camera: one Hermite spline through `K` keyframes `[P, x, y, zoom, rotateX, rotateZ]`
 in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 `fitT` scales by `fit × zoom` and lifts.

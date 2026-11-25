@@ -670,6 +670,25 @@ const FIXED = [
 
 
 const PC = 0.902, SV = 6.4, FLOW_MS = 1600; // bracket travel time between boxes
+// Camera loop onto the chip (keyframes [P, x, y, zoom, rotateX, rotateZ] between the wide view and the top-down landing at PQ0).
+// Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
+// run bottom-right -> top-left, loop late); 'early' = the drift left and lift begin before the chip lights, on an arc.
+const CAM_LOOP = 'early';
+const CAM_LOOPS = {
+  classic: (cp, PQ0, CX, CCY) => [
+    [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
+    [cp * PC, 1500, CY + 180, 0.72, 55, 0],
+    [(cp + 0.045) * PC, 1150, CY - 200, 1.0, 50, 0],
+    [(cp + 0.09) * PC, 1300, CY - 340, 1.12, 34, 0]
+  ],
+  early: (cp, PQ0, CX, CCY) => [
+    [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
+    [(cp - 0.035) * PC, 1200, CY + 140, 0.78, 55, 0],
+    [(cp + 0.01) * PC, 1020, CY - 120, 0.92, 52, 0],
+    [(cp + 0.055) * PC, 1120, CY - 360, 1.08, 42, 0],
+    [(cp + 0.1) * PC, 1420, CY - 380, 1.3, 26, 0]
+  ]
+};
 // Backdrop canvases: near region (-1000,-1000)+4800×4600 and the whole (-3600,-3700)+10000×10000 plane; x0/y0 are the region offsets inside that plane.
 let PQ0 = 0.6;
 // ── Event data. Edit here only. Lines marked PLACEHOLDER are awaiting confirmation. ──
@@ -1052,10 +1071,7 @@ class Component extends DCLogic {
       [0.00, 400, CY, 2.2, 56, 0],
       [pSplit, 600, CY, 2.0, 56, 0],
       [pSplit + 0.2 * PC, 1200, CY + 140, 0.80, 55, 0],
-      [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
-      [cp * PC, 1500, CY + 180, 0.72, 55, 0],
-      [(cp + 0.045) * PC, 1150, CY - 200, 1.0, 50, 0],
-      [(cp + 0.09) * PC, 1300, CY - 340, 1.12, 34, 0],
+      ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
       [PQ0, CX, CCY, 1.75, 0, 0],
       [0.70, 2480, CY, 1.4, 58, 36],
       [0.80, 2760, CY, 1.1, 76, 68],
