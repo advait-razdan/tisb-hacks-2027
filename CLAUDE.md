@@ -63,7 +63,7 @@ in `ORDER`; keep the About cards first, the logo overlay hovers over whatever fo
 Advait's rule: the blue lines must never be off screen. So the handoff to the next box starts
 when the next box's top reaches 72% of the viewport OR the current box's bottom reaches 55%,
 whichever is first (scroll only fires the handoff: next top above 40% or current bottom above
-20%, hysteresis to 60%/40%; the travel itself runs on a clock, `FLOW_MS` = 1600 ms via a short
+20%, hysteresis to 60%/40%; the travel itself runs on a clock, `FLOW_MS` = 1200 ms via a short
 rAF loop in `flowStep`, so the lines rest on each block and glide at the same speed however fast
 the page scrolls; the one sanctioned exception to "no per-frame setState"); targets include their section heading so a bracket never
 runs through text; legs on a shared edge shrink to keep a 48px gap; a `data-split` grid taller than 0.7vh (phone) is split into its child cards
