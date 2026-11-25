@@ -28,7 +28,10 @@ head line exactly as is.
 
 Camera loop onto the chip is switchable: `CAM_LOOP` = 'early' (current: drift + lift begin
 before the chip lights, on an arc) or 'classic' (the path up to 25 Nov 2026); both keyframe sets
-live in `CAM_LOOPS` next to it, so a revert is a one-word change.
+live in `CAM_LOOPS` next to it, so a revert is a one-word change. The landing at PQ0 is switchable
+too: `CAM_LANDING` = 'drift' (current: keeps the loop's momentum, swings past the chip, settles
+with rotateX 10 / rotateZ 8) or 'flat' (stop over the chip, straight down). Advait signed off the
+'early' loop keyframes on 25 Nov 2026: do not change them.
 Camera: one Hermite spline through `K` keyframes `[P, x, y, zoom, rotateX, rotateZ]`
 in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 `fitT` scales by `fit × zoom` and lifts.

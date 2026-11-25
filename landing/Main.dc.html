@@ -674,6 +674,16 @@ const PC = 0.902, SV = 6.4, FLOW_MS = 1600; // bracket travel time between boxes
 // Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
 // run bottom-right -> top-left, loop late); 'early' = the drift left and lift begin before the chip lights, on an arc.
 const CAM_LOOP = 'early';
+// Landing on the chip at PQ0. 'flat' = the camera stops over the chip and looks straight down (the path up to 25 Nov 2026);
+// 'drift' = it keeps the loop's momentum: swings a little past the chip, settles back with some tilt left and the roll already begun.
+const CAM_LANDING = 'drift';
+const CAM_LANDINGS = {
+  flat: (cp, PQ0, CX, CCY) => [[PQ0, CX, CCY, 1.75, 0, 0]],
+  drift: (cp, PQ0, CX, CCY) => [
+    [(cp + 0.105) * PC, 1940, CY + 50, 1.5, 16, 3],
+    [PQ0, CX + 20, CCY, 1.75, 10, 8]
+  ]
+};
 const CAM_LOOPS = {
   classic: (cp, PQ0, CX, CCY) => [
     [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
@@ -1074,7 +1084,7 @@ class Component extends DCLogic {
       [pSplit, 600, CY, 2.0, 56, 0],
       [pSplit + 0.2 * PC, 1200, CY + 140, 0.70, 55, 0],
       ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
-      [PQ0, CX, CCY, 1.75, 0, 0],
+      ...CAM_LANDINGS[CAM_LANDING](cp, PQ0, CX, CCY),
       [0.70, 2480, CY, 1.4, 58, 36],
       [0.80, 2760, CY, 1.1, 76, 68],
       [0.972, 2800, CY, 0.8, 90, 90],
