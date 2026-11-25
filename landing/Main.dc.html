@@ -684,11 +684,11 @@ const CAM_LOOPS = {
   // 'early': the drift left and the lift happen while the view is still wide (before the chip lights); from the chip
   // lighting on, the focus closes in on the chip while the tilt drops, so the chip stays fully in frame the whole way.
   early: (cp, PQ0, CX, CCY) => [
-    [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
-    [(cp - 0.07) * PC, 1180, CY + 160, 0.64, 56, 0],
-    [(cp - 0.025) * PC, 1010, CY - 120, 0.62, 52, 0],
-    [(cp + 0.025) * PC, 1350, CY - 240, 0.80, 44, 0],
-    [(cp + 0.065) * PC, 1760, CY - 140, 1.2, 28, 0]
+    [(cp - 0.1) * PC, 1380, CY + 220, 0.64, 55, 0],
+    [(cp - 0.07) * PC, 1180, CY + 160, 0.60, 56, 0],
+    [(cp - 0.025) * PC, 1010, CY - 120, 0.58, 52, 0],
+    [(cp + 0.025) * PC, 1350, CY - 240, 0.66, 46, 0],
+    [(cp + 0.065) * PC, 1760, CY - 140, 1.05, 30, 0]
   ]
 };
 // Backdrop canvases: near region (-1000,-1000)+4800×4600 and the whole (-3600,-3700)+10000×10000 plane; x0/y0 are the region offsets inside that plane.
@@ -1072,7 +1072,7 @@ class Component extends DCLogic {
     const K = [
       [0.00, 400, CY, 2.2, 56, 0],
       [pSplit, 600, CY, 2.0, 56, 0],
-      [pSplit + 0.2 * PC, 1200, CY + 140, 0.80, 55, 0],
+      [pSplit + 0.2 * PC, 1200, CY + 140, 0.70, 55, 0],
       ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
       [PQ0, CX, CCY, 1.75, 0, 0],
       [0.70, 2480, CY, 1.4, 58, 36],
