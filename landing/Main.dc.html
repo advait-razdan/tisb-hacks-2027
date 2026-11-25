@@ -114,7 +114,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <sc-for list="{{ tile.segs }}" as="s" hint-placeholder-count="0"><line x1="{{ s.x1 }}" y1="{{ s.y1 }}" x2="{{ s.x2 }}" y2="{{ s.y2 }}" stroke="#58abf6" stroke-width="{{ s.w }}" stroke-linecap="round" opacity="{{ s.op }}"></line></sc-for>
 <sc-for list="{{ tile.pins }}" as="pn" hint-placeholder-count="0"><rect x="{{ pn.x }}" y="{{ pn.y }}" width="{{ pn.w }}" height="{{ pn.h }}" rx="1.5" fill="{{ pn.fill }}"></rect></sc-for>
 <sc-for list="{{ tile.pads }}" as="pd" hint-placeholder-count="0"><rect x="{{ pd.x }}" y="{{ pd.y }}" width="{{ pd.w }}" height="{{ pd.h }}" rx="6" fill="{{ pd.fill }}" stroke="{{ pd.stroke }}" stroke-width="2"></rect></sc-for>
-<sc-for list="{{ tile.heads }}" as="hd" hint-placeholder-count="0"><circle cx="{{ hd.x }}" cy="{{ hd.y }}" r="{{ hd.r }}" fill="#ffffff" opacity="0.95"></circle></sc-for>
+<sc-for list="{{ tile.heads }}" as="hd" hint-placeholder-count="0"><circle cx="{{ hd.x }}" cy="{{ hd.y }}" r="{{ hd.r }}" fill="#ffffff" opacity="{{ hd.o }}"></circle></sc-for>
 </svg>
 </sc-for>
 
@@ -1067,7 +1067,7 @@ class Component extends DCLogic {
       const drawn = drawnOf(l), full = drawn >= l.len - 0.5;
       const v = { d: l.dStr, w: l.w, c: '#1b2944' };
       l.tiles.forEach(ti => tiles[ti].lines.push(v));
-      if (drawn > 0 && !full && l.w > 3) { const q = pointAt(l, drawn), r = l.w > 8 ? 8 : 3.5; g.tileIdx(q[0] - r, q[1] - r, q[0] + r, q[1] + r).forEach(ti => tiles[ti].heads.push({ x: q[0], y: q[1], r })); }
+      if (drawn > 0 && !full && l.w > 3) { const q = pointAt(l, drawn), cable = l.cab && l.w < 16, r = cable ? 4.5 : l.w > 8 ? 8 : 3.5, o = cable ? 0.55 : 0.95; g.tileIdx(q[0] - r, q[1] - r, q[0] + r, q[1] + r).forEach(ti => tiles[ti].heads.push({ x: q[0], y: q[1], r, o })); }
     });
     g.cabStatic.forEach(cs => { const v = { d: cs.d, w: cs.w, c: cs.c }; cs.tiles.forEach(ti => tiles[ti].lines.unshift(v)); });
     g.holes.forEach(h => h.tiles.forEach(ti => tiles[ti].holes.push(h)));
