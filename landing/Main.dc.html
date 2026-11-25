@@ -685,10 +685,10 @@ const CAM_LOOPS = {
   // lighting on, the focus closes in on the chip while the tilt drops, so the chip stays fully in frame the whole way.
   early: (cp, PQ0, CX, CCY) => [
     [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
-    [(cp - 0.06) * PC, 1290, CY + 60, 0.74, 56, 0],
-    [(cp - 0.025) * PC, 1290, CY - 300, 0.78, 50, 0],
-    [(cp + 0.025) * PC, 1560, CY - 160, 1.0, 42, 0],
-    [(cp + 0.07) * PC, 1740, CY - 80, 1.35, 24, 0]
+    [(cp - 0.065) * PC, 1300, CY + 140, 0.72, 56, 0],
+    [(cp - 0.015) * PC, 1235, CY - 330, 0.72, 50, 0],
+    [(cp + 0.03) * PC, 1620, CY - 260, 0.92, 40, 0],
+    [(cp + 0.07) * PC, 1780, CY - 100, 1.35, 24, 0]
   ]
 };
 // Backdrop canvases: near region (-1000,-1000)+4800×4600 and the whole (-3600,-3700)+10000×10000 plane; x0/y0 are the region offsets inside that plane.
