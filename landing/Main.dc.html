@@ -669,7 +669,7 @@ const FIXED = [
 ];
 
 
-const PC = 0.902, SV = 6.4;
+const PC = 0.902, SV = 6.4, FLOW_MS = 1200; // bracket travel time between boxes
 // Backdrop canvases: near region (-1000,-1000)+4800×4600 and the whole (-3600,-3700)+10000×10000 plane; x0/y0 are the region offsets inside that plane.
 let PQ0 = 0.6;
 // ── Event data. Edit here only. Lines marked PLACEHOLDER are awaiting confirmation. ──
@@ -775,11 +775,17 @@ class Component extends DCLogic {
     if (q2 !== this.state.q2) next.q2 = q2;
     if (fit !== this.state.fit) next.fit = fit;
     const navOn = Pp > 0.05; if (navOn !== this.state.navOn) next.navOn = navOn;
-    if (q2 >= 1) { const R = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }, bx = []; this.boxRefs.forEach((rf, i) => { const e = rf.current; if (!e) { bx.push(null); return; } const b = R(e), sp = b.h > vh * 0.7 ? (e.hasAttribute('data-split') ? e : e.querySelector('[data-split]')) : null, kids = sp ? Array.from(sp.children).filter(c => c.offsetHeight > 0) : []; const last = bx[bx.length - 1]; if (last && b.y < last.y + last.h * 0.5) return; if (kids.length >= 2) kids.forEach(c => bx.push(R(c))); else bx.push(b); }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx; }
+    if (q2 >= 1) { const R = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }, bx = []; this.boxRefs.forEach((rf, i) => { const e = rf.current; if (!e) { bx.push(null); return; } const b = R(e), sp = b.h > vh * 0.7 ? (e.hasAttribute('data-split') ? e : e.querySelector('[data-split]')) : null, kids = sp ? Array.from(sp.children).filter(c => c.offsetHeight > 0) : []; const last = bx[bx.length - 1]; if (last && b.y < last.y + last.h * 0.5) return; if (kids.length >= 2) kids.forEach(c => bx.push(R(c))); else bx.push(b); }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx;
+      // Bracket handoff: scroll decides WHEN (next box top above 40% of the viewport, or current box bottom above 20%, with hysteresis); the travel itself runs on a clock (FLOW_MS) so it is the same speed however fast the page scrolls.
+      const tg = []; for (let j = 1; j < bx.length; j++) { const bj = bx[j], pj = bx[j - 1]; if (!bj || !pj) break; const prev = (this.flowTarget && this.flowTarget[j]) || 0, on = bj.y / vh < 0.40 || (pj.y + pj.h) / vh < 0.20, off = bj.y / vh > 0.60 && (pj.y + pj.h) / vh > 0.40; tg[j] = on ? 1 : off ? 0 : prev; }
+      if (JSON.stringify(tg) !== JSON.stringify(this.flowTarget)) { this.flowTarget = tg; this.kick(); } }
     if (q < QHAND && this.state.hand) next.hand = null;
     if (Object.keys(next).length) this.setState(next);
   };
-  onResize = () => { if (this.state.hand) this.setState({ hand: null }); this.onScroll(); };
+  onResize = () => { this.flow = []; this.flowTarget = null; if (this.state.hand) this.setState({ hand: null }); this.onScroll(); };
+  flow = []; flowTarget = null; flowRaf = 0; flowT = 0;
+  kick = () => { if (!this.flowRaf) { this.flowT = 0; this.flowRaf = requestAnimationFrame(this.flowStep); } };
+  flowStep = (now) => { const dt = this.flowT ? Math.min(50, now - this.flowT) : 0; this.flowT = now; let busy = false; (this.flowTarget || []).forEach((t, j) => { if (t === undefined) return; let p = this.flow[j]; if (p === undefined) p = t; else if (p !== t) { p += (t > p ? 1 : -1) * dt / FLOW_MS; p = t > p ? Math.min(p, t) : Math.max(p, t); if (p !== t) busy = true; } this.flow[j] = p; }); this.setState({ fl: (this.state.fl || 0) + 1 }); if (busy) this.flowRaf = requestAnimationFrame(this.flowStep); else this.flowRaf = 0; };
   sparks(k, p, x, fade) {
     const E = React.createElement, t = this.state.t || 0;
     if (p <= 0.005 || fade <= 0) return null;
@@ -825,7 +831,7 @@ class Component extends DCLogic {
   }
   drawBackdrop() { this.paintBackdrop(this.bgFarRef.current, 0, 0, 10000, 10000); this.paintBackdrop(this.bgNearRef.current, 2600, 2700, 4800, 4600); }
   componentDidMount() { this.drawBackdrop(); window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); this.cdTimer = setInterval(this.tick, 1000); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); }
   componentDidUpdate() {
     const g = this.g;
     if (g && g.hand && !this.state.hand && this.hangRef.current) {
@@ -1107,7 +1113,7 @@ class Component extends DCLogic {
         const cum = P => { const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return C; };
         const win = (P, C, s0, s1) => { const out = []; let j = 0; for (let k = 0; k < NP; k++) { const d = s0 + (s1 - s0) * k / (NP - 1); while (j < C.length - 2 && C[j + 1] < d) j++; const u = clamp((d - C[j]) / ((C[j + 1] - C[j]) || 1)); out.push([P[j][0] + (P[j + 1][0] - P[j][0]) * u, P[j][1] + (P[j + 1][1] - P[j][1]) * u]); } return out; };
         let cur = [0, 1, 2].map(i => Lpts(BRK(b0, 0, i)));
-        for (let j = 1; j < boxes.length; j++) { const bj = boxes[j], pj = boxes[j - 1]; if (!bj) break; const kf = Math.max(seg(0.62, 0.38, bj.y / vh), pj ? seg(0.42, 0.20, (pj.y + pj.h) / vh) : 0); if (kf <= 0) break; const nxt = [0, 1, 2].map(i => Lpts(BRK(bj, j, i))); if (kf >= 1) { cur = nxt; continue; } cur = cur.map((S, i) => { const P = S.concat(nxt[i]), C = cum(P), LS = C[NP - 1], LT = C[C.length - 1] - C[NP], s0 = C[NP] * kf; return win(P, C, s0, s0 + LS + (LT - LS) * kf); }); }
+        for (let j = 1; j < boxes.length; j++) { const bj = boxes[j], pj = boxes[j - 1]; if (!bj) break; const kf = ease(this.flow[j] === undefined ? ((this.flowTarget && this.flowTarget[j]) || 0) : this.flow[j]); if (kf <= 0) break; const nxt = [0, 1, 2].map(i => Lpts(BRK(bj, j, i))); if (kf >= 1) { cur = nxt; continue; } cur = cur.map((S, i) => { const P = S.concat(nxt[i]), C = cum(P), LS = C[NP - 1], LT = C[C.length - 1] - C[NP], s0 = C[NP] * kf; return win(P, C, s0, s0 + LS + (LT - LS) * kf); }); }
         const s = sc * (1 + 0.75 * k1), ox = cx0 + (b0.x + b0.w / 2 - cx0) * k1, oy = cy0 + (b0.y - sh + b0.h / 2 - cy0) * k1;
         for (let i = 0; i < 3; i++) { const T = TRC[TRO[i]], lp = T.map(p => [ox + p[0] * s, oy + p[1] * s]), pts = lp.map((p, j) => [p[0] + (cur[i][j][0] - p[0]) * k2, p[1] + (cur[i][j][1] - p[1]) * k2]); L['d' + i] = toD(pts); L['p' + i + 'ax'] = pts[0][0]; L['p' + i + 'ay'] = pts[0][1]; L['p' + i + 'bx'] = pts[NP - 1][0]; L['p' + i + 'by'] = pts[NP - 1][1]; }
         L.lw = 21 * s + (5 - 21 * s) * k2; L.lpr = 22.5 * s + (6 - 22.5 * s) * k2;
