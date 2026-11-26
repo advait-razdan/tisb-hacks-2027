@@ -174,7 +174,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="position:absolute;left:5%;bottom:575px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.85;pointer-events:none"></div>
 <div style="position:absolute;left:10%;bottom:545px;width:3px;height:3px;border-radius:50%;background:#c9bfe8;opacity:.75;pointer-events:none"></div>
 <div style="position:absolute;left:15.5%;bottom:590px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.9;pointer-events:none"></div>
-<div style="position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 22px;border-radius:999px;background:#6350a1;color:#ffffff;font-family:var(--font-subhead,'Chakra Petch',sans-serif);font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 8px 24px #0b152680;opacity:{{ hintOp }};pointer-events:none">scroll<svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l6 6 6-6"></path><path d="M2 9l6 6 6-6"></path></svg></div>
+<a href="#about" onclick="{{ skipHero }}" aria-label="Skip to the About section" style="position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 22px;border-radius:999px;background:#6350a1;color:#ffffff;text-decoration:none;cursor:pointer;font-family:var(--font-subhead,'Chakra Petch',sans-serif);font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 8px 24px #0b152680;opacity:{{ hintOp }};pointer-events:{{ hintPE }}">scroll<svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l6 6 6-6"></path><path d="M2 9l6 6 6-6"></path></svg></a>
 
 </div>
 </section>
@@ -734,6 +734,8 @@ class Component extends DCLogic {
   state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false };
   cdValRef = React.createRef(); cdLabRef = React.createRef(); subRef = React.createRef();
   toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
+  // The scroll button skips the whole hero: an instant jump, so the cable and board do not flash past.
+  skipHero = (e) => { e.preventDefault(); const el = document.getElementById('about'); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
   closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
   setKind = (e) => this.setState({ regKind: e.currentTarget.dataset.kind, regErr: {}, regDone: null });
   pickSub = (e) => { const name = e.currentTarget.textContent.replace('Register for ', '').trim(); this.setState({ regKind: 'sub', regErr: {}, regDone: null }, () => { const s = this.subRef.current; if (s) { const o = Array.from(s.options).find(o => o.text.startsWith(name)); if (o) s.value = o.text; } }); };
@@ -783,8 +785,8 @@ class Component extends DCLogic {
     if (phases[1].cls.includes('current')) phases[2].cls = '';
     const done = this.state.regDone;
     return {
-      hintOp: 1 - lin(0, 0.04, this.state.PR), menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
-      toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, remeasure: this.remeasure, setKind: this.setKind, pickSub: this.pickSub, resetReg: this.resetReg, submitReg: this.submitReg,
+      hintOp: 1 - lin(0, 0.04, this.state.PR), hintPE: this.state.PR < 0.04 ? 'auto' : 'none', menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
+      toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, skipHero: this.skipHero, remeasure: this.remeasure, setKind: this.setKind, pickSub: this.pickSub, resetReg: this.resetReg, submitReg: this.submitReg,
       ctaLabel: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens ' + fmtDate(EVENT.regOpens, true) : open ? 'Register your team' : 'Registration closed',
       cdValue: cd.value, cdLabel: cd.label, cdTitle: cd.title, cdValRef: this.cdValRef, cdLabRef: this.cdLabRef, subRef: this.subRef,
       regCloseText: fmtWhen(EVENT.regCloses), submitText: fmtWhen(EVENT.submitDeadline), email: EVENT.email,
