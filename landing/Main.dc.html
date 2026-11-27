@@ -766,7 +766,8 @@ const FIXED = [
 ];
 
 
-const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200, SMOOTH_MS = 140; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes; SMOOTH_MS: time constant of the hero's scroll follower (the scene chases the scroll position, so wheel steps become glides and it settles ~0.5 s after the finger stops; 0 = raw)
+const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200, SMOOTH_SYNC = 0.9; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes; SMOOTH_SYNC: the hero's scroll follower on the same scale as anime.js onScroll({ sync }) and at the value animejs.com uses: each frame the scene closes lerp(0.01, 0.2, SMOOTH_SYNC) of the gap to the scroll position (0.9 = 18% a frame, about 85 ms at 60 Hz, 40 ms at 120 Hz), so wheel steps become short glides; 1 = raw
+const SMOOTH_K = SMOOTH_SYNC >= 1 ? 1 : 0.01 + 0.19 * SMOOTH_SYNC;
 const REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Camera loop onto the chip (keyframes [P, x, y, zoom, rotateX, rotateZ] between the wide view and the top-down landing at PQ0).
 // Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
@@ -956,15 +957,14 @@ class Component extends DCLogic {
     if (q < QHAND && this.state.hand) next.hand = null;
     return next;
   }
-  // Scroll follower: the scene chases the real scroll position (yT) with an exponential lag of SMOOTH_MS, frame-rate independent,
+  // Scroll follower: the scene chases the real scroll position (yT), closing SMOOTH_K of the gap every frame (anime.js's smooth sync rule),
   // and stops once it is within a third of a pixel. Discontinuous jumps (the scroll button, a restored position, anything over 3vh in one event)
   // and reduced-motion snap instead. Only the hero's progress is smoothed; the bracket boxes are measured from the real position in onScroll.
-  yS = null; yT = 0; smRaf = 0; smT = 0; snap = false;
-  kickSmooth = () => { if (!this.smRaf) { this.smT = 0; this.smRaf = requestAnimationFrame(this.smoothStep); } };
-  smoothStep = (now) => {
-    const dt = this.smT ? Math.min(50, now - this.smT) : 16.7; this.smT = now;
+  yS = null; yT = 0; smRaf = 0; snap = false;
+  kickSmooth = () => { if (!this.smRaf) this.smRaf = requestAnimationFrame(this.smoothStep); };
+  smoothStep = () => {
     const d = this.yT - this.yS, done = Math.abs(d) < 0.3;
-    if (done) { this.yS = this.yT; this.smRaf = 0; } else { this.yS += d * (1 - Math.exp(-dt / SMOOTH_MS)); this.smRaf = requestAnimationFrame(this.smoothStep); }
+    if (done) { this.yS = this.yT; this.smRaf = 0; } else { this.yS += d * SMOOTH_K; this.smRaf = requestAnimationFrame(this.smoothStep); }
     const next = this.heroVals(this.yS, done);
     if (Object.keys(next).length) this.setState(next);
   };
@@ -978,7 +978,7 @@ class Component extends DCLogic {
     const next = {};
     if (fit !== this.state.fit) next.fit = fit;
     this.yT = y;
-    if (this.yS === null || this.snap || !SMOOTH_MS || REDUCED() || Math.abs(y - this.yS) > 3 * vh) { this.yS = y; this.snap = false; Object.assign(next, this.heroVals(y)); }
+    if (this.yS === null || this.snap || SMOOTH_K >= 1 || REDUCED() || Math.abs(y - this.yS) > 3 * vh) { this.yS = y; this.snap = false; Object.assign(next, this.heroVals(y)); }
     else this.kickSmooth();
     if (q2 >= 1) { const R = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, top: e.hasAttribute('data-brk-top') ? 1 : 0 }; }, bx = []; this.boxRefs.forEach((rf, i) => { const e = rf.current; if (!e) { bx.push(null); return; } const b = R(e), sp = b.h > vh * 0.7 ? (e.hasAttribute('data-split') ? e : e.querySelector('[data-split]')) : null, kids = sp ? Array.from(sp.children).filter(c => c.offsetHeight > 0) : []; const last = bx[bx.length - 1]; if (last && b.y < last.y + last.h * 0.5) return; if (kids.length >= 2) kids.forEach(c => bx.push(R(c))); else bx.push(b); }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx;
       // Bracket handoff: scroll decides WHEN (next box top above 40% of the viewport, or current box bottom above 20%, with hysteresis); the travel itself runs on a clock (FLOW_MS) so it is the same speed however fast the page scrolls.
