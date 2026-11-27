@@ -109,10 +109,32 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .pg-podium__step{display:flex;align-items:flex-start;justify-content:center;height:var(--h);margin:16px -24px 0;padding-top:10px;box-sizing:border-box;background:var(--surface);border-top:1px solid var(--line-strong);font-family:var(--font-subhead);font-size:36px;line-height:1;font-weight:700;color:var(--line-strong)}
 .pg-podium__p--1 .pg-podium__step{background:var(--primary);border-top-color:#a497cc;color:#f3f1ec}
 .pg-subprizes .th-stat__value{font-size:32px;line-height:38px}
-.pg-prizes{font-family:var(--font-subhead);font-size:21px;line-height:28px;font-weight:600;color:var(--accent)}
-.pg-prizes small{font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-muted)}
-.pg-logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
-.pg-logo{height:120px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--ink-muted);font-family:var(--font-ui);font-size:14px;font-weight:600}
+/* Sub-events as tickets: big start time, a perforated stub with the prizes and the register button. */
+.pg-tix{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);transition:border-color 150ms ease}
+.pg-tix:hover{border-color:var(--line-strong)}
+.pg-tix__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pg-tix__top .th-eyebrow{margin:0}
+.pg-tix__time{font-family:var(--font-subhead);font-size:28px;line-height:1;font-weight:700;color:var(--sky-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg-tix__t{margin:0;font-family:var(--font-display);font-size:26px;line-height:1.2;font-weight:600;color:var(--ink)}
+.pg-tix__b{margin:0;color:var(--ink-muted);font-size:15px;line-height:24px;flex:1}
+.pg-tix__stub{position:relative;margin:12px -24px 0;padding:20px 24px 0;border-top:1px dashed var(--line-strong);display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.pg-tix__stub::before,.pg-tix__stub::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);box-sizing:border-box}
+.pg-tix__stub::before{left:-11px;clip-path:inset(0 0 0 50%)}
+.pg-tix__stub::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.pg-tix__prize{font-family:var(--font-subhead);font-size:20px;line-height:24px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.pg-tix__prize small{font-family:var(--font-sans);font-size:12px;font-weight:400;color:var(--ink-muted);margin-left:4px}
+.pg-tix__stub .th-btn{margin-left:auto}
+/* Sponsors: logos on one rule, no boxes. Real logos go in as <img height="40"> in place of the placeholder spans. */
+.pg-logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pg-logo{height:40px;display:flex;align-items:center;color:var(--ink-muted);font-family:var(--font-ui);font-size:14px;font-weight:600;letter-spacing:.02em}
+/* Photo marquee: the track slides by half its width (list + gap), so the loop is seamless. */
+.pg-mq{padding:48px 0 32px;border-bottom:0}
+.pg-mq__win{margin-top:20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pg-mq__track{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.pg-mq__win:hover .pg-mq__track{animation-play-state:paused}
+.pg-mq__img{height:270px;width:auto;object-fit:cover;border-radius:var(--radius-md);flex:none;display:block;background:var(--surface)}
+@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
+@media (prefers-reduced-motion: reduce){.pg-mq__track{animation:none}.pg-mq__win{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
 .pg-faq{border-top:1px solid var(--line)}
 .pg-faq:last-child{border-bottom:1px solid var(--line)}
 .pg-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-family:var(--font-subhead);font-size:19px;line-height:26px;font-weight:600;color:var(--ink)}
@@ -137,7 +159,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .pg-foot a:hover{color:var(--ink)}
 .pg-foot-links{display:flex;flex-direction:column;gap:6px}
 .pg-foot small{display:block;color:var(--ink-muted);font-size:14px;line-height:22px}
-@media (max-width:720px){.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-cd__units{gap:2px}.pg-cd__l{font-size:10px;letter-spacing:.04em}.pg-steps{grid-template-columns:1fr;gap:32px}.pg-steps li::before{right:0}.pg-steps__n{font-size:40px}.pg-themes__r{grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.pg-themes__n{font-size:28px}.pg-themes__tag{grid-column:2}.pg-day__ticks{display:none}.pg-day__bar{flex-direction:column;height:auto}.pg-day__b{flex:0 0 auto;min-height:calc(var(--m) * 1px);justify-content:center}.pg-day__t{margin-bottom:0}.pg-day__b b,.pg-day__b small{white-space:normal}.pg-seg__x{display:none}.pg-podium{grid-template-columns:1fr;gap:16px}.pg-podium__p--1,.pg-podium__p--2,.pg-podium__p--3{order:0;--h:40px}.pg-podium__p--1{padding-top:24px}}</style></helmet>
+@media (max-width:720px){.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-cd__units{gap:2px}.pg-cd__l{font-size:10px;letter-spacing:.04em}.pg-steps{grid-template-columns:1fr;gap:32px}.pg-steps li::before{right:0}.pg-steps__n{font-size:40px}.pg-themes__r{grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.pg-themes__n{font-size:28px}.pg-themes__tag{grid-column:2}.pg-day__ticks{display:none}.pg-day__bar{flex-direction:column;height:auto}.pg-day__b{flex:0 0 auto;min-height:calc(var(--m) * 1px);justify-content:center}.pg-day__t{margin-bottom:0}.pg-day__b b,.pg-day__b small{white-space:normal}.pg-seg__x{display:none}.pg-mq__img{height:180px}.pg-logos{justify-content:flex-start;gap:16px 32px;padding:24px 0}.pg-podium{grid-template-columns:1fr;gap:16px}.pg-podium__p--1,.pg-podium__p--2,.pg-podium__p--3{order:0;--h:40px}.pg-podium__p--1{padding-top:24px}}</style></helmet>
 <div style="position:fixed;inset:0;pointer-events:none;z-index:0">{{ stars }}</div>
 <header class="th-nav pg-nav">
 <a class="th-nav__brand" href="#top" onclick="{{ closeMenu }}"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
@@ -294,6 +316,17 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </div>
 </section>
 
+<!-- 3b. Photo strip from the 2026 finals, fed by PHOTOS (hidden while the list is empty). A slow marquee: the track holds the list twice and slides by half its width; pauses on hover, off under reduced motion. Not a bracket target. -->
+<sc-if value="{{ hasPhotos }}">
+<section id="photos" class="pg-sec pg-mq" data-screen-label="Photos" aria-label="Photos from the 2026 finals">
+<div class="pg-wrap"><p class="th-eyebrow">finals day 2026 · on campus</p></div>
+<div class="pg-mq__win"><div class="pg-mq__track" style="animation-duration:{{ mqDur }}">
+<sc-for list="{{ photos }}" as="p"><img class="pg-mq__img" src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy"></sc-for>
+<sc-for list="{{ photos }}" as="p"><img class="pg-mq__img" src="{{ p.src }}" alt="" aria-hidden="true" loading="lazy"></sc-for>
+</div></div>
+</section>
+</sc-if>
+
 <!-- 3. Themes (placeholders until announced) -->
 <section id="themes" class="pg-sec" data-screen-label="Themes">
 <div class="pg-wrap">
@@ -338,27 +371,14 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div ref="{{ box7Ref }}">
 <div class="pg-head"><p class="th-eyebrow">on finals day</p><h2 class="heading-1">Sub-events</h2><p class="body-lg pg-muted">Three short competitions on 30 Jan, separate from the hackathon. Each needs its own registration, and you can enter one whether or not you're on a hackathon team.</p></div>
 <div class="pg-g3" data-split>
-<div class="th-card">
-<p class="th-eyebrow">seniors (grades 9–12) · 11:15 am</p>
-<h3 class="th-card__title">Code It Out</h3>
-<p class="th-card__body">An hour-long algorithmic speed round. Placeholder: confirm the language list and format.</p>
-<p class="pg-prizes">₹5,000 <small>1st</small> · ₹3,000 <small>2nd</small> · ₹2,000 <small>3rd</small></p>
-<div><a class="th-btn th-btn--ghost th-btn--sm" href="#register" onclick="{{ pickSub }}">Register for Code It Out</a></div>
-</div>
-<div class="th-card">
-<p class="th-eyebrow">juniors (grades 6–8) · 11:15 am</p>
-<h3 class="th-card__title">UI/UX Challenge</h3>
-<p class="th-card__body">An hour to design an interface for a brief you get on the day. Placeholder: confirm the tools allowed and the brief format.</p>
-<p class="pg-prizes">₹5,000 <small>1st</small> · ₹3,000 <small>2nd</small> · ₹2,000 <small>3rd</small></p>
-<div><a class="th-btn th-btn--ghost th-btn--sm" href="#register" onclick="{{ pickSub }}">Register for UI/UX Challenge</a></div>
-</div>
-<div class="th-card">
-<p class="th-eyebrow">seniors (grades 9–12) · 12:45 pm</p>
-<h3 class="th-card__title">Decipher</h3>
-<p class="th-card__body">New this year. Format to be announced.</p>
-<p class="pg-prizes">₹5,000 <small>1st</small> · ₹3,000 <small>2nd</small> · ₹2,000 <small>3rd</small></p>
-<div><a class="th-btn th-btn--ghost th-btn--sm" href="#register" onclick="{{ pickSub }}">Register for Decipher</a></div>
-</div>
+<sc-for list="{{ subEvents }}" as="s">
+<article class="pg-tix">
+<div class="pg-tix__top"><p class="th-eyebrow">{{ s.grade }}</p><span class="pg-tix__time">{{ s.time }}</span></div>
+<h3 class="pg-tix__t">{{ s.name }}</h3>
+<p class="pg-tix__b">{{ s.body }}</p>
+<div class="pg-tix__stub"><span class="pg-tix__prize">{{ s.first }}<small>1st</small></span><span class="pg-tix__prize">{{ s.second }}<small>2nd</small></span><span class="pg-tix__prize">{{ s.third }}<small>3rd</small></span><a class="th-btn th-btn--ghost th-btn--sm" href="#register" onclick="{{ pickSub }}">{{ s.cta }}</a></div>
+</article>
+</sc-for>
 </div>
 </div>
 </div>
@@ -398,7 +418,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div ref="{{ box10Ref }}">
 <div class="pg-head"><p class="th-eyebrow">sponsors</p><h2 class="heading-1">Sponsors</h2><p class="body-lg pg-muted">The people who make the prizes, the food and the day possible.</p></div>
 <div class="pg-logos">
-<div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div>
+<span class="pg-logo">Sponsor logo</span><span class="pg-logo">Sponsor logo</span><span class="pg-logo">Sponsor logo</span><span class="pg-logo">Sponsor logo</span>
 </div>
 </div>
 <p class="body pg-muted" style="margin-top:32px">Want to sponsor TISB Hacks 2027? Write to <a href="mailto:{{ email }}">{{ email }}</a>.</p>
@@ -810,6 +830,23 @@ const rupees = s => Number(String(s).replace(/[^\d]/g, ''));
 const POT = { hack: [...PRIZES.senior, ...PRIZES.junior].reduce((a, r) => a + rupees(r[2]), 0), sub: PRIZES.sub.reduce((a, r) => a + r[1] + r[2] + r[3], 0) }; POT.total = POT.hack + POT.sub;
 // Themes: fill in title + body when announced; an empty title renders as a dimmed "to be announced" row.
 const THEMES = [['', ''], ['', ''], ['', '']]; // PLACEHOLDER
+// Photos from the 2026 finals: drop files in landing/assets/photos/ and list them here as [src, alt]. An empty list hides the strip.
+const PHOTOS = [ // 2026 finals, 7 Feb 2026, TISB auditorium; exported at 540px tall from the organisers' photo set
+  ['assets/photos/finals-2026-01.jpg', 'The opening ceremony: organisers at the podium under a "Welcome to TISB Hacks 2026" slide'],
+  ['assets/photos/finals-2026-02.jpg', 'The guest speaker at the TISB podium during the opening talk'],
+  ['assets/photos/finals-2026-03.jpg', 'A student presenting from the podium'],
+  ['assets/photos/finals-2026-04.jpg', 'Three teammates working through their notes on the auditorium stairs'],
+  ['assets/photos/finals-2026-05.jpg', 'A student at the microphone during the presentations'],
+  ['assets/photos/finals-2026-06.jpg', 'The guest speaker pointing to a slide'],
+  ['assets/photos/finals-2026-07.jpg', 'A participant at a laptop in the lab'],
+  ['assets/photos/finals-2026-08.jpg', 'A presenter on stage under the "Hackathon finals" slide']
+];
+// Sub-events, in PRIZES.sub order: [name, grade band, start, blurb]. The name must match the register form's options.
+const SUBEVENTS = [
+  ['Code It Out', 'seniors (grades 9–12)', '11:15 am', 'An hour-long algorithmic speed round. Placeholder: confirm the language list and format.'],
+  ['UI/UX Challenge', 'juniors (grades 6–8)', '11:15 am', 'An hour to design an interface for a brief you get on the day. Placeholder: confirm the tools allowed and the brief format.'],
+  ['Decipher', 'seniors (grades 9–12)', '12:45 pm', 'New this year. Format to be announced.']
+];
 // Finals day (Day Structure.docx): [start, end, title, detail, kind]. kind: hack | sub | open | break. Times are 12-hour, 7:30 am to 4:15 pm.
 const AGENDA = [
   ['7:30', '8:30', 'Registration', 'Doors open. Check in your team.', 'open'],
@@ -895,6 +932,8 @@ class Component extends DCLogic {
       subPrizes: PRIZES.sub.map(([name, a, b, c]) => ({ name, first: fmtINR(a), second: fmtINR(b), third: fmtINR(c) })),
       themes: THEMES.map(([title, body], i) => ({ n: pad2(i + 1), title: title || 'To be announced', body: body || 'Announced with registration. Open to Juniors and Seniors.', tag: title ? 'theme ' + pad2(i + 1) : fmtDate(EVENT.regOpens, true), cls: title ? 'pg-themes__r--live' : 'pg-themes__r--tba' })),
       regOpensText: fmtDate(EVENT.regOpens), day: DAY, ticks: TICKS,
+      subEvents: SUBEVENTS.map(([name, grade, time, body], i) => ({ name, grade, time, body, cta: "Register for " + name, first: fmtINR(PRIZES.sub[i][1]), second: fmtINR(PRIZES.sub[i][2]), third: fmtINR(PRIZES.sub[i][3]) })),
+      photos: PHOTOS.map(([src, alt]) => ({ src, alt })), hasPhotos: PHOTOS.length > 0, mqDur: PHOTOS.length * 6 + 's',
       regEyebrow: open ? 'registrations close ' + fmtDate(EVENT.regCloses, true) : now < new Date(EVENT.regOpens).getTime() ? 'registration opens ' + fmtDate(EVENT.regOpens, true) : 'registration closed',
       regOpen: open && !done, regDone: done, regClosed: !open,
       regClosedText: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens on ' + fmtWhen(EVENT.regOpens) + '.' : 'Registration closed on ' + fmtDate(EVENT.regCloses) + '. See you on 30 Jan.',
