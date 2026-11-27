@@ -766,7 +766,8 @@ const FIXED = [
 ];
 
 
-const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes
+const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200, SMOOTH_MS = 140; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes; SMOOTH_MS: time constant of the hero's scroll follower (the scene chases the scroll position, so wheel steps become glides and it settles ~0.5 s after the finger stops; 0 = raw)
+const REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Camera loop onto the chip (keyframes [P, x, y, zoom, rotateX, rotateZ] between the wide view and the top-down landing at PQ0).
 // Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
 // run bottom-right -> top-left, loop late); 'early' = the drift left and lift begin before the chip lights, on an arc.
@@ -873,7 +874,7 @@ class Component extends DCLogic {
   startPot = () => { const el = this.potRef.current; if (!el || this.potRun) return; this.potRun = true; const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T = 1600, t0 = performance.now(); const step = now => { const k = rm ? 1 : Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtINR(POT.total * e); if (k < 1) requestAnimationFrame(step); else this.setState({ potDone: true }); }; requestAnimationFrame(step); };
   toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
   // The scroll button skips the whole hero: an instant jump, so the cable and board do not flash past.
-  skipHero = (e) => { e.preventDefault(); const el = document.getElementById('hook'); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  skipHero = (e) => { e.preventDefault(); this.snap = true; const el = document.getElementById('hook'); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
   closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
   setKind = (e) => this.setState({ regKind: e.currentTarget.dataset.kind, regErr: {}, regDone: null });
   pickSub = (e) => { const name = e.currentTarget.textContent.replace('Register for ', '').trim(); this.setState({ regKind: 'sub', regErr: {}, regDone: null }, () => { const s = this.subRef.current; if (s) { const o = Array.from(s.options).find(o => o.text.startsWith(name)); if (o) s.value = o.text; } }); };
@@ -943,24 +944,46 @@ class Component extends DCLogic {
     };
   }
   heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 14 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
+  // The hero's progress (PR, P, q, q2) for a scroll position y inside the hero; only the values that moved (all of them when exact: the follower's last step).
+  heroVals(y, exact) {
+    const vh = window.innerHeight || 1;
+    const PR = clamp(y / (SV * vh)), Pp = lin(PW, 1, PR), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const next = {};
+    if (exact || Math.abs(Pp - this.state.P) > 0.0003 || Pp === 0 || Pp === 1) next.P = Pp;
+    if (exact || Math.abs(PR - this.state.PR) > 0.0003 || PR === 0 || PR === 1) next.PR = PR;
+    if (q !== this.state.q) next.q = q;
+    if (q2 !== this.state.q2) next.q2 = q2;
+    if (q < QHAND && this.state.hand) next.hand = null;
+    return next;
+  }
+  // Scroll follower: the scene chases the real scroll position (yT) with an exponential lag of SMOOTH_MS, frame-rate independent,
+  // and stops once it is within a third of a pixel. Discontinuous jumps (the scroll button, a restored position, anything over 3vh in one event)
+  // and reduced-motion snap instead. Only the hero's progress is smoothed; the bracket boxes are measured from the real position in onScroll.
+  yS = null; yT = 0; smRaf = 0; smT = 0; snap = false;
+  kickSmooth = () => { if (!this.smRaf) { this.smT = 0; this.smRaf = requestAnimationFrame(this.smoothStep); } };
+  smoothStep = (now) => {
+    const dt = this.smT ? Math.min(50, now - this.smT) : 16.7; this.smT = now;
+    const d = this.yT - this.yS, done = Math.abs(d) < 0.3;
+    if (done) { this.yS = this.yT; this.smRaf = 0; } else { this.yS += d * (1 - Math.exp(-dt / SMOOTH_MS)); this.smRaf = requestAnimationFrame(this.smoothStep); }
+    const next = this.heroVals(this.yS, done);
+    if (Object.keys(next).length) this.setState(next);
+  };
   onScroll = () => {
     const el = this.heroRef.current; if (!el) return;
     this.geo();
     const r = el.getBoundingClientRect();
     const vh = window.innerHeight || 1, y = -r.top;
-    const PR = clamp(y / (SV * vh)), Pp = lin(PW, 1, PR), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const q2 = clamp((y - SV * vh) / (0.6 * vh));
     const fit = Math.min(window.innerWidth / 1500, window.innerHeight / 960);
     const next = {};
-    if (Math.abs(Pp - this.state.P) > 0.0003 || Pp === 0 || Pp === 1) next.P = Pp;
-    if (Math.abs(PR - this.state.PR) > 0.0003 || PR === 0 || PR === 1) next.PR = PR;
-    if (q !== this.state.q) next.q = q;
-    if (q2 !== this.state.q2) next.q2 = q2;
     if (fit !== this.state.fit) next.fit = fit;
+    this.yT = y;
+    if (this.yS === null || this.snap || !SMOOTH_MS || REDUCED() || Math.abs(y - this.yS) > 3 * vh) { this.yS = y; this.snap = false; Object.assign(next, this.heroVals(y)); }
+    else this.kickSmooth();
     if (q2 >= 1) { const R = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, top: e.hasAttribute('data-brk-top') ? 1 : 0 }; }, bx = []; this.boxRefs.forEach((rf, i) => { const e = rf.current; if (!e) { bx.push(null); return; } const b = R(e), sp = b.h > vh * 0.7 ? (e.hasAttribute('data-split') ? e : e.querySelector('[data-split]')) : null, kids = sp ? Array.from(sp.children).filter(c => c.offsetHeight > 0) : []; const last = bx[bx.length - 1]; if (last && b.y < last.y + last.h * 0.5) return; if (kids.length >= 2) kids.forEach(c => bx.push(R(c))); else bx.push(b); }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx;
       // Bracket handoff: scroll decides WHEN (next box top above 40% of the viewport, or current box bottom above 20%, with hysteresis); the travel itself runs on a clock (FLOW_MS) so it is the same speed however fast the page scrolls.
       const tg = []; for (let j = 1; j < bx.length; j++) { const bj = bx[j], pj = bx[j - 1]; if (!bj || !pj) break; const prev = (this.flowTarget && this.flowTarget[j]) || 0, pb = pj.top ? pj.y / vh + 0.08 : (pj.y + pj.h) / vh, on = bj.y / vh < 0.40 || pb < 0.20, off = bj.y / vh > 0.60 && pb > 0.40; tg[j] = on ? 1 : off ? 0 : prev; }
       if (JSON.stringify(tg) !== JSON.stringify(this.flowTarget)) { this.flowTarget = tg; this.kick(); } }
-    if (q < QHAND && this.state.hand) next.hand = null;
     if (Object.keys(next).length) this.setState(next);
   };
   onResize = () => { this.flow = []; this.flowTarget = null; if (this.state.hand) this.setState({ hand: null }); this.onScroll(); };
@@ -1013,7 +1036,7 @@ class Component extends DCLogic {
   drawBackdrop() { this.paintBackdrop(this.bgFarRef.current, 0, 0, 10000, 10000); this.paintBackdrop(this.bgNearRef.current, 2600, 2700, 4800, 4600); }
   componentDidMount() { this.drawBackdrop(); window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); this.cdTimer = setInterval(this.tick, 1000);
     if (this.potRef.current && 'IntersectionObserver' in window) { this.potIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this.startPot(); this.potIO.disconnect(); } }, { threshold: 0.6 }); this.potIO.observe(this.potRef.current); } else this.startPot(); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); if (this.potIO) this.potIO.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); cancelAnimationFrame(this.smRaf); if (this.potIO) this.potIO.disconnect(); }
   componentDidUpdate() {
     const g = this.g;
     if (g && g.hand && !this.state.hand && this.hangRef.current) {
