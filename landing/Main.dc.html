@@ -388,12 +388,13 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="prizes" class="pg-sec" data-screen-label="Prizes">
 <div class="pg-wrap" style="display:flex;flex-direction:column;gap:48px">
 <div class="pg-head" style="margin:0"><p class="th-eyebrow">prizes</p><h2 class="heading-1">Prizes</h2><p class="body-lg pg-muted">Cash for the top three teams in each category, plus certificates for everyone who takes part.</p></div>
-<div ref="{{ box8Ref }}" style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:32px">
 <div class="pg-seg" role="group" aria-label="Category">
 <button type="button" data-cat="senior" aria-pressed="{{ catSenior }}" onclick="{{ setCat }}">Seniors<span class="pg-seg__x"> (grades 9–12)</span></button>
 <button type="button" data-cat="junior" aria-pressed="{{ catJunior }}" onclick="{{ setCat }}">Juniors<span class="pg-seg__x"> (grades 6–8)</span></button>
 </div>
-<ol class="pg-podium" data-split>
+<!-- The brackets frame the whole podium (Advait, 27 Nov 2026); data-split only splits it into plinths on a screen too short to hold it (phones). -->
+<ol class="pg-podium" ref="{{ box8Ref }}" data-split>
 <sc-for list="{{ podium }}" as="pz"><li class="pg-podium__p {{ pz.cls }}"><span class="pg-podium__place">{{ pz.place }}<sup>{{ pz.suffix }}</sup> place</span><span class="pg-podium__amt">{{ pz.amount }}</span><p class="pg-podium__x">{{ pz.extra }}</p><span class="pg-podium__step" aria-hidden="true">{{ pz.place }}</span></li></sc-for>
 </ol>
 <div class="pg-day__key" style="margin-top:-8px"><span class="th-eyebrow">sub-events, on finals day · one person each</span></div>

@@ -91,8 +91,10 @@ track holds the list twice and slides by half; not a bracket target) → Themes 
 rows from `THEMES`, dimmed + dated while empty) → Timeline
 (box 5: the five phases; box 6: the finals day as a time bar from `AGENDA`, block width =
 minutes via flex-grow, vertical on phones via `--m`, with a key and the list under it) →
-Sub-events (box 7: tickets from `SUBEVENTS`, prizes from `PRIZES.sub` by index) → Prizes (box 8: Seniors/Juniors toggle `prizeCat` over a podium, 1st in the
-middle on the tallest plinth, then the sub-event strip from `PRIZES.sub`; box 9: judging card)
+Sub-events (box 7: tickets from `SUBEVENTS`, prizes from `PRIZES.sub` by index) → Prizes (Seniors/Juniors toggle `prizeCat` over a podium, 1st in the
+middle on the tallest plinth; box 8 is the podium `<ol>` itself, so the brackets frame the whole
+podium, never the plinths, except on phones where it is taller than 0.7vh and splits; then the
+sub-event strip from `PRIZES.sub`; box 9: judging card)
 → Sponsors (10: logos on one rule, placeholder spans until logos arrive) → FAQ (11) → Team
 (12, placeholder avatars) → Register (13). Fourteen bracket targets, `boxRefs[i]`
 = `box<i>Ref` in the template, in document order; the brackets flow from one to the next with a
