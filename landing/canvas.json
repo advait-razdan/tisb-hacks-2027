@@ -74,6 +74,14 @@
    "h": 1080,
    "title": "AI policy",
    "is_interactive": true
+  },
+  "Sponsors.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 1256,
+   "title": "Sponsorship prospectus",
+   "is_interactive": true
   }
  },
  "order": [
@@ -83,7 +91,8 @@
   "Sign.dc.html",
   "CircuitConcept.dc.html",
   "Rules.dc.html",
-  "AIPolicy.dc.html"
+  "AIPolicy.dc.html",
+  "Sponsors.dc.html"
  ],
  "notes": {
   "title": {
