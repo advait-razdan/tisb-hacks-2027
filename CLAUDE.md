@@ -142,6 +142,20 @@ Separate pages: `Rules.dc.html`, `AIPolicy.dc.html` (same nav/footer, static).
 - Render check: `scripts/render.py` needs Playwright (none installed system-wide; a venv in
   the scratchpad works). Countdown/registration states can be tested by overriding `Date`.
 
+## Alternative stage pages (Nov 2026)
+Separate landing pages built on the animejs.com pattern: the copy scrolls in a left column
+past a pinned stage whose performer runs a self-contained loop per section (scroll only picks
+the section, `sec = round(s)`; transitions are one-shot ≤900 ms; reduced motion shows stills;
+nothing per-frame through setState). anime.js v4 is vendored at `landing/vendor/anime.umd.min.js`.
+- `landing/Stage.dc.html`: the board-as-stage trial, the camera keyed to panel centres.
+- `landing/Hero-ThreeLines.dc.html`: the logo's three strokes draw in, then morph into a
+  three-stroke figure per section (ring, proscenium, chain, cards, track, badges, podium) and
+  pinwheel back into the logo.
+- `landing/Hero-LedDie.dc.html`: the TISB HACKS chip top-down, its die a 24×16 LED matrix that
+  runs a different program per section (countdown, facts, steps, scrambling ?, podium, marquee).
+- `landing/Hero-ExplodedMCU.dc.html`: a microcontroller package as seven plates in CSS 3D on a
+  slowly turning tilted rig; each section explodes, lifts or re-stacks a layer and names it.
+
 ## Syncing with claude.ai
 - Landing canvas: https://claude.ai/artifact/6cR6Lx5UX4n9EiishPDoed
   (files live under `project/` there: `project/Main.dc.html` etc.)
