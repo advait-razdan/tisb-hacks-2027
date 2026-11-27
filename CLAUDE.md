@@ -53,18 +53,24 @@ POT, nothing is typed twice. (a) First frame: `.pg-intro`, the page's only H1, f
 scene bottom-left on the nav's left edge (eyebrow, name, claim, the nav's CTA), fades with the
 scroll pill over PR 0–0.03; plus a printed "open to" spec label (grades / teams / entry) in the
 board plane right of the cable at x −470..−50, always ink, nothing powers it. (b) Widest view
-(2.2–3.0 screens): `INFO.A`, a display module (kind `disp`) with the prize pot and the
-hackathon / sub-event split at x 730..1410, y 1400..1760 (the FIXED mem at 1000,1560 and ic at
-1440,1720 were removed for it); `INFO.B`, a date sticker (kind `tag`) below the chip; `INFO.C`,
-the sub-events as silkscreen top-left. They light when D reaches their `at` (C 2050, A 2450,
-B 2900: in sequence inside the wide view, before the chip at 3765); `geo()` warns in the console
-if one sits within a trace's clearance, and registers them in `boxes` so smd and vias keep clear.
-(c) Chip frame: the face's sub-line is the date + a live registration line (`regLine`), and
-`INFO.L` is a silkscreen timeline legend in the pocket left of the chip (lit with the chip, the
-timeline's current phase in ink); on screens narrower than ~1600px the camera's drift carries it
-to the left edge early. Labels are small flat text planes, dimmed per leaf with `boardOp`, lit by
-a colour switch (never opacity on a 3D parent). Phones (<720px): the facts join the flat block,
-and `.pg-cap` shows the module text / the chip's lines as a caption while each is on screen.
+(2.2–3.0 screens): three modules, parts of kind `disp` / `sub` that light when the charge
+distance D reaches their `at` (a part lights at P = PC·(0.02 + at/DT·0.6)): `INFO.A`, a display
+module with the prize pot at x 730..1410, y 1400..1760, lit at D 1900 (≈2.0 screens, as the view
+opens); `INFO.S`, the three sub-events (name, band, start) in the pocket under the top bundle at
+x 716..1166, y 720..1160, lit at 2350 (≈2.3); `INFO.B`, an LED clock module with the finals date
+and doors time below the chip, lit at 2750 (≈2.5); the chip lights at 3765 (≈3.5). The FIXED mem
+(1000,960), mem (1000,1560) and ic (1440,1720) were removed for them; `geo()` warns in the
+console if a module sits within a trace's clearance and registers them in `boxes` so smd and vias
+keep clear. When A lights, `startScramble` (from componentDidUpdate, once per page load, not
+scroll-driven) unscrambles its figures from binary through refs, TextScramble-style: the pot over
+1.2 s, a 0.6 s pause, the hackathon share 0.9 s, a pause, the sub-events share; one setState at
+the end hands the final text to the render (the hook's count-up uses the same pattern); reduced
+motion shows them at once. Advait may yet prefer a count-up here instead. (c) Chip frame: the
+face's sub-line is the date + a live registration line (`regLine`). Nothing else is printed
+around the chip (a timeline legend there was tried and dropped: no timeline on the board). Labels
+are small flat text planes, dimmed per leaf with `boardOp`, lit by a colour switch (never opacity
+on a 3D parent). Phones (<720px): the facts join the flat block, and `.pg-cap` shows the module
+text / the chip's lines as a caption while each is on screen.
 
 Camera loop onto the chip is switchable: `CAM_LOOP` = 'early' (current: drift + lift begin
 before the chip lights, on an arc) or 'classic' (the path up to 25 Nov 2026); both keyframe sets

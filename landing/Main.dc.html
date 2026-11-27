@@ -242,25 +242,24 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </div>
 <div style="position:absolute;left:{{ ia.x }}px;top:{{ ia.y }}px;width:{{ ia.w }}px;height:{{ ia.h }}px;box-sizing:border-box;padding:28px 40px 26px;display:flex;flex-direction:column;transform:{{ ia.zt }};opacity:{{ boardOp }}">
 <div style="font-family:var(--font-mono);font-size:28px;line-height:34px;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">prize pot · {{ nPrizes }} prizes</div>
-<div style="margin:auto 0;font-family:var(--font-subhead);font-weight:700;font-size:110px;line-height:1;letter-spacing:-.02em;color:{{ ia.num }};text-shadow:{{ ia.halo }};font-variant-numeric:tabular-nums;white-space:nowrap">{{ potTotal }}</div>
+<div style="margin:auto 0;font-family:var(--font-subhead);font-weight:700;font-size:110px;line-height:1;letter-spacing:-.02em;color:{{ ia.num }};text-shadow:{{ ia.halo }};font-variant-numeric:tabular-nums;white-space:nowrap" ref="{{ potARef }}">{{ potScrText }}</div>
 <div style="display:flex;gap:56px;border-top:2px solid {{ ia.line }};padding-top:16px">
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">hackathon</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;color:{{ ia.ink }};font-variant-numeric:tabular-nums">{{ potHack }}</span></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">sub-events</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;color:{{ ia.ink }};font-variant-numeric:tabular-nums">{{ potSub }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">hackathon</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;min-height:56px;color:{{ ia.ink }};font-variant-numeric:tabular-nums" ref="{{ hackARef }}">{{ hackScrText }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">sub-events</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;min-height:56px;color:{{ ia.ink }};font-variant-numeric:tabular-nums" ref="{{ subARef }}">{{ subScrText }}</span></div>
 </div>
 </div>
-<div style="position:absolute;left:{{ ib.x }}px;top:{{ ib.y }}px;width:{{ ib.w }}px;height:{{ ib.h }}px;box-sizing:border-box;padding:18px 20px 16px;display:flex;flex-direction:column;transform:{{ ib.zt }};opacity:{{ boardOp }}">
-<div style="font-family:var(--font-mono);font-size:22px;line-height:26px;letter-spacing:.1em;text-transform:uppercase;color:{{ ib.key }}">finals day</div>
-<div style="margin:auto 0 0;font-family:var(--font-subhead);font-weight:700;font-size:100px;line-height:.9;letter-spacing:-.03em;color:{{ ib.ink }}">{{ finDay }}</div>
-<div style="font-family:var(--font-mono);font-size:30px;line-height:38px;letter-spacing:.08em;text-transform:uppercase;color:{{ ib.ink }}">{{ finMonth }}</div>
+<div style="position:absolute;left:{{ ib.x }}px;top:{{ ib.y }}px;width:{{ ib.w }}px;height:{{ ib.h }}px;box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:8px;transform:{{ ib.zt }};opacity:{{ boardOp }}">
+<div style="font-family:var(--font-mono);font-size:18px;line-height:22px;letter-spacing:.12em;text-transform:uppercase;color:{{ ib.key }}">finals day</div>
+<div style="position:relative;flex:1;border-radius:8px;background:{{ ib.glass }};box-shadow:inset 0 0 0 2px {{ ib.line }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+<div style="position:relative;font-family:var(--font-subhead);font-weight:700;font-size:92px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums"><span style="position:absolute;left:0;top:0;color:{{ ib.ghost }}">88</span><span style="position:relative;color:{{ ib.led }};text-shadow:{{ ib.halo }}">{{ finDay }}</span></div>
+<div style="font-family:var(--font-mono);font-size:24px;line-height:28px;letter-spacing:.14em;text-transform:uppercase;color:{{ ib.led2 }}">{{ finMonth }}</div>
+<div style="font-family:var(--font-mono);font-size:17px;line-height:22px;letter-spacing:.1em;text-transform:uppercase;color:{{ ib.key }}">doors {{ finDoors }}</div>
 </div>
-<div style="position:absolute;left:{{ ic.x }}px;top:{{ ic.y }}px;width:{{ ic.w }}px;height:{{ ic.h }}px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;opacity:{{ boardOp }}">
-<div style="font-family:var(--font-mono);font-size:24px;line-height:30px;letter-spacing:.12em;text-transform:uppercase;color:{{ ic.key }};padding-bottom:4px">also on the day</div>
-<sc-for list="{{ subNames }}" as="sn" hint-placeholder-count="0"><div style="font-family:var(--font-subhead);font-weight:600;font-size:38px;line-height:1.1;color:{{ ic.ink }};white-space:nowrap">{{ sn.name }}</div></sc-for>
 </div>
-<div style="position:absolute;left:{{ il.x }}px;top:{{ il.y }}px;width:{{ il.w }}px;height:{{ il.h }}px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;opacity:{{ boardOp }}">
-<div style="font-family:var(--font-mono);font-size:11px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;color:{{ il.key }}">timeline</div>
-<sc-for list="{{ legend }}" as="lg" hint-placeholder-count="0">
-<div style="display:flex;flex-direction:column;gap:3px;padding-top:9px;border-top:1px solid {{ il.line }}"><span style="font-family:var(--font-mono);font-size:11px;line-height:14px;letter-spacing:.1em;text-transform:uppercase;color:{{ lg.kc }}">{{ lg.k }}</span><span style="font-family:var(--font-subhead);font-weight:600;font-size:17px;line-height:20px;color:{{ lg.vc }};white-space:nowrap">{{ lg.v }}</span></div>
+<div style="position:absolute;left:{{ is.x }}px;top:{{ is.y }}px;width:{{ is.w }}px;height:{{ is.h }}px;box-sizing:border-box;padding:26px 32px 22px;display:flex;flex-direction:column;transform:{{ is.zt }};opacity:{{ boardOp }}">
+<div style="font-family:var(--font-mono);font-size:26px;line-height:32px;letter-spacing:.1em;text-transform:uppercase;color:{{ is.key }};white-space:nowrap">on the day · {{ nSub }} sub-events</div>
+<sc-for list="{{ subRows }}" as="sr" hint-placeholder-count="0">
+<div style="display:flex;flex-direction:column;gap:8px;padding:20px 0 18px;border-top:2px solid {{ is.line }};margin-top:auto"><span style="font-family:var(--font-subhead);font-weight:600;font-size:42px;line-height:1.05;color:{{ is.ink }};white-space:nowrap">{{ sr.name }}</span><span style="font-family:var(--font-mono);font-size:26px;line-height:30px;letter-spacing:.08em;text-transform:uppercase;color:{{ is.key }}">{{ sr.meta }}</span></div>
 </sc-for>
 </div>
 
@@ -800,6 +799,12 @@ function build() {
   return { lines, chipAt, dMax, main, OUT, targets: T, B };
 }
 
+// Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see scramble()); S, the three sub-events in the pocket under the top bundle; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub' that light when the charge distance D reaches `at`, chosen so they boot in sequence as the view opens (A 1900, S 2350, B 2750; the chip lights at 3765). The FIXED mem at (1000,960), mem at (1000,1560) and ic at (1440,1720) were removed to make room. The labels' markup is in the template; this is the single source of their geometry.
+const INFO = {
+  A: { kind: 'disp', x: 730, y: 1400, w: 680, d: 360, h: 10, r: 8, at: 1900 },
+  S: { kind: 'sub', x: 716, y: 720, w: 450, d: 440, h: 8, r: 8, at: 2350 },
+  B: { kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: 2750 }
+};
 const FIXED = [
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
@@ -807,19 +812,11 @@ const FIXED = [
   { kind: 'ecap', x: 340, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'ecap', x: 450, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'xtal', x: 2120, y: 1700, w: 110, d: 60, h: 20, r: 30 },
-  { kind: 'mem', x: 1000, y: 960, w: 150, d: 76, h: 14, r: 6 },
   { kind: 'ic', x: 1440, y: 760, w: 120, d: 120, h: 12, r: 6 },
   { kind: 'reg', x: 160, y: 300, w: 130, d: 90, h: 24, r: 6 },
   { kind: 'reg', x: 160, y: 2210, w: 130, d: 90, h: 24, r: 6 },
   { kind: 'ind', x: 2540, y: 1180, w: 110, d: 110, h: 40, r: 16 }
 ];
-// Information on the board (the hero's second and third beats). A and B are parts (a display module with the prize pot, a date sticker below the chip) that light when the charge distance D reaches `at`, chosen so they boot in sequence while the view is widest (C at P 0.25, A 0.29, B 0.34; the chip lights at 0.44). C (the sub-events, top-left) and L (the timeline legend in the pocket left of the chip, lit with the chip) are silkscreen prints with no body. The FIXED mem at (1000,1560) and ic at (1440,1720) were removed to make room for A. The labels' markup is in the template; this is the single source of their geometry.
-const INFO = {
-  A: { kind: 'disp', x: 730, y: 1400, w: 680, d: 360, h: 10, r: 8, at: 2450 },
-  B: { kind: 'tag', x: 1660, y: 1560, w: 220, d: 200, h: 4, r: 10, at: 2900 },
-  C: { x: 700, y: 436, w: 340, d: 170, at: 2050 },
-  L: { x: 1436, y: 1330, w: 170, d: 200 }
-};
 
 
 const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200, SMOOTH_SYNC = 0.9; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes; SMOOTH_SYNC: the hero's scroll follower on the same scale as anime.js onScroll({ sync }) and at the value animejs.com uses: each frame the scene closes lerp(0.01, 0.2, SMOOTH_SYNC) of the gap to the scroll position (0.9 = 18% a frame, about 85 ms at 60 Hz, 40 ms at 120 Hz), so wheel steps become short glides; 1 = raw
@@ -932,9 +929,21 @@ const DAY = AGENDA.map(([s, e, title, sub, kind]) => { const min = toMin(e) - to
 const TICKS = []; for (let m = Math.ceil(DAY0 / 60) * 60; m <= DAY1; m += 60) TICKS.push({ left: (m - DAY0) / (DAY1 - DAY0) * 100, label: String(m / 60 > 12 ? m / 60 - 12 : m / 60) });
 
 class Component extends DCLogic {
-  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior' };
+  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior', potScr: null, hackScr: null, subScr: null };
   setCat = (e) => this.setState({ prizeCat: e.currentTarget.dataset.cat }, () => this.onScroll()); // the podium height can change, so the bracket boxes are re-measured
-  cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef();
+  cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef(); potARef = React.createRef(); hackARef = React.createRef(); subARef = React.createRef();
+  // Prize-pot module: when it lights, a timed sequence (not scroll-driven, once per page load) unscrambles the figures from binary: the pot (1.2 s), a pause, the hackathon share (0.9 s), a pause, the sub-events share. Same rule as motion-primitives' TextScramble: every frame the revealed prefix grows with progress and the rest is drawn from the character set ('01'); the rupee sign and commas stay put. Written straight to the DOM through refs; the one setState at the end hands the final text to the render. Reduced motion: the figures appear at once.
+  scramble(el, text, dur) { return new Promise(res => { const t0 = performance.now(), step = now => { const k = Math.min(1, (now - t0) / dur), n = Math.floor(k * text.length); let out = ''; for (let i = 0; i < text.length; i++) { const ch = text[i]; out += i < n || ch === '₹' || ch === ',' ? ch : (Math.random() < 0.5 ? '0' : '1'); } if (el) el.textContent = out; if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); }); }
+  startScramble = async () => {
+    if (this.scrRun) return; this.scrRun = true;
+    const total = fmtINR(POT.total), hack = fmtINR(POT.hack), sub = fmtINR(POT.sub), wait = ms => new Promise(r => setTimeout(r, ms));
+    if (!REDUCED()) {
+      await this.scramble(this.potARef.current, total, 1200); await wait(600);
+      await this.scramble(this.hackARef.current, hack, 900); await wait(600);
+      await this.scramble(this.subARef.current, sub, 900);
+    }
+    this.setState({ potScr: total, hackScr: hack, subScr: sub });
+  };
   // Prize pot count-up: once, when 60% of the number is in view, 1.6 s ease-out written straight to the DOM; the single setState at the end lets the render own the final figure.
   startPot = () => { const el = this.potRef.current; if (!el || this.potRun) return; this.potRun = true; const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T = 1600, t0 = performance.now(); const step = now => { const k = rm ? 1 : Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtINR(POT.total * e); if (k < 1) requestAnimationFrame(step); else this.setState({ potDone: true }); }; requestAnimationFrame(step); };
   toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
@@ -970,11 +979,6 @@ class Component extends DCLogic {
     }
   };
   tick = () => { const c = countdown(Date.now()), w = (r, t) => { if (r.current && r.current.textContent !== t) r.current.textContent = t; }; w(this.cdDRef, c.parts.d); w(this.cdHRef, c.parts.h); w(this.cdMRef, c.parts.m); w(this.cdSRef, c.parts.s); w(this.cdLabRef, c.label); w(this.cdWhenRef, c.title); };
-  // The chip frame's silkscreen legend: registration, build week, finals, with the timeline's current phase flagged (pageVals computes the phases first).
-  legendRows() {
-    const ph = this.phases || [], cur = i => !!(ph[i] && ph[i].cls.includes('current'));
-    return [{ k: fmtDate(EVENT.regOpens, true), v: 'reg opens', cur: cur(0) }, { k: '23–29 jan', v: 'build week', cur: cur(1) }, { k: fmtDate(EVENT.finalsStart, true), v: 'finals', cur: cur(2) || cur(3) }];
-  }
   pageVals() {
     const now = Date.now(), P = this.state.P, open = now >= new Date(EVENT.regOpens).getTime() && now < new Date(EVENT.regCloses).getTime();
     const cd = countdown(now), err = this.state.regErr, kind = this.state.regKind;
@@ -992,7 +996,6 @@ class Component extends DCLogic {
     ];
     // exactly one "current": phase 1 (build week) takes it once registration has closed
     if (phases[1].cls.includes('current')) phases[2].cls = '';
-    this.phases = phases;
     const done = this.state.regDone;
     return {
       hintOp: 1 - lin(0, 0.04, this.state.PR), hintPE: this.state.PR < 0.04 ? 'auto' : 'none', menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
@@ -1007,7 +1010,7 @@ class Component extends DCLogic {
       regOpensText: fmtDate(EVENT.regOpens), day: DAY, ticks: TICKS,
       heroEyebrow: HERO.eyebrow, heroClaim: HERO.claim, heroFacts: HERO.facts.map(([k, v]) => ({ k, v })), heroFactsLine: HERO.facts.map(([k, v]) => k + ' ' + v).join(' · '),
       nPrizes: PRIZES.senior.length + PRIZES.junior.length + PRIZES.sub.length * 3, finDay: String(new Date(EVENT.finalsStart).getDate()), finMonth: fmtDate(EVENT.finalsStart, true).split(' ')[1] + ' ' + new Date(EVENT.finalsStart).getFullYear(),
-      subNames: SUBEVENTS.map(s => ({ name: s[0] })), chipDate: HERO.dateLine, chipLive: regLine(now),
+      subRows: SUBEVENTS.map(s => ({ name: s[0], meta: s[1].split(' (')[0] + ' · ' + s[2] })), nSub: SUBEVENTS.length, finDoors: fmtTime(EVENT.finalsStart), chipDate: HERO.dateLine, chipLive: regLine(now),
       subEvents: SUBEVENTS.map(([name, grade, time, body], i) => ({ name, grade, time, body, cta: "Register for " + name, first: fmtINR(PRIZES.sub[i][1]), second: fmtINR(PRIZES.sub[i][2]), third: fmtINR(PRIZES.sub[i][3]) })),
       photos: PHOTOS.map(([src, alt]) => ({ src, alt })), hasPhotos: PHOTOS.length > 0, mqDur: PHOTOS.length * 6 + 's',
       regEyebrow: open ? 'registrations close ' + fmtDate(EVENT.regCloses, true) : now < new Date(EVENT.regOpens).getTime() ? 'registration opens ' + fmtDate(EVENT.regOpens, true) : 'registration closed',
@@ -1111,6 +1114,7 @@ class Component extends DCLogic {
     if (this.potRef.current && 'IntersectionObserver' in window) { this.potIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this.startPot(); this.potIO.disconnect(); } }, { threshold: 0.6 }); this.potIO.observe(this.potRef.current); } else this.startPot(); }
   componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); cancelAnimationFrame(this.smRaf); if (this.potIO) this.potIO.disconnect(); }
   componentDidUpdate() {
+    if (this.onA && !this.scrRun) this.startScramble();
     const g = this.g;
     if (g && g.hand && !this.state.hand && this.hangRef.current) {
       const hs = Array.from(this.hangRef.current.querySelectorAll('rect')).map(e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
@@ -1148,8 +1152,7 @@ class Component extends DCLogic {
     };
     g.targets.forEach(addPart);
     FIXED.forEach(c => { if (free(c.x, c.y, c.w, c.d, 6) && !near(c.x, c.y, c.w, c.d, 0)) addPart(Object.assign({}, c)); });
-    [INFO.A, INFO.B].forEach(c => { if (near(c.x, c.y, c.w, c.d, 0)) console.warn('[hero] info module overlaps a trace', c); addPart(Object.assign({}, c)); });
-    [INFO.C, INFO.L].forEach(c => { if (near(c.x, c.y, c.w, c.d, 0)) console.warn('[hero] silkscreen overlaps a trace', c); boxes.push({ x: c.x - 12, y: c.y - 12, w: c.w + 24, h: c.d + 24 }); });
+    [INFO.A, INFO.S, INFO.B].forEach(c => { if (near(c.x, c.y, c.w, c.d, 0)) console.warn('[hero] info module overlaps a trace', c); addPart(Object.assign({}, c)); });
     const CYL = CY - 60; // centre of the three main lines (the bundle is laid out from CY - 60 with offsets +60, 0, -60)
     // USB-C power. A receptacle on the board's left edge, a plug + strain relief and a cable to a brick, all drawn in the board plane left of x = 0 (the far grid is 1150px below, so a wall is off screen: the brick's mains cord fades out toward the top left). Lit by the power phase (cu, before the board story), not by D. cabAt = the cu at which a part lights.
     const bez = (p0, p1, p2, p3, m) => { const o = []; for (let k = 1; k <= m; k++) { const t = k / m, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
@@ -1340,7 +1343,7 @@ class Component extends DCLogic {
       brick: ['#1a2238', '#2b3754', '#1a2238', '#bfe0ff'],
       plate: ['#141c30', '#2b3754', '#141c30', '#2b3754'],
       disp: ['#0e1629', '#1d2944', '#0d182f', '#58abf6'],
-      tag: ['#161f36', '#273452', '#1c2340', '#a497cc']
+      sub: ['#101a2f', '#1f2c47', '#121c38', '#a497cc']
     };
     const parts = g.parts.map(c => {
       const on = c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
@@ -1350,7 +1353,7 @@ class Component extends DCLogic {
       else if (c.kind === 'plug') mk = { mx: 104, my: 52, mw: 36, mh: 12, mr: 6 };
       else if (c.kind === 'brick') mk = { mx: 24, my: 24, mw: 16, mh: 16, mr: 999 };
       else if (c.kind === 'plate') mk = { mx: 12, my: 19, mw: 56, mh: 6, mr: 3 };
-      else if (c.kind === 'usb' || c.kind === 'tongue' || c.kind === 'relief' || c.kind === 'disp' || c.kind === 'tag') mk = { mx: 0, my: 0, mw: 0, mh: 0, mr: 0 };
+      else if (c.kind === 'usb' || c.kind === 'tongue' || c.kind === 'relief' || c.kind === 'disp' || c.kind === 'sub') mk = { mx: 0, my: 0, mw: 0, mh: 0, mr: 0 };
       else if (c.kind === 'reg') mk = { mx: 0, my: 0, mw: c.w, mh: 24, mr: 4 };
       else if (c.kind === 'can') mk = { mx: 16, my: 16, mw: c.w - 32, mh: 6, mr: 3 };
       else if (c.kind === 'hdr') mk = { mx: 10, my: 14, mw: c.w - 20, mh: 12, mr: 3 };
@@ -1373,14 +1376,16 @@ class Component extends DCLogic {
     const lab = (c, on, z) => Object.assign({ x: c.x, y: c.y, w: c.w, h: c.d, zt: z ? 'translateZ(' + z + 'px)' : 'none' }, inkOf(on));
     const i1 = { x: -470, y: CYL - 540, w: 420, h: 410 };
     const onA = lit(INFO.A.at), ia = Object.assign(lab(INFO.A, onA, INFO.A.h + 1), { num: onA ? '#c9bfe8' : '#1f2d47', halo: onA ? '0 0 18px rgba(164,151,204,0.45)' : 'none' });
-    const ib = lab(INFO.B, lit(INFO.B.at), INFO.B.h + 1), ic = lab(INFO.C, lit(INFO.C.at), 0), il = lab(INFO.L, chipOn, 0);
-    const pv = this.pageVals(), legend = this.legendRows().map(r => ({ k: r.k, v: r.v, kc: il.key, vc: chipOn ? (r.cur ? '#f3f1ec' : '#8e9bb3') : '#1f2d47' }));
+    this.onA = onA; // componentDidUpdate starts the pot scramble the first time A is lit
+    const onB = lit(INFO.B.at), ib = Object.assign(lab(INFO.B, onB, INFO.B.h + 1), { glass: '#070b17', ghost: onB ? '#161c33' : '#0d1224', led: onB ? '#8cc6ff' : '#1a2238', led2: onB ? '#a497cc' : '#1a2238', halo: onB ? '0 0 14px rgba(88,171,246,0.6)' : 'none' });
+    const is = lab(INFO.S, lit(INFO.S.at), INFO.S.h + 1);
+    const pv = this.pageVals();
     const kIn = lin(0, 0.03, PR), introOp = (1 - kIn).toFixed(3), introT = 'translateY(' + (-24 * kIn).toFixed(1) + 'px)';
     const pSplit = (0.02 + (g.main.end.dist + 40) / DT * 0.6) * PC, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
     const rp = (p) => PW + p * (1 - PW); // board-story P -> raw hero fraction
     // Phone caption (CSS shows it under 720px only): the wide view's module text while the modules are lit and in frame, then the chip's date and registration line while the chip frame holds.
     const winOp = (a, b) => Math.min(lin(a, a + 0.015, PR), 1 - lin(b - 0.03, b, PR));
-    const w2 = winOp(rp(0.02 + INFO.C.at / DT * 0.6), rp((cp + 0.065) * PC)), w3 = winOp(rp(PQ0), rp(0.70));
+    const w2 = winOp(rp(0.02 + INFO.A.at / DT * 0.6), rp((cp + 0.065) * PC)), w3 = winOp(rp(PQ0), rp(0.70));
     const cap = w3 > 0 ? { op: w3, big: HERO.dateLine.split(' · ')[0], small: regLine(Date.now()) + ' · tisb, bangalore' } : { op: w2, big: fmtINR(POT.total) + ' in prizes', small: 'finals ' + fmtDate(EVENT.finalsStart, true) + ' · doors ' + fmtTime(EVENT.finalsStart) + ' · ' + SUBEVENTS.length + ' sub-events' };
     const K0 = [
       [0.00, 400, CY, 2.2, 56, 0],
@@ -1471,7 +1476,8 @@ class Component extends DCLogic {
     Object.assign(fl, L);
     return { ...pv, stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
       tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
-      i1, ia, ib, ic, il, legend, introOp, introT, capOp: cap.op.toFixed(3), capBig: cap.big, capSmall: cap.small,
+      i1, ia, ib, is, introOp, introT, capOp: cap.op.toFixed(3), capBig: cap.big, capSmall: cap.small,
+      potARef: this.potARef, hackARef: this.hackARef, subARef: this.subARef, potScrText: this.state.potScr || '', hackScrText: this.state.hackScr || '', subScrText: this.state.subScr || '',
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',
       neckX: g0.neckX, neckW: g0.neckW, neckH: g0.neckH, neckY0: g0.neckY0, neckY1: g0.neckY1, neckY2: g0.neckY2, pulseX: g0.pulseX, pulseOp: g0.pulseOp,
