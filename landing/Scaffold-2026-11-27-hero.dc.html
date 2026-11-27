@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TISB Hacks 2027 — landing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/tokens.css">
+<link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/components.css">
+</head>
+<body>
+<x-dc>
+<!-- @template name="Landing page" description="TISB Hacks 2027 landing page — circuit-board hero (WIP)" -->
+<helmet><style>html,body{margin:0;background:#0b1526}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,24px)}}
+.st{animation:tw 3s ease-in-out infinite alternate}
+.sky{animation:drift 90s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.st,.sky{animation:none}}
+/* Page sections after the hero (design-system tokens; hero keeps its own inline styles) */
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+/* Floating glass pill. Three layers: the pill itself (light blur + a tint that is thin in the middle and thicker at the rim, so what glows behind it shows through the centre and dissipates toward the edges), ::before (a heavier blur masked to the rim only) and ::after (specular highlight along the top). Small fixed element, so the backdrop-filter and mask are cheap. */
+.pg-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 32px));height:56px;padding:0 10px 0 12px;gap:var(--space-5);z-index:10;box-sizing:border-box;border-radius:999px;border:1px solid #ffffff1f;background:radial-gradient(ellipse 70% 140% at 50% 50%,#0b15262e 0%,#0b152680 70%,#0b1526b8 100%);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #ffffff0a,0 12px 40px #0b152680,0 0 0 1px #0b152633;isolation:isolate}
+.pg-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;-webkit-backdrop-filter:blur(32px);backdrop-filter:blur(32px);-webkit-mask-image:radial-gradient(ellipse 60% 120% at 50% 50%,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 60% 120% at 50% 50%,transparent 45%,#000 100%);pointer-events:none;z-index:-1}
+.pg-nav::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#ffffff1a 0%,#ffffff05 35%,transparent 55%);pointer-events:none;z-index:-1}
+.pg-nav .th-nav__link{padding:18px 0}
+.pg-menu-btn{display:none}
+@media (max-width:720px){.pg-nav{top:12px;width:calc(100% - 24px);padding:0 8px 0 10px}.pg-menu-btn{display:inline-flex;margin-left:auto}.th-nav .th-btn--primary{display:none}}
+.pg-sheet{position:fixed;top:76px;left:12px;right:12px;z-index:9;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-overlay);padding:8px 24px 16px;display:flex;flex-direction:column}
+.pg-sheet a{font-family:var(--font-ui);font-size:16px;line-height:24px;font-weight:500;color:var(--ink);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.pg-sheet a:last-child{border-bottom:0}
+.pg-sec{position:relative;z-index:1;padding:96px 0;border-bottom:1px solid var(--line);scroll-margin-top:88px}
+.pg-wrap{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-5)}
+.pg-head{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.pg-head h2{margin:0}
+.pg-muted{color:var(--ink-muted);margin:0;max-width:var(--measure)}
+.pg-g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.pg-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px}
+/* Hook: prize pot (counts up in rAF through potRef) and countdown (ticks through refs). Numbers in Chakra Petch (has ₹), tabular so the width never jitters. */
+.pg-pot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;width:min(960px,100%)}
+.pg-pot__num{margin:0;font-family:var(--font-subhead);font-weight:700;font-size:clamp(64px,13vw,168px);line-height:1;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;transition:text-shadow 700ms ease}
+.pg-pot__num--lit{text-shadow:0 0 40px #a497cc73,0 0 120px #58abf640}
+.pg-pot__line{margin:0;font-family:var(--font-display);font-size:clamp(22px,3vw,34px);line-height:1.2;font-weight:600;color:var(--ink)}
+.pg-pot__sub{margin:6px 0 0;color:var(--ink-muted);font-size:16px;line-height:24px;max-width:56ch}
+.pg-cd{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.pg-cd__units{display:flex;align-items:flex-start;gap:6px}
+.pg-cd__u{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:clamp(64px,10vw,124px)}
+.pg-cd__v,.pg-cd__sep{font-family:var(--font-subhead);font-weight:700;font-size:clamp(44px,7.5vw,88px);line-height:1;font-variant-numeric:tabular-nums}
+.pg-cd__v{color:var(--ink)}
+.pg-cd__sep{color:var(--accent);opacity:.7}
+.pg-cd__l{font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.08em;color:var(--ink-muted)}
+.pg-cd__when{margin:0;font-family:var(--font-ui);font-size:14px;line-height:20px;color:var(--ink-muted)}
+/* About: one display sentence over a hairline fact strip. */
+.pg-claim{display:flex;flex-direction:column;gap:40px}
+.pg-claim__h{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,4.2vw,54px);line-height:1.14;letter-spacing:-.01em;color:var(--ink);max-width:24ch}
+.pg-claim__h em{font-style:normal;color:var(--sky-text)}
+.pg-facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+/* How it works: three steps along one rule, a lit dot at each. */
+.pg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.pg-steps li{position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px}
+.pg-steps li::before{content:"";position:absolute;left:0;right:-40px;top:0;height:1px;background:var(--line)}
+.pg-steps li:last-child::before{right:0}
+.pg-steps li::after{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--sky);box-shadow:0 0 14px #58abf6b3}
+.pg-steps__n{font-family:var(--font-subhead);font-size:56px;line-height:1;font-weight:700;color:var(--accent)}
+.pg-steps h3{margin:4px 0 0;font-family:var(--font-subhead);font-size:22px;line-height:28px;font-weight:600;color:var(--ink)}
+.pg-steps p{margin:0;color:var(--ink-muted);font-size:15px;line-height:24px;max-width:38ch}
+/* Themes: numbered rows on hairlines; an unannounced row is dimmed and tagged with the date. */
+.pg-themes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pg-themes__r{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);transition:background-color 150ms ease}
+.pg-themes__n{font-family:var(--font-subhead);font-size:40px;line-height:1;font-weight:700;color:var(--accent)}
+.pg-themes__c{display:flex;flex-direction:column;gap:8px}
+.pg-themes__t{margin:0;font-family:var(--font-display);font-size:clamp(22px,2.6vw,32px);line-height:1.2;font-weight:600;color:var(--ink);transition:color 150ms ease}
+.pg-themes__b{margin:0;color:var(--ink-muted);font-size:16px;line-height:24px;max-width:60ch}
+.pg-themes__tag{white-space:nowrap}
+.pg-themes__r--tba .pg-themes__n,.pg-themes__r--tba .pg-themes__t{color:var(--ink-muted)}
+.pg-themes__r--live:hover .pg-themes__t{color:var(--sky-text)}
+/* Finals-day time bar: block width = minutes (flex-grow); on phones the bar turns vertical and --m sets the height. */
+.pg-day{display:flex;flex-direction:column;gap:20px;margin-top:72px}
+.pg-day__ticks{position:relative;height:16px;margin-bottom:-8px}
+.pg-day__ticks span{position:absolute;top:0;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;line-height:16px;letter-spacing:.04em;color:var(--ink-muted)}
+.pg-day__bar{display:flex;gap:3px;height:136px}
+.pg-day__b{flex:0 1 0;min-width:0;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px 12px;border-radius:6px;border:1px solid transparent}
+.pg-day__t{font-family:var(--font-mono);font-size:11px;line-height:16px;letter-spacing:.04em;opacity:.8;margin-bottom:auto}
+.pg-day__b b{font-family:var(--font-subhead);font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-day__b small{font-size:12px;line-height:16px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-day__b--s .pg-day__t,.pg-day__b--s b,.pg-day__b--s small{display:none}
+.pg-day__b--hack{background:var(--primary);color:#f3f1ec}
+.pg-day__b--sub{background:var(--sky-soft);color:var(--sky-text);border-color:#58abf64d}
+.pg-day__b--open{background:var(--accent-soft);color:var(--ink)}
+.pg-day__b--break{background:var(--surface);color:var(--ink-muted);border-color:var(--line)}
+.pg-day__key{display:flex;flex-wrap:wrap;gap:8px 12px}
+.pg-day__k{font-family:var(--font-ui);font-size:12px;line-height:16px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.pg-day__list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 32px}
+.pg-day__row{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pg-day__row dt{font-family:var(--font-mono);font-size:12px;line-height:22px;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
+.pg-day__row dd{margin:0;color:var(--ink);font-size:14px;line-height:22px}
+.pg-day__row dd small{display:block;color:var(--ink-muted)}
+/* Prizes: a podium, 1st in the middle on the tallest plinth; the toggle swaps the category. */
+.pg-podium{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end}
+.pg-podium__p{display:flex;flex-direction:column;gap:8px;padding:24px 24px 0;border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-md) var(--radius-md) 0 0;background:linear-gradient(180deg,var(--surface) 0%,transparent 100%)}
+.pg-podium__p--1{order:2;border-color:var(--primary);padding-top:32px;--h:120px;box-shadow:0 -24px 80px -40px #6350a1b3}
+.pg-podium__p--2{order:1;--h:72px}
+.pg-podium__p--3{order:3;--h:40px}
+.pg-podium__place{font-family:var(--font-subhead);font-size:18px;line-height:24px;font-weight:600;color:var(--ink-muted)}
+.pg-podium__place sup{font-size:11px;vertical-align:super}
+.pg-podium__amt{font-family:var(--font-subhead);font-size:44px;line-height:1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.pg-podium__p--1 .pg-podium__amt{font-size:clamp(48px,5.2vw,72px);text-shadow:0 0 36px #a497cc66}
+.pg-podium__x{margin:0;color:var(--ink-muted);font-size:14px;line-height:20px;min-height:40px}
+.pg-podium__step{display:flex;align-items:flex-start;justify-content:center;height:var(--h);margin:16px -24px 0;padding-top:10px;box-sizing:border-box;background:var(--surface);border-top:1px solid var(--line-strong);font-family:var(--font-subhead);font-size:36px;line-height:1;font-weight:700;color:var(--line-strong)}
+.pg-podium__p--1 .pg-podium__step{background:var(--primary);border-top-color:#a497cc;color:#f3f1ec}
+.pg-subprizes .th-stat__value{font-size:32px;line-height:38px}
+/* Sub-events as tickets: big start time, a perforated stub with the prizes and the register button. */
+.pg-tix{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);transition:border-color 150ms ease}
+.pg-tix:hover{border-color:var(--line-strong)}
+.pg-tix__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pg-tix__top .th-eyebrow{margin:0}
+.pg-tix__time{font-family:var(--font-subhead);font-size:28px;line-height:1;font-weight:700;color:var(--sky-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg-tix__t{margin:0;font-family:var(--font-display);font-size:26px;line-height:1.2;font-weight:600;color:var(--ink)}
+.pg-tix__b{margin:0;color:var(--ink-muted);font-size:15px;line-height:24px;flex:1}
+.pg-tix__stub{position:relative;margin:12px -24px 0;padding:20px 24px 0;border-top:1px dashed var(--line-strong);display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.pg-tix__stub::before,.pg-tix__stub::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);box-sizing:border-box}
+.pg-tix__stub::before{left:-11px;clip-path:inset(0 0 0 50%)}
+.pg-tix__stub::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.pg-tix__prize{font-family:var(--font-subhead);font-size:20px;line-height:24px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.pg-tix__prize small{font-family:var(--font-sans);font-size:12px;font-weight:400;color:var(--ink-muted);margin-left:4px}
+.pg-tix__stub .th-btn{margin-left:auto}
+/* Sponsors: logos on one rule, no boxes. Real logos go in as <img height="40"> in place of the placeholder spans. */
+.pg-logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pg-logo{height:40px;display:flex;align-items:center;color:var(--ink-muted);font-family:var(--font-ui);font-size:14px;font-weight:600;letter-spacing:.02em}
+/* Photo marquee: the track slides by half its width (list + gap), so the loop is seamless. */
+.pg-mq{padding:48px 0 32px;border-bottom:0}
+.pg-mq__win{margin-top:20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pg-mq__track{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.pg-mq__win:hover .pg-mq__track{animation-play-state:paused}
+.pg-mq__img{height:270px;width:auto;object-fit:cover;border-radius:var(--radius-md);flex:none;display:block;background:var(--surface)}
+@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
+@media (prefers-reduced-motion: reduce){.pg-mq__track{animation:none}.pg-mq__win{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+.pg-faq{border-top:1px solid var(--line)}
+.pg-faq:last-child{border-bottom:1px solid var(--line)}
+.pg-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-family:var(--font-subhead);font-size:19px;line-height:26px;font-weight:600;color:var(--ink)}
+.pg-faq summary::-webkit-details-marker{display:none}
+.pg-faq summary::after{content:"+";flex:none;width:24px;text-align:center;font-family:var(--font-mono);color:var(--accent);font-weight:400}
+.pg-faq[open] summary::after{content:"\2212"}
+.pg-faq p{margin:0 0 20px;max-width:var(--measure);color:var(--ink-muted);font-size:16px;line-height:26px}
+.pg-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.pg-person{display:flex;flex-direction:column;gap:12px}
+.pg-avatar{width:72px;height:72px;border-radius:var(--radius-pill);background:var(--surface-raised);border:1px solid var(--line)}
+.pg-person b{font-family:var(--font-subhead);font-size:17px;line-height:24px;font-weight:600;color:var(--ink)}
+.pg-person span{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.pg-band{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+.pg-seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden}
+.pg-seg button{height:40px;padding:0 16px;border:0;background:transparent;color:var(--ink-muted);font-family:var(--font-ui);font-size:14px;font-weight:600;cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+.pg-seg button[aria-pressed="true"]{background:var(--surface-raised);color:var(--ink)}
+.pg-form{display:flex;flex-direction:column;gap:20px}
+.pg-form .th-btn[disabled]{opacity:.6;cursor:default}
+.pg-foot{position:relative;z-index:1;padding:48px 0 64px}
+.pg-foot-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+.pg-foot a{color:var(--ink-muted);text-decoration:none;font-size:14px;line-height:22px}
+.pg-foot a:hover{color:var(--ink)}
+.pg-foot-links{display:flex;flex-direction:column;gap:6px}
+.pg-foot small{display:block;color:var(--ink-muted);font-size:14px;line-height:22px}
+@media (max-width:720px){.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-cd__units{gap:2px}.pg-cd__l{font-size:10px;letter-spacing:.04em}.pg-steps{grid-template-columns:1fr;gap:32px}.pg-steps li::before{right:0}.pg-steps__n{font-size:40px}.pg-themes__r{grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.pg-themes__n{font-size:28px}.pg-themes__tag{grid-column:2}.pg-day__ticks{display:none}.pg-day__bar{flex-direction:column;height:auto}.pg-day__b{flex:0 0 auto;min-height:calc(var(--m) * 1px);justify-content:center}.pg-day__t{margin-bottom:0}.pg-day__b b,.pg-day__b small{white-space:normal}.pg-seg__x{display:none}.pg-mq__img{height:180px}.pg-logos{justify-content:flex-start;gap:16px 32px;padding:24px 0}.pg-podium{grid-template-columns:1fr;gap:16px}.pg-podium__p--1,.pg-podium__p--2,.pg-podium__p--3{order:0;--h:40px}.pg-podium__p--1{padding-top:24px}}</style></helmet>
+<div style="position:fixed;inset:0;pointer-events:none;z-index:0">{{ stars }}</div>
+<header class="th-nav pg-nav">
+<a class="th-nav__brand" href="#top" onclick="{{ closeMenu }}"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
+<ul class="th-nav__links">
+<li><a class="th-nav__link" href="#about">About</a></li>
+<li><a class="th-nav__link" href="#themes">Themes</a></li>
+<li><a class="th-nav__link" href="#timeline">Timeline</a></li>
+<li><a class="th-nav__link" href="#sub-events">Sub-events</a></li>
+<li><a class="th-nav__link" href="#prizes">Prizes</a></li>
+<li><a class="th-nav__link" href="#faq">FAQ</a></li>
+</ul>
+<a class="th-btn th-btn--primary th-btn--sm" href="#register">{{ ctaLabel }}</a>
+<button class="th-btn th-btn--ghost th-btn--sm pg-menu-btn" type="button" aria-expanded="{{ menuOpen }}" aria-controls="pg-sheet" onclick="{{ toggleMenu }}">{{ menuLabel }}</button>
+</header>
+<sc-if value="{{ menuOpen }}">
+<nav id="pg-sheet" class="pg-sheet" aria-label="Sections">
+<a href="#about" onclick="{{ closeMenu }}">About</a><a href="#themes" onclick="{{ closeMenu }}">Themes</a><a href="#timeline" onclick="{{ closeMenu }}">Timeline</a><a href="#sub-events" onclick="{{ closeMenu }}">Sub-events</a><a href="#prizes" onclick="{{ closeMenu }}">Prizes</a><a href="#sponsors" onclick="{{ closeMenu }}">Sponsors</a><a href="#faq" onclick="{{ closeMenu }}">FAQ</a><a href="#register" onclick="{{ closeMenu }}">{{ ctaLabel }}</a>
+</nav>
+</sc-if>
+<section ref="{{ heroRef }}" id="top" data-screen-label="Hero" style="position:relative;height:864vh;z-index:1">
+<div style="position:sticky;top:0;height:100vh;overflow:hidden">
+<div style="position:absolute;inset:0;perspective:2000px;perspective-origin:50% 30%">
+<div style="position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d;transform:{{ fitT }}">
+<div style="position:absolute;left:-1400px;top:-1300px;width:2800px;height:2600px;transform-style:preserve-3d;transform-origin:50% 50%;transform:{{ camT }}">
+<div style="position:absolute;left:0;top:0;width:2800px;height:2600px;transform-style:preserve-3d">
+<!-- Backdrop (10000×10000 at z -1150): two canvas textures (near region around the board at 0.64px/CSS px so the grid stays crisp where the camera gets close; the far remainder at 1024px). A rasterised plane this big under perspective is drawn at its nearest corner's scale and alone ate ~310MB of the compositor's ~590MB tile budget at DPR 2 (hence the flicker); thin grid-line layers cost ~265MB too. A canvas is sampled as a texture instead. Same reason the board fill lives inside the trace tiles below. -->
+<canvas ref="{{ bgFarRef }}" width="1024" height="1024" style="position:absolute;left:-3600px;top:-3700px;width:10000px;height:10000px;transform:translateZ(-1150px);opacity:{{ matOp }}"></canvas>
+<canvas ref="{{ bgNearRef }}" width="3072" height="2944" style="position:absolute;left:-1000px;top:-1000px;width:4800px;height:4600px;transform:translateZ(-1149px);opacity:{{ matOp }}"></canvas>
+<div style="position:absolute;left:32px;top:2600px;width:2736px;height:16px;background:#0a1324;transform-origin:top;transform:rotateX(-90deg);opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:2800px;top:32px;width:16px;height:2536px;background:#08101f;transform-origin:left;transform:rotateY(90deg);opacity:{{ boardOp }}"></div>
+
+<sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="0">
+<svg width="{{ tile.w }}" height="{{ tile.h }}" viewBox="{{ tile.vb }}" aria-hidden="true" style="position:absolute;left:{{ tile.x }}px;top:{{ tile.y }}px;overflow:hidden;opacity:{{ tile.op }}">
+<rect x="0" y="0" width="2800" height="2600" rx="32" fill="#0f1a30" stroke="#1a2a47" stroke-width="4"></rect>
+<sc-for list="{{ tile.holes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ v.r }}" fill="#0b1526" stroke="#24324d" stroke-width="{{ v.sw }}"></circle></sc-for>
+<defs><linearGradient id="cordG" gradientUnits="userSpaceOnUse" x1="-940" y1="680" x2="-1250" y2="420"><stop offset="0" stop-color="#253150"></stop><stop offset="1" stop-color="#253150" stop-opacity="0"></stop></linearGradient></defs>
+<sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="{{ l.c }}" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
+<sc-for list="{{ tile.segs }}" as="s" hint-placeholder-count="0"><line x1="{{ s.x1 }}" y1="{{ s.y1 }}" x2="{{ s.x2 }}" y2="{{ s.y2 }}" stroke="#58abf6" stroke-width="{{ s.w }}" stroke-linecap="round" opacity="{{ s.op }}"></line></sc-for>
+<sc-for list="{{ tile.pins }}" as="pn" hint-placeholder-count="0"><rect x="{{ pn.x }}" y="{{ pn.y }}" width="{{ pn.w }}" height="{{ pn.h }}" rx="1.5" fill="{{ pn.fill }}"></rect></sc-for>
+<sc-for list="{{ tile.pads }}" as="pd" hint-placeholder-count="0"><rect x="{{ pd.x }}" y="{{ pd.y }}" width="{{ pd.w }}" height="{{ pd.h }}" rx="6" fill="{{ pd.fill }}" stroke="{{ pd.stroke }}" stroke-width="2"></rect></sc-for>
+<sc-for list="{{ tile.heads }}" as="hd" hint-placeholder-count="0"><circle cx="{{ hd.x }}" cy="{{ hd.y }}" r="{{ hd.r }}" fill="#ffffff" opacity="{{ hd.o }}"></circle></sc-for>
+</svg>
+</sc-for>
+
+<sc-for list="{{ smd }}" as="s" hint-placeholder-count="0">
+<div style="position:absolute;left:{{ s.x }}px;top:{{ s.y }}px;width:{{ s.w }}px;height:{{ s.h }}px;transform-style:preserve-3d">
+<div style="position:absolute;left:0;top:0;width:{{ s.w }}px;height:{{ s.h }}px;border-radius:2px;background:{{ s.top }};transform:translateZ(7px);backface-visibility:hidden;opacity:{{ s.op }}"></div>
+<div style="position:absolute;left:0;top:{{ s.h }}px;width:{{ s.w }}px;height:7px;background:{{ s.south }};transform-origin:top;transform:translateZ(7px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
+<div style="position:absolute;left:{{ s.w }}px;top:0;width:7px;height:{{ s.h }}px;background:{{ s.east }};transform-origin:left;transform:translateZ(7px) rotateY(90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
+</div>
+</sc-for>
+<sc-for list="{{ parts }}" as="c" hint-placeholder-count="0">
+<div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.d }}px;transform-style:preserve-3d;transform:{{ c.zt }}">
+<div style="position:absolute;left:0;top:0;width:{{ c.w }}px;height:{{ c.d }}px;border-radius:{{ c.r }}px;background:{{ c.top }};box-shadow:inset 0 0 0 2px {{ c.rim }};transform:translateZ({{ c.h }}px);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:{{ c.r }}px;top:{{ c.d }}px;width:{{ c.wi }}px;height:{{ c.h }}px;background:{{ c.south }};transform-origin:top;transform:translateZ({{ c.h }}px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:{{ c.w }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:left;transform:translateZ({{ c.h }}px) rotateY(90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:-{{ c.h }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:right;transform:translateZ({{ c.h }}px) rotateY(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:{{ c.mx }}px;top:{{ c.my }}px;width:{{ c.mw }}px;height:{{ c.mh }}px;border-radius:{{ c.mr }}px;background:{{ c.mark }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }}"></div>
+</div>
+</sc-for>
+
+<div style="position:absolute;left:1640px;top:1100px;width:400px;height:400px;transform-style:preserve-3d">
+<div style="position:absolute;left:0;top:0;width:400px;height:400px;border-radius:12px;background:{{ chip.top }};box-shadow:inset 0 0 0 2px {{ chip.rim }};transform:translateZ(34px);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:12px;top:400px;width:376px;height:34px;background:{{ chip.south }};transform-origin:top;transform:translateZ(34px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:400px;top:12px;width:34px;height:376px;background:{{ chip.east }};transform-origin:left;transform:translateZ(34px) rotateY(90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:-34px;top:12px;width:34px;height:376px;background:{{ chip.east }};transform-origin:right;transform:translateZ(34px) rotateY(-90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:0;top:0;width:400px;height:400px;box-sizing:border-box;padding:40px 38px;display:flex;flex-direction:column;gap:16px;transform:translateZ(35px);opacity:{{ boardOp }}">
+<div style="width:18px;height:18px;border-radius:999px;background:{{ chip.dot }};margin-bottom:auto"></div>
+<div style="font-family:Unbounded, 'Chakra Petch', system-ui, sans-serif;font-weight:700;font-size:66px;line-height:62px;letter-spacing:-0.02em;color:{{ chip.ink }};text-shadow:{{ chip.halo }}">TISB<br>HACKS</div>
+<div style="font-family:'JetBrains Mono', ui-monospace, monospace;font-size:16px;line-height:20px;letter-spacing:0.08em;color:{{ chip.sub }};margin-bottom:auto">th-2027 · bangalore</div>
+</div>
+</div>
+
+</div>
+<div style="position:absolute;left:2040px;top:1255px;width:760px;height:90px;transform-style:preserve-3d">
+<div style="position:absolute;left:0;top:0px;width:760px;height:22px;background:#0d1830;border-radius:11px;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform:translateZ(-12px)"></div>
+<div style="position:absolute;left:0;top:0px;width:760px;height:12px;background:#24324d;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:22px;width:760px;height:12px;background:#1a2a47;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:34px;width:760px;height:22px;background:#0d1830;border-radius:11px;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform:translateZ(-12px)"></div>
+<div style="position:absolute;left:0;top:34px;width:760px;height:12px;background:#24324d;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:56px;width:760px;height:12px;background:#1a2a47;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:68px;width:760px;height:22px;background:#0d1830;border-radius:11px;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform:translateZ(-12px)"></div>
+<div style="position:absolute;left:0;top:68px;width:760px;height:12px;background:#24324d;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:90px;width:760px;height:12px;background:#1a2a47;mask-image:linear-gradient(to right,#000 520px,transparent 760px);transform-origin:top;transform:rotateX(-90deg)"></div>
+<div style="position:absolute;left:0;top:0;width:760px;height:90px;transform:{{ rearT }}">
+<svg width="760" height="90" style="display:block;overflow:visible;filter:{{ glowF }}"><rect x="0" y="3" height="16" rx="8" width="{{ fillW }}" fill="#58abf6"></rect><rect x="0" y="37" height="16" rx="8" width="{{ fillW }}" fill="#58abf6"></rect><rect x="0" y="71" height="16" rx="8" width="{{ fillW }}" fill="#58abf6"></rect><rect x="{{ neckX }}" y="{{ neckY0 }}" height="{{ neckH }}" rx="2" width="{{ neckW }}" fill="#8cc6ff"></rect><rect x="{{ neckX }}" y="{{ neckY1 }}" height="{{ neckH }}" rx="2" width="{{ neckW }}" fill="#8cc6ff"></rect><rect x="{{ neckX }}" y="{{ neckY2 }}" height="{{ neckH }}" rx="2" width="{{ neckW }}" fill="#8cc6ff"></rect><g opacity="{{ pulseOp }}"><rect x="{{ pulseX }}" y="3" height="16" rx="8" width="70" fill="#bfe0ff"></rect><rect x="{{ pulseX }}" y="37" height="16" rx="8" width="70" fill="#bfe0ff"></rect><rect x="{{ pulseX }}" y="71" height="16" rx="8" width="70" fill="#bfe0ff"></rect><circle cx="{{ pulseX }}" cy="11" r="6" fill="#ffffff"></circle><circle cx="{{ pulseX }}" cy="45" r="6" fill="#ffffff"></circle><circle cx="{{ pulseX }}" cy="79" r="6" fill="#ffffff"></circle></g></svg>
+</div>
+<div data-keep="1" style="position:absolute;left:760px;top:0;width:2400px;height:90px;transform-origin:0 0;transform:translateZ(1px) rotateY(90deg)">
+<svg ref="{{ hangRef }}" width="2400" height="90" style="display:block;overflow:visible;filter:drop-shadow(0 0 6px #58abf6);opacity:{{ hangOp }}"><rect x="{{ hangX }}" y="{{ y0 }}" height="16" rx="8" width="{{ hangW }}" fill="#58abf6"></rect><rect x="{{ hangX }}" y="37" height="16" rx="8" width="{{ hangW }}" fill="#58abf6"></rect><rect x="{{ hangX }}" y="{{ y2 }}" height="16" rx="8" width="{{ hangW }}" fill="#58abf6"></rect><g opacity="{{ chargeOp }}" style="filter:drop-shadow(0 0 4px #ffffff)"><circle cx="{{ cA }}" cy="{{ cy0 }}" r="4" fill="#ffffff"></circle><circle cx="{{ cB }}" cy="{{ cy0 }}" r="4" fill="#ffffff"></circle><circle cx="{{ cA }}" cy="45" r="4" fill="#ffffff"></circle><circle cx="{{ cB }}" cy="45" r="4" fill="#ffffff"></circle><circle cx="{{ cA }}" cy="{{ cy2 }}" r="4" fill="#ffffff"></circle><circle cx="{{ cB }}" cy="{{ cy2 }}" r="4" fill="#ffffff"></circle></g></svg>
+<div ref="{{ edgeRef }}" style="position:absolute;left:0;top:45px;width:1px;height:1px"></div>
+<div ref="{{ markRef }}" style="position:absolute;left:{{ anchorLeft }};top:45px;width:1px;height:1px"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div ref="{{ glowRef }}" style="opacity:{{ glowOp }};position:absolute;left:-10%;right:-10%;bottom:-36vh;height:90vh;background:radial-gradient(ellipse at 35% 100%,#58abf62d,transparent 60%),radial-gradient(ellipse at 70% 100%,#7a6bb836,transparent 62%);pointer-events:none;mix-blend-mode:screen"></div>
+<div style="position:absolute;left:5%;bottom:575px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.85;pointer-events:none"></div>
+<div style="position:absolute;left:10%;bottom:545px;width:3px;height:3px;border-radius:50%;background:#c9bfe8;opacity:.75;pointer-events:none"></div>
+<div style="position:absolute;left:15.5%;bottom:590px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.9;pointer-events:none"></div>
+<a href="#hook" onclick="{{ skipHero }}" aria-label="Skip the hero" style="position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 22px;border-radius:999px;background:#6350a1;color:#ffffff;text-decoration:none;cursor:pointer;font-family:var(--font-subhead,'Chakra Petch',sans-serif);font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 8px 24px #0b152680;opacity:{{ hintOp }};pointer-events:{{ hintPE }}">scroll<svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l6 6 6-6"></path><path d="M2 9l6 6 6-6"></path></svg></a>
+
+</div>
+</section>
+
+<!-- 1. Hook: the prize pot (box 0, where the logo brackets land; the number counts up once it is in view) and the countdown (box 1). -->
+<section id="hook" class="pg-sec" data-screen-label="Hook" style="padding:18vh 0 64px;border-bottom:0">
+<div class="pg-wrap" style="display:flex;flex-direction:column;align-items:center;gap:72px">
+<div ref="{{ box0Ref }}" class="pg-pot">
+<p class="th-eyebrow">tisb hacks 2027 · bangalore · 30 jan</p>
+<p class="pg-pot__num {{ potCls }}" ref="{{ potRef }}" aria-label="{{ potTotal }} in cash prizes">{{ potText }}</p>
+<p class="pg-pot__line">in cash prizes</p>
+<p class="pg-pot__sub">{{ potHack }} across the hackathon, {{ potSub }} across the sub-events. A certificate for everyone who takes part. Free to enter.</p>
+</div>
+<div ref="{{ box1Ref }}" class="pg-cd">
+<p class="th-eyebrow" ref="{{ cdLabRef }}">{{ cdLabel }}</p>
+<div class="pg-cd__units" role="timer" aria-live="off">
+<div class="pg-cd__u"><span class="pg-cd__v" ref="{{ cdDRef }}">{{ cdD }}</span><span class="pg-cd__l">days</span></div><span class="pg-cd__sep">:</span>
+<div class="pg-cd__u"><span class="pg-cd__v" ref="{{ cdHRef }}">{{ cdH }}</span><span class="pg-cd__l">hours</span></div><span class="pg-cd__sep">:</span>
+<div class="pg-cd__u"><span class="pg-cd__v" ref="{{ cdMRef }}">{{ cdM }}</span><span class="pg-cd__l">minutes</span></div><span class="pg-cd__sep">:</span>
+<div class="pg-cd__u"><span class="pg-cd__v" ref="{{ cdSRef }}">{{ cdS }}</span><span class="pg-cd__l">seconds</span></div>
+</div>
+<p class="pg-cd__when" ref="{{ cdWhenRef }}">{{ cdTitle }}</p>
+<a class="th-btn th-btn--primary" href="#register">{{ ctaLabel }}</a>
+</div>
+</div>
+</section>
+
+<!-- 2. About: one sentence and the fact strip (box 2). -->
+<section id="about" class="pg-sec" data-screen-label="About" style="border-bottom:0">
+<div class="pg-wrap">
+<div ref="{{ box2Ref }}" class="pg-claim">
+<p class="th-eyebrow">what it is</p>
+<h2 class="pg-claim__h">An inter-school hackathon for grades 6 to 12. <em>A week online, then a day on stage</em> at TISB.</h2>
+<div class="th-stats pg-facts">
+<div class="th-stat"><span class="th-stat__value">30 Jan 2027</span><span class="th-stat__label">Finals, on campus at TISB</span></div>
+<div class="th-stat"><span class="th-stat__value">7 days</span><span class="th-stat__label">Build week, 23–29 Jan, online</span></div>
+<div class="th-stat"><span class="th-stat__value">1 to 4</span><span class="th-stat__label">People per team</span></div>
+<div class="th-stat"><span class="th-stat__value">Free</span><span class="th-stat__label">Juniors (grades 6–8) and Seniors (9–12)</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. How it works: three steps on one line (box 3). -->
+<section id="how" class="pg-sec" data-screen-label="How it works">
+<div class="pg-wrap">
+<div class="pg-head"><p class="th-eyebrow">how it works</p><h2 class="heading-1">Three steps to the stage</h2></div>
+<ol class="pg-steps" ref="{{ box3Ref }}" data-split>
+<li><span class="pg-steps__n">01</span><h3>Register your team</h3><p>One to four people. One person registers for everyone. Registration closes {{ regCloseText }}.</p></li>
+<li><span class="pg-steps__n">02</span><h3>Build week, 23–29 Jan</h3><p>Pick a theme, scope the idea and build it, wherever you are. Submit by {{ submitText }}.</p></li>
+<li><span class="pg-steps__n">03</span><h3>Finals, 30 Jan, on campus</h3><p>Doors at 7:30 am. Prelims in the morning, sub-events through the day, the final round at 1:45 pm, prizes at 3:45 pm.</p></li>
+</ol>
+</div>
+</section>
+
+<!-- 3b. Photo strip from the 2026 finals, fed by PHOTOS (hidden while the list is empty). A slow marquee: the track holds the list twice and slides by half its width; pauses on hover, off under reduced motion. Not a bracket target. -->
+<sc-if value="{{ hasPhotos }}">
+<section id="photos" class="pg-sec pg-mq" data-screen-label="Photos" aria-label="Photos from the 2026 finals">
+<div class="pg-wrap"><p class="th-eyebrow">finals day 2026 · on campus</p></div>
+<div class="pg-mq__win"><div class="pg-mq__track" style="animation-duration:{{ mqDur }}">
+<sc-for list="{{ photos }}" as="p"><img class="pg-mq__img" src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy"></sc-for>
+<sc-for list="{{ photos }}" as="p"><img class="pg-mq__img" src="{{ p.src }}" alt="" aria-hidden="true" loading="lazy"></sc-for>
+</div></div>
+</section>
+</sc-if>
+
+<!-- 3. Themes (placeholders until announced) -->
+<section id="themes" class="pg-sec" data-screen-label="Themes">
+<div class="pg-wrap">
+<div ref="{{ box4Ref }}">
+<div class="pg-head"><p class="th-eyebrow">themes</p><h2 class="heading-1">Themes</h2><p class="body-lg pg-muted">Pick one. Every theme is open to Juniors and Seniors. The themes are announced when registration opens, {{ regOpensText }}.</p></div>
+<ol class="pg-themes" data-split>
+<sc-for list="{{ themes }}" as="t">
+<li class="pg-themes__r {{ t.cls }}"><span class="pg-themes__n">{{ t.n }}</span><div class="pg-themes__c"><h3 class="pg-themes__t">{{ t.title }}</h3><p class="pg-themes__b">{{ t.body }}</p></div><span class="th-eyebrow pg-themes__tag">{{ t.tag }}</span></li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- 4. Timeline: five phases, plus the finals-day agenda (from Day Structure.docx) -->
+<section id="timeline" class="pg-sec" data-screen-label="Timeline">
+<div class="pg-wrap">
+<div class="pg-g2">
+<div class="pg-head" style="margin:0"><p class="th-eyebrow">timeline</p><h2 class="heading-1">Timeline</h2><p class="body-lg pg-muted">A week online, then a day on stage. Everything before the finals happens wherever your team is.</p></div>
+<ol class="th-timeline" data-split ref="{{ box5Ref }}" style="align-self:center">
+<sc-for list="{{ phases }}" as="ph">
+<li class="th-timeline__item {{ ph.cls }}"><span class="th-timeline__dot"></span><p class="th-eyebrow">{{ ph.eyebrow }}</p><h3 class="th-timeline__title">{{ ph.title }}</h3><p class="th-timeline__body">{{ ph.body }}</p></li>
+</sc-for>
+</ol>
+</div>
+<!-- Finals day as a time bar: one block per AGENDA row, width (height on phones) proportional to its minutes. -->
+<div ref="{{ box6Ref }}" class="pg-day" data-split>
+<div class="pg-head" style="margin:0;gap:8px"><p class="th-eyebrow">finals day · sat 30 jan 2027 · on campus · doors 7:30 am</p><h3 class="heading-2" style="margin:0">The day, hour by hour</h3></div>
+<div class="pg-day__ticks" aria-hidden="true"><sc-for list="{{ ticks }}" as="k"><span style="left:{{ k.left }}%">{{ k.label }}</span></sc-for></div>
+<div class="pg-day__bar" role="list">
+<sc-for list="{{ day }}" as="b"><div role="listitem" class="pg-day__b {{ b.cls }}" style="flex-grow:{{ b.min }};--m:{{ b.min }}" title="{{ b.tip }}"><span class="pg-day__t">{{ b.start }}</span><b>{{ b.title }}</b><small>{{ b.sub }}</small></div></sc-for>
+</div>
+<div class="pg-day__key"><span class="pg-day__k pg-day__b--hack">Hackathon rounds</span><span class="pg-day__k pg-day__b--sub">Sub-events</span><span class="pg-day__k pg-day__b--open">Ceremonies</span><span class="pg-day__k pg-day__b--break">Breaks</span></div>
+<dl class="pg-day__list" style="margin:0"><sc-for list="{{ day }}" as="b"><div class="pg-day__row"><dt>{{ b.time }}</dt><dd>{{ b.title }}<small>{{ b.sub }}</small></dd></div></sc-for></dl>
+</div>
+</div>
+</section>
+
+<!-- 5. Sub-events -->
+<section id="sub-events" class="pg-sec" data-screen-label="Sub-events">
+<div class="pg-wrap">
+<div ref="{{ box7Ref }}">
+<div class="pg-head"><p class="th-eyebrow">on finals day</p><h2 class="heading-1">Sub-events</h2><p class="body-lg pg-muted">Three short competitions on 30 Jan, separate from the hackathon. Each needs its own registration, and you can enter one whether or not you're on a hackathon team.</p></div>
+<div class="pg-g3" data-split>
+<sc-for list="{{ subEvents }}" as="s">
+<article class="pg-tix">
+<div class="pg-tix__top"><p class="th-eyebrow">{{ s.grade }}</p><span class="pg-tix__time">{{ s.time }}</span></div>
+<h3 class="pg-tix__t">{{ s.name }}</h3>
+<p class="pg-tix__b">{{ s.body }}</p>
+<div class="pg-tix__stub"><span class="pg-tix__prize">{{ s.first }}<small>1st</small></span><span class="pg-tix__prize">{{ s.second }}<small>2nd</small></span><span class="pg-tix__prize">{{ s.third }}<small>3rd</small></span><a class="th-btn th-btn--ghost th-btn--sm" href="#register" onclick="{{ pickSub }}">{{ s.cta }}</a></div>
+</article>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6. Prizes (amounts from Budget.xlsx) + rules strip -->
+<section id="prizes" class="pg-sec" data-screen-label="Prizes">
+<div class="pg-wrap" style="display:flex;flex-direction:column;gap:48px">
+<div class="pg-head" style="margin:0"><p class="th-eyebrow">prizes</p><h2 class="heading-1">Prizes</h2><p class="body-lg pg-muted">Cash for the top three teams in each category, plus certificates for everyone who takes part.</p></div>
+<div style="display:flex;flex-direction:column;gap:32px">
+<div class="pg-seg" role="group" aria-label="Category">
+<button type="button" data-cat="senior" aria-pressed="{{ catSenior }}" onclick="{{ setCat }}">Seniors<span class="pg-seg__x"> (grades 9–12)</span></button>
+<button type="button" data-cat="junior" aria-pressed="{{ catJunior }}" onclick="{{ setCat }}">Juniors<span class="pg-seg__x"> (grades 6–8)</span></button>
+</div>
+<!-- The brackets frame the whole podium (Advait, 27 Nov 2026); data-split only splits it into plinths on a screen too short to hold it (phones). -->
+<ol class="pg-podium" ref="{{ box8Ref }}" data-split>
+<sc-for list="{{ podium }}" as="pz"><li class="pg-podium__p {{ pz.cls }}"><span class="pg-podium__place">{{ pz.place }}<sup>{{ pz.suffix }}</sup> place</span><span class="pg-podium__amt">{{ pz.amount }}</span><p class="pg-podium__x">{{ pz.extra }}</p><span class="pg-podium__step" aria-hidden="true">{{ pz.place }}</span></li></sc-for>
+</ol>
+<div class="pg-day__key" style="margin-top:-8px"><span class="th-eyebrow">sub-events, on finals day · one person each</span></div>
+<div class="th-stats pg-facts pg-subprizes">
+<sc-for list="{{ subPrizes }}" as="s"><div class="th-stat"><span class="th-stat__value">{{ s.first }}</span><span class="th-stat__label">{{ s.name }} · 1st, then {{ s.second }} and {{ s.third }}</span></div></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<h3 class="heading-3" style="margin:0">Where {{ potTotal }} comes from</h3>
+<p class="body pg-muted">Cash prizes add up to {{ potTotal }}: {{ potHack }} across the two hackathon categories and {{ potSub }} across the three sub-events. Every participant gets a certificate.</p>
+</div>
+<div class="th-card" ref="{{ box9Ref }}" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px"><p class="th-eyebrow">judging</p><h3 class="th-card__title">Criteria and rules</h3><p class="th-card__body">Placeholder. The judging criteria, submission rules and code of conduct are published before registration opens.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="th-btn th-btn--secondary th-btn--sm" href="Rules.dc.html">Read the rules</a><a class="th-btn th-btn--ghost th-btn--sm" href="AIPolicy.dc.html">AI policy</a></div>
+</div>
+</div>
+</section>
+
+<!-- 7. Sponsors (placeholders) -->
+<section id="sponsors" class="pg-sec" data-screen-label="Sponsors">
+<div class="pg-wrap">
+<div ref="{{ box10Ref }}">
+<div class="pg-head"><p class="th-eyebrow">sponsors</p><h2 class="heading-1">Sponsors</h2><p class="body-lg pg-muted">The people who make the prizes, the food and the day possible.</p></div>
+<div class="pg-logos">
+<span class="pg-logo">Sponsor logo</span><span class="pg-logo">Sponsor logo</span><span class="pg-logo">Sponsor logo</span><span class="pg-logo">Sponsor logo</span>
+</div>
+</div>
+<p class="body pg-muted" style="margin-top:32px">Want to sponsor TISB Hacks 2027? Write to <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+</div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq" class="pg-sec" data-screen-label="FAQ">
+<div class="pg-wrap pg-g2">
+<div class="pg-head" style="margin:0"><p class="th-eyebrow">faq</p><h2 class="heading-1">Questions</h2><p class="body-lg pg-muted">Anything else, write to <a href="mailto:{{ email }}">{{ email }}</a>.</p></div>
+<div ref="{{ box11Ref }}" data-brk-top>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>Who can take part?</summary><p>Students in grades 6 to 12. Grades 6–8 compete as Juniors and grades 9–12 as Seniors. A team's category is set by its oldest member.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>Does it cost anything?</summary><p>No. Registration, the build week and the finals day are free.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>How big can a team be?</summary><p>One to four people. One person registers for the whole team.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>I've never been to a hackathon. Can I still join?</summary><p>Yes. You pick a theme, build something over the week, and show it on finals day. Placeholder: say what mentoring or workshops are on offer.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>What do we build?</summary><p>Any project that answers one of the themes. Placeholder: confirm whether hardware projects are allowed and whether work must start during build week.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>Can we use AI tools?</summary><p>Placeholder. The <a href="AIPolicy.dc.html">AI policy</a> says what is allowed and what you must declare.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>What do we submit, and when?</summary><p>Placeholder. Submissions close {{ submitText }}. The exact format is announced with the themes.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>What happens on 30 Jan?</summary><p>Doors open at 7:30 am and the opening ceremony is at 8:30. Prelims run 9 to 11, the sub-events through the middle of the day, the final round from 1:45 to 3:45 pm, and prizes at 3:45. See the timeline for the full agenda.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>Do the sub-events need a separate registration?</summary><p>Yes. Code It Out, the UI/UX Challenge and Decipher each have their own registration on this page, and you can enter one without being on a hackathon team.</p></details>
+<details class="pg-faq" ontoggle="{{ remeasure }}"><summary>What should I bring?</summary><p>A laptop and charger. Placeholder: add ID, consent form and anything else required on the day.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 9. Team (placeholders) -->
+<section id="team" class="pg-sec" data-screen-label="Team">
+<div class="pg-wrap">
+<div ref="{{ box12Ref }}">
+<div class="pg-head"><p class="th-eyebrow">organisers</p><h2 class="heading-1">The team</h2><p class="body-lg pg-muted">Organised by students at The International School Bangalore.</p></div>
+<div class="pg-team" data-split>
+<div class="pg-person"><span class="pg-avatar"></span><b>Advait Razdan</b><span>Chief organiser</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Role (placeholder)</span></div>
+<div class="pg-person"><span class="pg-avatar"></span><b>Name Surname</b><span>Faculty advisor (placeholder)</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10. Register: in-page form. Posts JSON to EVENT.registerEndpoint when set. -->
+<section id="register" class="pg-sec" data-screen-label="Register" style="border-bottom:0">
+<div class="pg-wrap">
+<div class="pg-band" ref="{{ box13Ref }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="th-eyebrow">{{ regEyebrow }}</p>
+<h2 class="display-lg" style="margin:0">Bring your team.</h2>
+<p class="body pg-muted">Teams of one to four. It's free to enter. Sub-events are registered one person at a time.</p>
+<div class="pg-seg" role="group" aria-label="What are you registering?" style="margin-top:12px">
+<button type="button" data-kind="team" aria-pressed="{{ kindTeam }}" onclick="{{ setKind }}">Hackathon team</button>
+<button type="button" data-kind="sub" aria-pressed="{{ kindSub }}" onclick="{{ setKind }}">Sub-event</button>
+</div>
+</div>
+<div>
+<sc-if value="{{ regClosed }}"><div class="th-notice th-notice--warning"><span class="th-notice__dot"></span>{{ regClosedText }}</div></sc-if>
+<sc-if value="{{ regDone }}">
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="th-notice th-notice--success"><span class="th-notice__dot"></span>Registration received. We'll email {{ regDone.email }} with next steps.</div>
+<div class="th-card"><p class="th-eyebrow">what happens next</p><h3 class="th-card__title">{{ regDoneTitle }}</h3><p class="th-card__body">{{ regDoneBody }}</p></div>
+<div><button class="th-btn th-btn--ghost" type="button" onclick="{{ resetReg }}">Register another</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ regOpen }}">
+<form class="pg-form" novalidate onsubmit="{{ submitReg }}">
+<sc-if value="{{ kindTeam }}">
+<div class="th-field {{ err.team }}"><label class="th-field__label" for="f-team">Team name</label><input class="th-field__input" id="f-team" name="team" placeholder="Null Pointers" autocomplete="off"><p class="th-field__hint">{{ hint.team }}</p></div>
+<div class="th-field {{ err.lead }}"><label class="th-field__label" for="f-lead">Team lead</label><input class="th-field__input" id="f-lead" name="lead" placeholder="Your full name" autocomplete="name"><p class="th-field__hint">{{ hint.lead }}</p></div>
+<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email">Email</label><input class="th-field__input" id="f-email" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field"><label class="th-field__label" for="f-grade">Grade of your oldest member</label><select class="th-field__input" id="f-grade" name="grade"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select><p class="th-field__hint">Grades 6–8 compete as Juniors, 9–12 as Seniors.</p></div>
+<div class="th-field {{ err.members }}"><label class="th-field__label" for="f-members">Team members</label><textarea class="th-field__input" id="f-members" name="members" placeholder="Name, grade&#10;Name, grade"></textarea><p class="th-field__hint">{{ hint.members }}</p></div>
+</sc-if>
+<sc-if value="{{ kindSub }}">
+<div class="th-field"><label class="th-field__label" for="f-sub">Sub-event</label><select class="th-field__input" id="f-sub" name="subevent" ref="{{ subRef }}"><option>Code It Out (Seniors, grades 9–12)</option><option>UI/UX Challenge (Juniors, grades 6–8)</option><option>Decipher (Seniors, grades 9–12)</option></select><p class="th-field__hint">One entry per person per sub-event.</p></div>
+<div class="th-field {{ err.name }}"><label class="th-field__label" for="f-name">Your name</label><input class="th-field__input" id="f-name" name="name" placeholder="Full name" autocomplete="name"><p class="th-field__hint">{{ hint.name }}</p></div>
+<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email2">Email</label><input class="th-field__input" id="f-email2" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field"><label class="th-field__label" for="f-grade2">Grade</label><select class="th-field__input" id="f-grade2" name="grade"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+</sc-if>
+<sc-if value="{{ err.form }}"><div class="th-notice th-notice--danger"><span class="th-notice__dot"></span>{{ err.form }}</div></sc-if>
+<div><button class="th-btn th-btn--primary th-btn--block" type="submit" disabled="{{ regBusy }}">{{ submitLabel }}</button></div>
+</form>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="pg-foot">
+<div class="pg-wrap pg-foot-row">
+<div style="display:flex;flex-direction:column;gap:12px">
+<a class="th-nav__brand" href="#top"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
+<small>The International School Bangalore<br>NAFL Valley, Whitefield – Sarjapur Road, near Dommasandra Circle<br>Bengaluru 562125, Karnataka</small>
+</div>
+<div class="pg-foot-links"><a href="#about">About</a><a href="#timeline">Timeline</a><a href="#prizes">Prizes</a><a href="#sponsors">Sponsors</a><a href="#faq">FAQ</a></div>
+<div class="pg-foot-links"><a href="Rules.dc.html">Rules and judging criteria</a><a href="AIPolicy.dc.html">AI policy</a><a href="https://tisbhacks.tisb.org/" rel="noopener">TISB Hacks 2026</a></div>
+<div class="pg-foot-links"><a href="mailto:{{ email }}">{{ email }}</a><a href="#" rel="noopener">Instagram (placeholder)</a><a href="#" rel="noopener">LinkedIn (placeholder)</a></div>
+<small style="width:100%">Built by the TISB Hacks team · © 2027</small>
+</div>
+</footer>
+<div style="position:fixed;inset:0;pointer-events:none;z-index:5"><svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:{{ flatDisp }};filter:drop-shadow(0 0 6px #58abf6)"><g transform="{{ flatT }}"><g opacity="{{ barsOp }}"><rect x="{{ f0x }}" y="{{ f0y }}" width="{{ f0w }}" height="{{ f0h }}" rx="{{ f0r }}" fill="#58abf6"></rect><rect x="{{ f1x }}" y="{{ f1y }}" width="{{ f1w }}" height="{{ f1h }}" rx="{{ f1r }}" fill="#58abf6"></rect><rect x="{{ f2x }}" y="{{ f2y }}" width="{{ f2w }}" height="{{ f2h }}" rx="{{ f2r }}" fill="#58abf6"></rect><circle cx="{{ f0cx }}" cy="{{ f0ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f0cx }}" cy="{{ f0by }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f1cx }}" cy="{{ f1ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f1cx }}" cy="{{ f1by }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f2cx }}" cy="{{ f2ty }}" r="{{ padR }}" fill="#58abf6"></circle><circle cx="{{ f2cx }}" cy="{{ f2by }}" r="{{ padR }}" fill="#58abf6"></circle><g opacity="{{ dotOp }}" style="filter:drop-shadow(0 0 4px #ffffff)"><circle cx="{{ f0cx }}" cy="{{ f0ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f0cx }}" cy="{{ f0by }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f1cx }}" cy="{{ f1ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f1cx }}" cy="{{ f1by }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f2cx }}" cy="{{ f2ty }}" r="{{ dotR }}" fill="#ffffff"></circle><circle cx="{{ f2cx }}" cy="{{ f2by }}" r="{{ dotR }}" fill="#ffffff"></circle></g></g><g opacity="{{ logoOp }}"><path d="{{ d0 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{ d1 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{ d2 }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round" opacity="{{ o2 }}"></path><circle cx="{{ p0ax }}" cy="{{ p0ay }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p0bx }}" cy="{{ p0by }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p1ax }}" cy="{{ p1ay }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p1bx }}" cy="{{ p1by }}" r="{{ lpr }}" fill="#58abf6"></circle><circle cx="{{ p2ax }}" cy="{{ p2ay }}" r="{{ lpr }}" fill="#58abf6" opacity="{{ o2 }}"></circle><circle cx="{{ p2bx }}" cy="{{ p2by }}" r="{{ lpr }}" fill="#58abf6" opacity="{{ o2 }}"></circle><path d="{{ dTri }}" fill="none" stroke="#58abf6" stroke-width="{{ lw }}" stroke-linecap="round" stroke-linejoin="round" opacity="{{ triOp }}" transform="{{ triT }}"></path><text x="{{ txL }}" y="{{ txY }}" text-anchor="end" fill="#f4fbff" opacity="{{ wordOp }}" style="font-family:Unbounded,'Chakra Petch',system-ui,sans-serif;font-weight:700;letter-spacing:.02em;text-shadow:0 0 12px #8cc8ff" font-size="{{ txS }}">TISB</text><text x="{{ txR }}" y="{{ txY }}" text-anchor="start" fill="#f4fbff" opacity="{{ wordOp }}" style="font-family:Unbounded,'Chakra Petch',system-ui,sans-serif;font-weight:700;letter-spacing:.02em;text-shadow:0 0 12px #8cc8ff" font-size="{{ txS }}">Hacks</text></g></g></svg></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const LT = 2400, OX = -100, OY = -474, UX = 0.616, UY = 0.788;
+const proj = (x, y) => ((x - OX) * UX + (y - OY) * UY) / LT;
+const CL = (x, y) => proj(300 + 0.95 * (x - 300) + -60, 630 + 0.95 * (y - 630) + 230);
+const TL = (x, y) => proj(400 + 1.2 * (x - 400) - 70, -372 + 1.2 * (y + 372) - 90);
+const TR = (x, y) => proj(x - 240, y - 34);
+const WIN = {
+  w0: TR(1014, 568) + 0.000,
+  w1: TR(1014, 568) + 0.020,
+  w2: TR(1014, 568) + 0.040,
+  w3: TR(1110, 580) + 0.000,
+  w4: TR(1110, 580) + 0.020,
+  w5: TR(1110, 580) + 0.040,
+  w6: TR(1242, 580) + 0.000,
+  w7: TR(1242, 580) + 0.020,
+  w8: TR(1242, 580) + 0.040,
+  w9: TR(1382, 674) + 0.000,
+  w10: TR(1382, 674) + 0.020,
+  w19: TL(216, -348) + 0.000,
+  w20: TL(216, -348) + 0.020,
+  w21: TL(318, -348) + 0.000,
+  w22: TL(318, -348) + 0.020,
+  w23: TL(444, -300) + 0.000,
+  w24: TL(444, -300) + 0.020,
+  w25: TL(444, -300) + 0.040,
+  w26: TL(582, -276) + 0.000,
+  w27: TL(582, -276) + 0.020,
+  w100: CL(152, 606) + 0.000,
+  w101: CL(152, 606) + 0.020,
+  w102: CL(266, 606) + 0.000,
+  w103: CL(266, 606) + 0.020,
+  w104: CL(374, 810) + 0.000,
+  w105: CL(374, 810) + 0.006,
+  w106: CL(374, 810) + 0.012,
+  w107: CL(374, 810) + 0.018,
+  w110: CL(396, 632) + 0.000,
+  w111: CL(396, 632) + 0.002,
+  w112: CL(396, 632) + 0.008,
+  w113: CL(396, 632) + 0.010,
+  w114: CL(396, 632) + 0.016,
+  w115: CL(396, 632) + 0.018,
+  w116: CL(396, 632) + 0.024,
+  w117: CL(396, 632) + 0.026,
+  w118: CL(396, 632) + 0.032,
+  w119: CL(396, 632) + 0.034
+};
+const RAW=[
+"M31.50 -144.50 L22.40 -144.35 L13.31 -144.08 L4.25 -143.69 L-4.79 -143.17 L-13.80 -142.53 L-22.80 -141.77 L-31.77 -140.89 L-40.72 -139.88 L-49.65 -138.75 L-58.56 -137.49 L-67.45 -136.11 L-76.31 -134.61 L-85.16 -132.99 L-93.98 -131.24 L-102.78 -129.37 L-111.56 -127.38 L-120.31 -125.26 L-129.05 -123.02 L-137.76 -120.66 L-146.45 -118.17 L-155.12 -115.57 L-163.77 -112.83 Q-181.00 -107.00 -180.26 -92.39 L-179.94 -88.76 L-179.56 -85.15 L-179.13 -81.54 L-178.65 -77.95 L-178.11 -74.37 L-177.52 -70.80 L-176.87 -67.24 L-176.17 -63.69 L-175.41 -60.16 L-174.60 -56.63 L-173.74 -53.12 L-172.82 -49.62 L-171.84 -46.13 L-170.81 -42.65 L-169.73 -39.18 L-168.59 -35.72 L-167.40 -32.27 L-166.16 -28.84 Q-163.50 -22.00 -159.33 -21.17 L-157.25 -20.75 L-155.17 -20.33 L-153.08 -19.92 L-151.00 -19.50 L-148.92 -19.08 L-146.83 -18.67 L-144.75 -18.25 L-142.67 -17.83 L-140.58 -17.42 L-138.50 -17.00 L-136.42 -16.58 L-134.33 -16.17 L-132.25 -15.75 L-130.17 -15.33 L-128.08 -14.92 L-126.00 -14.50 L-123.92 -14.08 L-121.83 -13.67 L-119.75 -13.25 L-117.67 -12.83 Q-113.50 -12.00 -110.15 -4.12 L-106.67 3.67 L-103.07 11.38 L-99.35 18.99 L-95.50 26.52 L-91.52 33.97 L-87.42 41.32 L-83.19 48.59 L-78.84 55.77 L-74.36 62.87 L-69.75 69.87 L-65.02 76.79 L-60.17 83.62 L-55.19 90.37 L-50.09 97.02 L-44.86 103.59 L-39.50 110.07 L-34.02 116.47 L-28.41 122.77 L-22.68 128.99 L-16.82 135.13 L-10.84 141.17 L-4.73 147.13 L1.50 153.00",
+"M109.39 99.53 L113.82 91.57 L118.12 83.57 L122.31 75.53 L126.39 67.44 L130.34 59.31 L134.18 51.14 L137.90 42.93 L141.50 34.67 L144.98 26.37 L148.35 18.03 L151.60 9.64 L154.74 1.22 L157.75 -7.25 L160.65 -15.77 L163.43 -24.32 L166.09 -32.92 L168.64 -41.56 L171.06 -50.25 L173.37 -58.97 L175.57 -67.74 L177.64 -76.56 L179.60 -85.41 Q183.16 -103.25 170.14 -109.92 L166.84 -111.45 L163.52 -112.93 L160.18 -114.36 L156.83 -115.74 L153.46 -117.06 L150.07 -118.33 L146.67 -119.55 L143.24 -120.72 L139.80 -121.83 L136.35 -122.89 L132.87 -123.90 L129.38 -124.85 L125.87 -125.76 L122.34 -126.61 L118.79 -127.40 L115.23 -128.15 L111.65 -128.84 L108.05 -129.48 Q100.80 -130.60 98.00 -127.40 L96.60 -125.81 L95.19 -124.21 L93.79 -122.62 L92.39 -121.02 L90.98 -119.42 L89.58 -117.83 L88.18 -116.23 L86.78 -114.64 L85.37 -113.04 L83.97 -111.44 L82.57 -109.85 L81.17 -108.25 L79.76 -106.66 L78.36 -105.06 L76.96 -103.47 L75.56 -101.87 L74.15 -100.27 L72.75 -98.68 L71.35 -97.08 L69.95 -95.49 Q67.14 -92.29 58.64 -93.33 L50.16 -94.22 L41.68 -94.95 L33.22 -95.53 L24.78 -95.96 L16.34 -96.24 L7.92 -96.37 L-0.49 -96.34 L-8.88 -96.16 L-17.26 -95.83 L-25.63 -95.34 L-33.99 -94.71 L-42.33 -93.92 L-50.66 -92.98 L-58.98 -91.89 L-67.28 -90.64 L-75.58 -89.24 L-83.85 -87.69 L-92.12 -85.99 L-100.37 -84.14 L-108.61 -82.13 L-116.84 -79.97 L-125.05 -77.66 L-133.25 -75.20",
+"M-140.89 44.97 L-136.21 52.78 L-131.44 60.51 L-126.57 68.16 L-121.60 75.73 L-116.54 83.22 L-111.38 90.63 L-106.13 97.96 L-100.78 105.21 L-95.33 112.37 L-89.79 119.46 L-84.15 126.47 L-78.42 133.40 L-72.59 140.24 L-66.67 147.01 L-60.65 153.69 L-54.53 160.30 L-48.32 166.83 L-42.02 173.27 L-35.61 179.63 L-29.12 185.92 L-22.52 192.12 L-15.83 198.25 Q-2.16 210.25 10.12 202.30 L13.10 200.21 L16.04 198.08 L18.95 195.91 L21.82 193.69 L24.65 191.43 L27.44 189.13 L30.20 186.79 L32.92 184.41 L35.61 181.99 L38.26 179.52 L40.87 177.02 L43.44 174.47 L45.98 171.88 L48.47 169.25 L50.94 166.58 L53.36 163.87 L55.75 161.11 L58.10 158.31 Q62.70 152.60 61.34 148.57 L60.65 146.56 L59.97 144.54 L59.29 142.53 L58.61 140.52 L57.93 138.51 L57.25 136.49 L56.57 134.48 L55.89 132.47 L55.21 130.46 L54.53 128.44 L53.85 126.43 L53.17 124.42 L52.49 122.41 L51.80 120.39 L51.12 118.38 L50.44 116.37 L49.76 114.36 L49.08 112.34 L48.40 110.33 L47.72 108.32 Q46.36 104.29 51.51 97.45 L56.52 90.55 L61.39 83.58 L66.12 76.54 L70.72 69.44 L75.18 62.27 L79.49 55.04 L83.68 47.75 L87.72 40.39 L91.62 32.96 L95.39 25.47 L99.01 17.92 L102.50 10.30 L105.85 2.61 L109.07 -5.14 L112.14 -12.95 L115.08 -20.83 L117.87 -28.77 L120.53 -36.78 L123.05 -44.86 L125.43 -52.99 L127.68 -61.20 L129.78 -69.47 L131.75 -77.80",
+"M-7.84 82.86 L-11.69 77.25 L-15.49 71.61 L-19.25 65.94 L-22.95 60.25 L-26.61 54.53 L-30.21 48.78 L-33.77 43.00 L-37.29 37.19 L-40.75 31.36 L-44.17 25.50 L-47.54 19.61 L-50.85 13.69 L-54.13 7.75 L-57.35 1.78 L-60.53 -4.22 L-63.65 -10.25 L-66.73 -16.31 L-69.76 -22.39 L-72.75 -28.50 L-75.68 -34.64 Q-81.41 -47.00 -67.84 -48.22 L-61.05 -48.75 L-54.27 -49.22 L-47.49 -49.64 L-40.70 -50.00 L-33.92 -50.31 L-27.14 -50.56 L-20.35 -50.75 L-13.57 -50.89 L-6.78 -50.97 L-0.00 -51.00 L6.78 -50.97 L13.57 -50.89 L20.35 -50.75 L27.14 -50.56 L33.92 -50.31 L40.70 -50.00 L47.49 -49.64 L54.27 -49.22 L61.05 -48.75 L67.84 -48.22 Q81.41 -47.00 75.68 -34.64 L72.75 -28.50 L69.76 -22.39 L66.73 -16.31 L63.65 -10.25 L60.53 -4.22 L57.35 1.78 L54.13 7.75 L50.85 13.69 L47.54 19.61 L44.17 25.50 L40.75 31.36 L37.29 37.19 L33.77 43.00 L30.21 48.78 L26.61 54.53 L22.95 60.25 L19.25 65.94 L15.49 71.61 L11.69 77.25 L7.84 82.86 Q0.00 94.00 -7.84 82.86 Z"];
+function parsePath(d){const tok=d.match(/[MLQZ]|-?[\d.]+/g),pts=[];let i=0,cur=null;while(i<tok.length){const t=tok[i++];if(t==='M'||t==='L'){cur=[+tok[i++],+tok[i++]];pts.push(cur)}else if(t==='Q'){const c=[+tok[i++],+tok[i++]],e=[+tok[i++],+tok[i++]],s=cur;for(let k=1;k<=6;k++){const u=k/6;pts.push([(1-u)*(1-u)*s[0]+2*(1-u)*u*c[0]+u*u*e[0],(1-u)*(1-u)*s[1]+2*(1-u)*u*c[1]+u*u*e[1]])}cur=e}else if(t==='Z'){pts.push(pts[0])}}return pts}
+function resample(pts,n){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const tot=L[L.length-1],out=[];let j=0;for(let k=0;k<n;k++){const d=tot*k/(n-1);while(j<L.length-2&&L[j+1]<d)j++;const u=(d-L[j])/((L[j+1]-L[j])||1);out.push([pts[j][0]+(pts[j+1][0]-pts[j][0])*u,pts[j][1]+(pts[j+1][1]-pts[j][1])*u])}return out}
+const NP=90, TRC=RAW.slice(0,3).map(d=>{let p=resample(parsePath(d),NP);if(p[0][1]>p[NP-1][1])p=p.slice().reverse();return p}), TRI=resample(parsePath(RAW[3]),NP);
+const TRO=[0,1,2].sort((a,b)=>TRC[a].reduce((s,p)=>s+p[0],0)-TRC[b].reduce((s,p)=>s+p[0],0));
+const toD=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const clamp = v => Math.min(1, Math.max(0, v));
+
+const GEND = 560, EDGE = 760, L = 520, DROP = 420, TOT = L + DROP, KACC = 3, PULL = 60, QA = 0.42, QB = 0.5, QORB = QB, QHAND = 0.93;
+// Snap point: where the hung length reaches L on the waterfall curve.
+const QSNAP = QB + (QHAND - QB) * Math.pow(L / TOT, 1 / KACC), QC = QSNAP;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lin = (a, b, x) => clamp((x - a) / (b - a));
+const seg = (a, b, x) => ease(lin(a, b, x));
+const backOut = x => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// q = scroll progress over the whole hero. fill (0..QA) | run to the lip (QA..QB) | waterfall (QB..QHAND): the hung length follows u^KACC — slow start, momentum builds, rear snaps when the hung length passes L (QSNAP), the piece keeps falling to L+DROP with no pause | orbit+dim (QORB=QB..QHAND) | flat (QHAND..1)
+function geo(q, t) {
+  const p = Math.min(1, q / QA) * GEND / 3100;
+  // Rubber-band recoil at the lip: the hanging weight stretches the line thin at the edge; on release only the hung length L falls, the rest snaps back ~20px onto the track and settles while a bright pulse runs back along it.
+  const run = EDGE - GEND;
+  const over = q < QB ? 0 : TOT * Math.pow(lin(QB, QHAND, q), KACC);
+  const broke = over >= L, ten = 0, pull = 0;
+  const kr = lin(QSNAP, QSNAP + 0.1, q);
+  const head = q < QA ? p * 3100 : GEND + run * seg(QA, QB, q);
+  // On snap the rear recoils back ≤50px onto the track and settles flush again while a bright pulse runs back along it.
+  const rear = broke ? EDGE - Math.max(0, 50 * Math.sin(kr * 12)) * Math.exp(-3.5 * kr) : head;
+  const hangW = Math.min(over, L), hangX = Math.max(0, over - L);
+  const jx = 0, glowBlur = 6, popZ = 0;
+  const neckH = 16, neckW = 0;
+  const kp = lin(QSNAP, QSNAP + 0.07, q), pulseX = EDGE * (1 - kp);
+  const hung = over >= L, charge = hung ? seg(QSNAP + 0.02, QHAND, q) : 0, mid = hangX + hangW / 2;
+  return { p, rear, fragX: 0, fragW: 0, hangX, hangW, jx, glowBlur, popZ, neckX: EDGE - pull - 4, neckW, neckH, neckY0: 11 - neckH / 2, neckY1: 45 - neckH / 2, neckY2: 79 - neckH / 2, pulseX, pulseOp: broke && kp < 1 ? 1 - kp : 0, chargeOp: hung ? 1 : 0, cA: mid - charge * (hangW / 2 - 8), cB: mid + charge * (hangW / 2 - 8), padK: backOut(lin(QHAND, 1, q)), dotOp: 1 - lin(QHAND, 0.975, q), sp: charge * 30, burstU: 0, anchorX: hangX + hangW / 2, headX: head, k1: seg(0.42, 0.52, q), uo: seg(QORB, QHAND, q), hand: q >= QHAND, flatK: lin(QHAND, 1, q), sparkFade: 1 - lin(QA + 0.6 * (QB - QA), QB, q) };
+}
+
+const BW = 2800, BH = 2600, G = 16, TW = 3.5, C0 = 24;
+const CHIP = { x: 1640, y: 1100, w: 400, h: 400 };
+const CY = CHIP.y + CHIP.h / 2, CNY = CHIP.y - 22, CSY = CHIP.y + CHIP.h + 22, CWX = CHIP.x - 22;
+const DIR = { E: [1, 0], W: [-1, 0], N: [0, -1], S: [0, 1] };
+const left = (d) => [d[1], -d[0]];
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lseg = (a, b, v) => clamp01((v - a) / (b - a));
+const sm = (v) => v * v * (3 - 2 * v);
+const dirName = (d) => Object.keys(DIR).find(k => DIR[k] === d);
+
+function centre(from, dir, segs) {
+  const V = [from.slice()], D = [];
+  let d = DIR[dir], p = from.slice();
+  for (const s of segs) {
+    if (typeof s === 'string') { d = DIR[s]; continue; }
+    let len = s;
+    if (typeof s === 'object') len = d[0] ? (s.to - p[0]) * d[0] : (s.to - p[1]) * d[1];
+    p = [p[0] + d[0] * len, p[1] + d[1] * len];
+    V.push(p.slice()); D.push(d);
+  }
+  let len = 0;
+  for (let i = 1; i < V.length; i++) len += Math.abs(V[i][0] - V[i - 1][0]) + Math.abs(V[i][1] - V[i - 1][1]);
+  return { V, D, len };
+}
+
+function bundle(spec) {
+  const c = centre(spec.from, spec.dir, spec.segs), n = spec.n, gap = spec.gap || G, out = [];
+  for (let i = 0; i < n; i++) {
+    const off = ((n - 1) / 2 - i) * gap, P = [];
+    for (let j = 0; j < c.V.length; j++) {
+      let nx = 0, ny = 0, k = 0;
+      if (j > 0) { const l = left(c.D[j - 1]); nx += l[0]; ny += l[1]; k++; }
+      if (j < c.D.length) { const l = left(c.D[j]); if (!(j > 0 && c.D[j - 1] === c.D[j])) { nx += l[0]; ny += l[1]; } }
+      P.push([c.V[j][0] + off * nx, c.V[j][1] + off * ny]);
+    }
+    const pts = [P[0]];
+    for (let j = 1; j < P.length - 1; j++) {
+      const a = c.D[j - 1], b = c.D[j];
+      if (a === b) { pts.push(P[j]); continue; }
+      const lt = left(a), isLeft = b[0] === lt[0] && b[1] === lt[1];
+      const ch = Math.max(5, C0 + (isLeft ? -off : off) * 0.4142);
+      pts.push([P[j][0] - a[0] * ch, P[j][1] - a[1] * ch], [P[j][0] + b[0] * ch, P[j][1] + b[1] * ch]);
+    }
+    pts.push(P[P.length - 1]);
+    const cum = [0];
+    for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+    out.push({ pts, cum, len: cum[cum.length - 1], d0: spec.d0, w: spec.w || TW, off, end: P[P.length - 1] });
+  }
+  const b = { c, hw: (n - 1) / 2 * gap + (spec.w || TW) / 2, lines: out, spec, end: { pt: c.V[c.V.length - 1], dir: c.D[c.D.length - 1], dist: spec.d0 + c.len }, offs: out.map(o => o.off) };
+  return b;
+}
+
+function child(parent, idx, segs, extra) {
+  const offs = idx.map(i => parent.offs[i]), m = offs.reduce((a, b) => a + b, 0) / offs.length, l = left(parent.end.dir);
+  return bundle(Object.assign({ from: [parent.end.pt[0] + l[0] * m, parent.end.pt[1] + l[1] * m], dir: dirName(parent.end.dir), n: idx.length, gap: parent.spec.gap || G, d0: parent.end.dist, segs }, extra || {}));
+}
+
+function pointAt(line, s) {
+  const c = line.cum, p = line.pts;
+  if (s <= 0) return p[0];
+  for (let k = 1; k < c.length; k++) if (c[k] >= s) { const t = (s - c[k - 1]) / ((c[k] - c[k - 1]) || 1); return [p[k - 1][0] + (p[k][0] - p[k - 1][0]) * t, p[k - 1][1] + (p[k][1] - p[k - 1][1]) * t]; }
+  return p[p.length - 1];
+}
+
+function target(b, kind, w, d, h) {
+  const e = b.end, dir = dirName(e.dir), cx = e.pt[0], cy = e.pt[1], P = 14;
+  let x, y;
+  if (dir === 'E') { x = cx + P; y = cy - d / 2; } else if (dir === 'W') { x = cx - P - w; y = cy - d / 2; } else if (dir === 'N') { x = cx - w / 2; y = cy - P - d; } else { x = cx - w / 2; y = cy + P; }
+  return { kind, x, y, w, d, h, r: kind === 'can' ? 4 : 6, at: e.dist + 10, feed: b, side: dir };
+}
+
+function fromPart(t, side, n, segs) {
+  const P = 14, cx = t.x + t.w / 2, cy = t.y + t.d / 2;
+  const pt = side === 'E' ? [t.x + t.w + P, cy] : side === 'W' ? [t.x - P, cy] : side === 'N' ? [cx, t.y - P] : [cx, t.y + t.d + P];
+  return bundle({ from: pt, dir: side, n, d0: t.at + 40, segs, srcPart: t, srcSide: side });
+}
+
+function build() {
+  const B = [], T = [];
+  const main = bundle({ from: [170, CY - 60], dir: 'E', n: 3, gap: 60, w: 16, d0: 0, segs: [450] });
+  B.push(main);
+  const sp = (i, segs) => bundle({ from: main.lines[i].end, dir: 'E', n: 6, d0: main.end.dist + 30, segs });
+
+  const T1 = sp(0, [36, 'N', 300]);
+  const TX = child(T1, [0, 1], [70, 'W', 250, 'N', 150]);
+  const T2 = child(T1, [2, 3, 4, 5], [210, 'E', 400]);
+  const TA = child(T2, [0, 1], [40, 'N', 170, 'E', 260]);
+  const TB = child(T2, [2, 3], [{ to: 1740 }, 'S', { to: CNY }]);
+  B.push(T1, TX, T2, TA, TB);
+  const tTX = target(TX, 'mem', 120, 70, 14), tTA = target(TA, 'ic', 150, 110, 16);
+  T.push(tTX, tTA);
+
+  const M1 = sp(1, [120, 'S', 100, 'E', 220, 'N', 100, 'E', 200]);
+  const MA = child(M1, [0, 1], [50, 'N', 130, 'E', 150]);
+  const MB = child(M1, [2, 3, 4, 5], [{ to: CWX }]);
+  B.push(M1, MA, MB);
+  T.push(target(MA, 'ic', 110, 110, 12));
+
+  const B1 = sp(2, [36, 'S', 300]);
+  const BX = child(B1, [4, 5], [70, 'W', 250, 'S', 150]);
+  const B2 = child(B1, [0, 1, 2, 3], [210, 'E', 400]);
+  const BA = child(B2, [2, 3], [40, 'S', 170, 'E', 260]);
+  const BB = child(B2, [0, 1], [{ to: 1930 }, 'N', { to: CSY }]);
+  B.push(B1, BX, B2, BA, BB);
+  const tBX = target(BX, 'mem', 120, 70, 14), tBA = target(BA, 'ic', 150, 110, 16);
+  T.push(tBX, tBA);
+
+  const NB = fromPart(tTX, 'N', 4, [170, 'E', { to: 1840 }, 'S', { to: CNY }]);
+  const SB = fromPart(tBX, 'E', 4, [{ to: 560 }, 'S', 270, 'E', { to: 1990 }, 'N', { to: CSY }]);
+  const TH = fromPart(tTA, 'N', 6, [{ to: 124 }]);
+  const BH2 = fromPart(tBX, 'S', 6, [{ to: BH - 124 }]);
+  const TM = fromPart(tTA, 'E', 6, [{ to: 2150 }, 'S', 150]);
+  const BM = fromPart(tBA, 'E', 6, [{ to: 2150 }, 'N', 150]);
+  B.push(NB, SB, TH, BH2, TM, BM);
+  T.push(target(TH, 'hdr', 130, 40, 10), target(BH2, 'hdr', 130, 40, 10), target(TM, 'mem', 140, 76, 14), target(BM, 'mem', 140, 76, 14));
+
+  const chipAt = Math.max(TB.end.dist, BB.end.dist, MB.end.dist, NB.end.dist, SB.end.dist);
+  const EX = CHIP.x + CHIP.w + 22;
+  const E1 = bundle({ from: [EX, CY - 128], dir: 'E', n: 6, d0: chipAt + 30, segs: [70, 'N', 250, 'E', 300] });
+  const E2 = bundle({ from: [EX, CY + 128], dir: 'E', n: 6, d0: chipAt + 30, segs: [70, 'S', 250, 'E', 300] });
+  const E3 = child(E1, [0, 1, 2], [50, 'N', 160, 'E', 150]);
+  const E4 = child(E2, [3, 4, 5], [50, 'S', 160, 'E', 110]);
+  const E1b = child(E1, [3, 4, 5], [150]);
+  const E2b = child(E2, [0, 1, 2], [150]);
+  B.push(E1, E2, E3, E4, E1b, E2b);
+  const t1 = target(E1b, 'ic', 110, 90, 14), t2 = target(E2b, 'ic', 110, 90, 14);
+  T.push(target(E3, 'led', 40, 60, 12), target(E4, 'can', 160, 140, 22), t1, t2);
+  const R3 = fromPart(t1, 'N', 4, [60, 'W', 120, 'N', { to: 420 }]);
+  const R4 = fromPart(t2, 'S', 4, [60, 'W', 120, 'S', { to: BH - 420 }]);
+  B.push(R3, R4);
+  T.push(target(R3, 'mem', 120, 70, 14), target(R4, 'mem', 120, 70, 14));
+
+  const OUT = bundle({ from: [CHIP.x + CHIP.w, CY], dir: 'E', n: 3, gap: 34, w: 16, d0: 0, segs: [760] });
+
+  const lines = [];
+  B.forEach(b => b.lines.forEach(l => lines.push(l)));
+  let dMax = 0;
+  lines.forEach(l => { dMax = Math.max(dMax, l.d0 + l.len); });
+  T.forEach(t => { dMax = Math.max(dMax, t.at); });
+  return { lines, chipAt, dMax, main, OUT, targets: T, B };
+}
+
+const FIXED = [
+  { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
+  { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
+  { kind: 'ecap', x: 230, y: 1530, w: 84, d: 84, h: 64, r: 42 },
+  { kind: 'ecap', x: 340, y: 1530, w: 84, d: 84, h: 64, r: 42 },
+  { kind: 'ecap', x: 450, y: 1530, w: 84, d: 84, h: 64, r: 42 },
+  { kind: 'xtal', x: 2120, y: 1700, w: 110, d: 60, h: 20, r: 30 },
+  { kind: 'mem', x: 1000, y: 960, w: 150, d: 76, h: 14, r: 6 },
+  { kind: 'mem', x: 1000, y: 1560, w: 150, d: 76, h: 14, r: 6 },
+  { kind: 'ic', x: 1440, y: 760, w: 120, d: 120, h: 12, r: 6 },
+  { kind: 'ic', x: 1440, y: 1720, w: 120, d: 120, h: 12, r: 6 },
+  { kind: 'reg', x: 160, y: 300, w: 130, d: 90, h: 24, r: 6 },
+  { kind: 'reg', x: 160, y: 2210, w: 130, d: 90, h: 24, r: 6 },
+  { kind: 'ind', x: 2540, y: 1180, w: 110, d: 110, h: 40, r: 16 }
+];
+
+
+const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200, SMOOTH_SYNC = 0.9; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes; SMOOTH_SYNC: the hero's scroll follower on the same scale as anime.js onScroll({ sync }) and at the value animejs.com uses: each frame the scene closes lerp(0.01, 0.2, SMOOTH_SYNC) of the gap to the scroll position (0.9 = 18% a frame, about 85 ms at 60 Hz, 40 ms at 120 Hz), so wheel steps become short glides; 1 = raw
+const SMOOTH_K = SMOOTH_SYNC >= 1 ? 1 : 0.01 + 0.19 * SMOOTH_SYNC;
+const REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Camera loop onto the chip (keyframes [P, x, y, zoom, rotateX, rotateZ] between the wide view and the top-down landing at PQ0).
+// Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
+// run bottom-right -> top-left, loop late); 'early' = the drift left and lift begin before the chip lights, on an arc.
+const CAM_LOOP = 'early';
+// Landing on the chip at PQ0. 'flat' = the camera stops over the chip and looks straight down (the path up to 25 Nov 2026);
+// 'drift' = it keeps the loop's momentum: swings a little past the chip, settles back with some tilt left and the roll already begun.
+const CAM_LANDING = 'drift';
+const CAM_LANDINGS = {
+  flat: (cp, PQ0, CX, CCY) => [[PQ0, CX, CCY, 1.75, 0, 0]],
+  drift: (cp, PQ0, CX, CCY) => [
+    [(cp + 0.105) * PC, 1940, CY + 50, 1.5, 16, 3],
+    [PQ0, CX + 20, CCY, 1.75, 10, 8]
+  ]
+};
+const CAM_LOOPS = {
+  classic: (cp, PQ0, CX, CCY) => [
+    [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
+    [cp * PC, 1500, CY + 180, 0.72, 55, 0],
+    [(cp + 0.045) * PC, 1150, CY - 200, 1.0, 50, 0],
+    [(cp + 0.09) * PC, 1300, CY - 340, 1.12, 34, 0]
+  ],
+  // 'early': the drift left and the lift happen while the view is still wide (before the chip lights); from the chip
+  // lighting on, the focus closes in on the chip while the tilt drops, so the chip stays fully in frame the whole way.
+  early: (cp, PQ0, CX, CCY) => [
+    [(cp - 0.1) * PC, 1380, CY + 220, 0.64, 55, 0],
+    [(cp - 0.07) * PC, 1180, CY + 160, 0.60, 56, 0],
+    [(cp - 0.025) * PC, 1010, CY - 120, 0.58, 52, 0],
+    [(cp + 0.025) * PC, 1350, CY - 240, 0.66, 46, 0],
+    [(cp + 0.065) * PC, 1760, CY - 140, 1.05, 30, 0]
+  ]
+};
+// Backdrop canvases: near region (-1000,-1000)+4800×4600 and the whole (-3600,-3700)+10000×10000 plane; x0/y0 are the region offsets inside that plane.
+let PQ0 = 0.6;
+// ── Event data. Edit here only. Lines marked PLACEHOLDER are awaiting confirmation. ──
+const EVENT = {
+  regOpens: '2026-12-01T09:00:00+05:30',      // PLACEHOLDER
+  regCloses: '2027-01-22T23:59:00+05:30',     // PLACEHOLDER
+  submitDeadline: '2027-01-29T23:59:00+05:30',// PLACEHOLDER
+  finalsStart: '2027-01-30T07:30:00+05:30',   // doors open (Day Structure.docx)
+  results: '2027-01-30T15:45:00+05:30',       // prize distribution starts
+  email: 'hacks@tisb.org',                    // PLACEHOLDER
+  registerEndpoint: ''                        // PLACEHOLDER: Google Apps Script web-app URL (POST JSON). Empty = submissions are only logged to the console.
+};
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (iso, lower) => { const d = new Date(iso), m = lower ? MON[d.getMonth()].toLowerCase() : MON[d.getMonth()]; return d.getDate() + ' ' + m + (lower ? '' : ' ' + d.getFullYear()); };
+const fmtTime = iso => { const d = new Date(iso); let h = d.getHours(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + ap; };
+const fmtWhen = iso => fmtDate(iso) + ', ' + fmtTime(iso);
+const fmtLeft = ms => { const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d > 0 ? d + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm' : h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s % 60).padStart(2, '0') + 's'; };
+// Countdown: the first milestone still in the future. After the last one the tile reads "Results are out".
+const MILESTONES = [[EVENT.regOpens, 'Registration opens in'], [EVENT.regCloses, 'Registration closes in'], [EVENT.submitDeadline, 'Submissions close in'], [EVENT.finalsStart, 'Finals begin in'], [EVENT.results, 'Results in']];
+const pad2 = n => String(n).padStart(2, '0');
+const fmtParts = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return { d: pad2(Math.floor(s / 86400)), h: pad2(Math.floor(s % 86400 / 3600)), m: pad2(Math.floor(s % 3600 / 60)), s: pad2(s % 60) }; };
+const countdown = now => { for (const [iso, label] of MILESTONES) { const t = new Date(iso).getTime(); if (t > now) return { value: fmtLeft(t - now), parts: fmtParts(t - now), label, title: fmtWhen(iso) }; } return { value: 'Done', parts: fmtParts(0), label: 'Results are out', title: fmtWhen(EVENT.results) }; };
+const PRIZES = { // Budget.xlsx
+  senior: [['1', 'st', '₹25,000', 'Plus a certificate and a live demo slot.'], ['2', 'nd', '₹15,000', 'Plus a certificate.'], ['3', 'rd', '₹10,000', 'Plus a certificate.']],
+  junior: [['1', 'st', '₹12,000', 'Plus a certificate and a live demo slot.'], ['2', 'nd', '₹10,000', 'Plus a certificate.'], ['3', 'rd', '₹5,000', 'Plus a certificate.']],
+  sub: [['Code It Out', 5000, 3000, 2000], ['UI/UX Challenge', 5000, 3000, 2000], ['Decipher', 5000, 3000, 2000]] // 1st, 2nd, 3rd; the sub-event cards' copy must match
+};
+// Indian grouping, no space: ₹1,07,000. The pot is summed from PRIZES so a budget change moves every figure on the page.
+const fmtINR = n => { const s = String(Math.round(n)); if (s.length <= 3) return '₹' + s; return '₹' + s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3); };
+const rupees = s => Number(String(s).replace(/[^\d]/g, ''));
+const POT = { hack: [...PRIZES.senior, ...PRIZES.junior].reduce((a, r) => a + rupees(r[2]), 0), sub: PRIZES.sub.reduce((a, r) => a + r[1] + r[2] + r[3], 0) }; POT.total = POT.hack + POT.sub;
+// Themes: fill in title + body when announced; an empty title renders as a dimmed "to be announced" row.
+const THEMES = [['', ''], ['', ''], ['', '']]; // PLACEHOLDER
+// Photos from the 2026 finals: drop files in landing/assets/photos/ and list them here as [src, alt]. An empty list hides the strip.
+const PHOTOS = [ // 2026 finals, 7 Feb 2026, TISB auditorium; exported at 540px tall from the organisers' photo set
+  ['assets/photos/finals-2026-01.jpg', 'The opening ceremony: organisers at the podium under a "Welcome to TISB Hacks 2026" slide'],
+  ['assets/photos/finals-2026-02.jpg', 'The guest speaker at the TISB podium during the opening talk'],
+  ['assets/photos/finals-2026-03.jpg', 'A student presenting from the podium'],
+  ['assets/photos/finals-2026-04.jpg', 'Three teammates working through their notes on the auditorium stairs'],
+  ['assets/photos/finals-2026-05.jpg', 'A student at the microphone during the presentations'],
+  ['assets/photos/finals-2026-06.jpg', 'The guest speaker pointing to a slide'],
+  ['assets/photos/finals-2026-07.jpg', 'A participant at a laptop in the lab'],
+  ['assets/photos/finals-2026-08.jpg', 'A presenter on stage under the "Hackathon finals" slide']
+];
+// Sub-events, in PRIZES.sub order: [name, grade band, start, blurb]. The name must match the register form's options.
+const SUBEVENTS = [
+  ['Code It Out', 'seniors (grades 9–12)', '11:15 am', 'An hour-long algorithmic speed round. Placeholder: confirm the language list and format.'],
+  ['UI/UX Challenge', 'juniors (grades 6–8)', '11:15 am', 'An hour to design an interface for a brief you get on the day. Placeholder: confirm the tools allowed and the brief format.'],
+  ['Decipher', 'seniors (grades 9–12)', '12:45 pm', 'New this year. Format to be announced.']
+];
+// Finals day (Day Structure.docx): [start, end, title, detail, kind]. kind: hack | sub | open | break. Times are 12-hour, 7:30 am to 4:15 pm.
+const AGENDA = [
+  ['7:30', '8:30', 'Registration', 'Doors open. Check in your team.', 'open'],
+  ['8:30', '9:00', 'Opening ceremony', '', 'open'],
+  ['9:00', '11:00', 'Prelims', 'Juniors and Seniors', 'hack'],
+  ['11:00', '11:15', 'Break', '', 'break'],
+  ['11:15', '12:15', 'Code It Out · UI/UX Challenge', 'Seniors · Juniors, in parallel', 'sub'],
+  ['12:15', '12:45', 'Lunch', '', 'break'],
+  ['12:45', '1:45', 'Decipher', 'Seniors', 'sub'],
+  ['1:45', '3:45', 'Final round', 'Juniors and Seniors', 'hack'],
+  ['3:45', '4:15', 'Prizes and closing', '', 'open']
+];
+const toMin = t => { const [h, m] = t.split(':').map(Number); return (h < 7 ? h + 12 : h) * 60 + m; };
+const DAY0 = toMin(AGENDA[0][0]), DAY1 = toMin(AGENDA[AGENDA.length - 1][1]);
+const DAY = AGENDA.map(([s, e, title, sub, kind]) => { const min = toMin(e) - toMin(s); return { min, start: s, time: s + ' – ' + e, title, sub, tip: s + ' – ' + e + ' ' + title + (sub ? ' (' + sub + ')' : ''), cls: 'pg-day__b--' + kind + (min < 45 ? ' pg-day__b--s' : '') }; });
+const TICKS = []; for (let m = Math.ceil(DAY0 / 60) * 60; m <= DAY1; m += 60) TICKS.push({ left: (m - DAY0) / (DAY1 - DAY0) * 100, label: String(m / 60 > 12 ? m / 60 - 12 : m / 60) });
+
+class Component extends DCLogic {
+  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior' };
+  setCat = (e) => this.setState({ prizeCat: e.currentTarget.dataset.cat }, () => this.onScroll()); // the podium height can change, so the bracket boxes are re-measured
+  cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef();
+  // Prize pot count-up: once, when 60% of the number is in view, 1.6 s ease-out written straight to the DOM; the single setState at the end lets the render own the final figure.
+  startPot = () => { const el = this.potRef.current; if (!el || this.potRun) return; this.potRun = true; const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T = 1600, t0 = performance.now(); const step = now => { const k = rm ? 1 : Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtINR(POT.total * e); if (k < 1) requestAnimationFrame(step); else this.setState({ potDone: true }); }; requestAnimationFrame(step); };
+  toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
+  // The scroll button skips the whole hero: an instant jump, so the cable and board do not flash past.
+  skipHero = (e) => { e.preventDefault(); this.snap = true; const el = document.getElementById('hook'); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
+  setKind = (e) => this.setState({ regKind: e.currentTarget.dataset.kind, regErr: {}, regDone: null });
+  pickSub = (e) => { const name = e.currentTarget.textContent.replace('Register for ', '').trim(); this.setState({ regKind: 'sub', regErr: {}, regDone: null }, () => { const s = this.subRef.current; if (s) { const o = Array.from(s.options).find(o => o.text.startsWith(name)); if (o) s.value = o.text; } }); };
+  resetReg = () => this.setState({ regDone: null, regErr: {} });
+  remeasure = () => this.onScroll();
+  submitReg = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget, d = Object.fromEntries(new FormData(form).entries()); d.kind = this.state.regKind;
+    const er = {};
+    if (d.kind === 'team') {
+      if (!(d.team || '').trim()) er.team = 'Enter a team name. You can change it later.';
+      if (!(d.lead || '').trim()) er.lead = "Enter the team lead's full name.";
+      const n = (d.members || '').split('\n').filter(l => l.trim()).length;
+      if (n < 1 || n > 4) er.members = 'List every member with their grade, one per line. One to four people.';
+    } else if (!(d.name || '').trim()) er.name = 'Enter your full name.';
+    if (!/^\S+@\S+\.\S+$/.test(d.email || '')) er.email = 'Enter a full email address, like name@school.org.';
+    this.setState({ regErr: er });
+    if (Object.keys(er).length) return;
+    this.setState({ regBusy: true });
+    try {
+      const body = JSON.stringify({ ...d, category: Number(d.grade) >= 9 ? 'Seniors' : 'Juniors', at: new Date().toISOString() });
+      if (EVENT.registerEndpoint) await fetch(EVENT.registerEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body });
+      else console.log('[register] no endpoint configured; would send', body);
+      form.reset();
+      this.setState({ regBusy: false, regDone: d });
+    } catch (err) {
+      this.setState({ regBusy: false, regErr: { form: "We couldn't send your registration. Try again, or email " + EVENT.email + '.' } });
+    }
+  };
+  tick = () => { const c = countdown(Date.now()), w = (r, t) => { if (r.current && r.current.textContent !== t) r.current.textContent = t; }; w(this.cdDRef, c.parts.d); w(this.cdHRef, c.parts.h); w(this.cdMRef, c.parts.m); w(this.cdSRef, c.parts.s); w(this.cdLabRef, c.label); w(this.cdWhenRef, c.title); };
+  pageVals() {
+    const now = Date.now(), P = this.state.P, open = now >= new Date(EVENT.regOpens).getTime() && now < new Date(EVENT.regCloses).getTime();
+    const cd = countdown(now), err = this.state.regErr, kind = this.state.regKind;
+    const HINT = { team: 'Shown on your certificates.', lead: 'The person we will email.', email: 'We send updates here.', members: 'Name and grade, one per line. Include yourself.', name: '' };
+    const hint = {}; for (const k of Object.keys(HINT)) hint[k] = err[k] || HINT[k];
+    const errCls = {}; for (const k of Object.keys(err)) errCls[k] = 'th-field--error'; if (err.form) errCls.form = err.form;
+    const t = [new Date(EVENT.regCloses), new Date(EVENT.submitDeadline), new Date(EVENT.finalsStart), new Date(EVENT.results)].map(d => d.getTime());
+    const st = i => now >= t[i] ? 'th-timeline__item--done' : (i === 0 || now >= t[i - 1]) ? 'th-timeline__item--current' : '';
+    const phases = [
+      { cls: st(0), eyebrow: 'phase 0 · until ' + fmtDate(EVENT.regCloses, true), title: 'Registration', body: 'Register your team of one to four. Online. Closes ' + fmtWhen(EVENT.regCloses) + '.' },
+      { cls: now >= t[1] ? 'th-timeline__item--done' : now >= t[0] ? 'th-timeline__item--current' : '', eyebrow: 'phase 1 · 23–29 jan', title: 'Build week', body: 'Pick a theme, scope the idea and build it. Online.' },
+      { cls: st(1), eyebrow: 'phase 2 · ' + fmtDate(EVENT.submitDeadline, true) + ', ' + fmtTime(EVENT.submitDeadline), title: 'Submission deadline', body: 'Upload your project and demo. Online.' },
+      { cls: st(2), eyebrow: 'phase 3 · 30 jan, 7:30 am', title: 'Finals', body: 'Prelims, sub-events and the final round. On campus at TISB.' },
+      { cls: st(3), eyebrow: 'phase 4 · 30 jan, 3:45 pm', title: 'Results and awards', body: 'Prize distribution and closing ceremony. On campus.' }
+    ];
+    // exactly one "current": phase 1 (build week) takes it once registration has closed
+    if (phases[1].cls.includes('current')) phases[2].cls = '';
+    const done = this.state.regDone;
+    return {
+      hintOp: 1 - lin(0, 0.04, this.state.PR), hintPE: this.state.PR < 0.04 ? 'auto' : 'none', menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
+      toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, skipHero: this.skipHero, remeasure: this.remeasure, setKind: this.setKind, pickSub: this.pickSub, resetReg: this.resetReg, submitReg: this.submitReg,
+      ctaLabel: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens ' + fmtDate(EVENT.regOpens, true) : open ? 'Register your team' : 'Registration closed',
+      cdD: cd.parts.d, cdH: cd.parts.h, cdM: cd.parts.m, cdS: cd.parts.s, cdLabel: cd.label, cdTitle: cd.title, cdDRef: this.cdDRef, cdHRef: this.cdHRef, cdMRef: this.cdMRef, cdSRef: this.cdSRef, cdLabRef: this.cdLabRef, cdWhenRef: this.cdWhenRef, subRef: this.subRef,
+      potRef: this.potRef, potText: this.state.potDone ? fmtINR(POT.total) : '₹0', potCls: this.state.potDone ? 'pg-pot__num--lit' : '', potTotal: fmtINR(POT.total), potHack: fmtINR(POT.hack), potSub: fmtINR(POT.sub),
+      regCloseText: fmtWhen(EVENT.regCloses), submitText: fmtWhen(EVENT.submitDeadline), email: EVENT.email,
+      phases, podium: PRIZES[this.state.prizeCat].map(([place, suffix, amount, extra]) => ({ place, suffix, amount, extra, cls: 'pg-podium__p--' + place })), catSenior: this.state.prizeCat === 'senior', catJunior: this.state.prizeCat === 'junior', setCat: this.setCat,
+      subPrizes: PRIZES.sub.map(([name, a, b, c]) => ({ name, first: fmtINR(a), second: fmtINR(b), third: fmtINR(c) })),
+      themes: THEMES.map(([title, body], i) => ({ n: pad2(i + 1), title: title || 'To be announced', body: body || 'Announced with registration. Open to Juniors and Seniors.', tag: title ? 'theme ' + pad2(i + 1) : fmtDate(EVENT.regOpens, true), cls: title ? 'pg-themes__r--live' : 'pg-themes__r--tba' })),
+      regOpensText: fmtDate(EVENT.regOpens), day: DAY, ticks: TICKS,
+      subEvents: SUBEVENTS.map(([name, grade, time, body], i) => ({ name, grade, time, body, cta: "Register for " + name, first: fmtINR(PRIZES.sub[i][1]), second: fmtINR(PRIZES.sub[i][2]), third: fmtINR(PRIZES.sub[i][3]) })),
+      photos: PHOTOS.map(([src, alt]) => ({ src, alt })), hasPhotos: PHOTOS.length > 0, mqDur: PHOTOS.length * 6 + 's',
+      regEyebrow: open ? 'registrations close ' + fmtDate(EVENT.regCloses, true) : now < new Date(EVENT.regOpens).getTime() ? 'registration opens ' + fmtDate(EVENT.regOpens, true) : 'registration closed',
+      regOpen: open && !done, regDone: done, regClosed: !open,
+      regClosedText: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens on ' + fmtWhen(EVENT.regOpens) + '.' : 'Registration closed on ' + fmtDate(EVENT.regCloses) + '. See you on 30 Jan.',
+      regDoneTitle: done ? (done.kind === 'team' ? done.team : done.subevent) : '', regDoneBody: done ? (done.kind === 'team' ? 'Build week starts 23 Jan. You get the theme briefs by email before then.' : 'Be on campus by 7:30 am on 30 Jan. Timings for each sub-event are in the timeline.') : '',
+      kindTeam: kind === 'team', kindSub: kind === 'sub', err: errCls, hint, regBusy: this.state.regBusy, submitLabel: this.state.regBusy ? 'Sending' : kind === 'team' ? 'Register your team' : 'Register for the sub-event'
+    };
+  }
+  heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 14 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
+  // The hero's progress (PR, P, q, q2) for a scroll position y inside the hero; only the values that moved (all of them when exact: the follower's last step).
+  heroVals(y, exact) {
+    const vh = window.innerHeight || 1;
+    const PR = clamp(y / (SV * vh)), Pp = lin(PW, 1, PR), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const next = {};
+    if (exact || Math.abs(Pp - this.state.P) > 0.0003 || Pp === 0 || Pp === 1) next.P = Pp;
+    if (exact || Math.abs(PR - this.state.PR) > 0.0003 || PR === 0 || PR === 1) next.PR = PR;
+    if (q !== this.state.q) next.q = q;
+    if (q2 !== this.state.q2) next.q2 = q2;
+    if (q < QHAND && this.state.hand) next.hand = null;
+    return next;
+  }
+  // Scroll follower: the scene chases the real scroll position (yT), closing SMOOTH_K of the gap every frame (anime.js's smooth sync rule),
+  // and stops once it is within a third of a pixel. Discontinuous jumps (the scroll button, a restored position, anything over 3vh in one event)
+  // and reduced-motion snap instead. Only the hero's progress is smoothed; the bracket boxes are measured from the real position in onScroll.
+  yS = null; yT = 0; smRaf = 0; snap = false;
+  kickSmooth = () => { if (!this.smRaf) this.smRaf = requestAnimationFrame(this.smoothStep); };
+  smoothStep = () => {
+    const d = this.yT - this.yS, done = Math.abs(d) < 0.3;
+    if (done) { this.yS = this.yT; this.smRaf = 0; } else { this.yS += d * SMOOTH_K; this.smRaf = requestAnimationFrame(this.smoothStep); }
+    const next = this.heroVals(this.yS, done);
+    if (Object.keys(next).length) this.setState(next);
+  };
+  onScroll = () => {
+    const el = this.heroRef.current; if (!el) return;
+    this.geo();
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight || 1, y = -r.top;
+    const q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const fit = Math.min(window.innerWidth / 1500, window.innerHeight / 960);
+    const next = {};
+    if (fit !== this.state.fit) next.fit = fit;
+    this.yT = y;
+    if (this.yS === null || this.snap || SMOOTH_K >= 1 || REDUCED() || Math.abs(y - this.yS) > 3 * vh) { this.yS = y; this.snap = false; Object.assign(next, this.heroVals(y)); }
+    else this.kickSmooth();
+    if (q2 >= 1) { const R = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, top: e.hasAttribute('data-brk-top') ? 1 : 0 }; }, bx = []; this.boxRefs.forEach((rf, i) => { const e = rf.current; if (!e) { bx.push(null); return; } const b = R(e), sp = b.h > vh * 0.7 ? (e.hasAttribute('data-split') ? e : e.querySelector('[data-split]')) : null, kids = sp ? Array.from(sp.children).filter(c => c.offsetHeight > 0) : []; const last = bx[bx.length - 1]; if (last && b.y < last.y + last.h * 0.5) return; if (kids.length >= 2) kids.forEach(c => bx.push(R(c))); else bx.push(b); }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx;
+      // Bracket handoff: scroll decides WHEN (next box top above 40% of the viewport, or current box bottom above 20%, with hysteresis); the travel itself runs on a clock (FLOW_MS) so it is the same speed however fast the page scrolls.
+      const tg = []; for (let j = 1; j < bx.length; j++) { const bj = bx[j], pj = bx[j - 1]; if (!bj || !pj) break; const prev = (this.flowTarget && this.flowTarget[j]) || 0, pb = pj.top ? pj.y / vh + 0.08 : (pj.y + pj.h) / vh, on = bj.y / vh < 0.40 || pb < 0.20, off = bj.y / vh > 0.60 && pb > 0.40; tg[j] = on ? 1 : off ? 0 : prev; }
+      if (JSON.stringify(tg) !== JSON.stringify(this.flowTarget)) { this.flowTarget = tg; this.kick(); } }
+    if (Object.keys(next).length) this.setState(next);
+  };
+  onResize = () => { this.flow = []; this.flowTarget = null; if (this.state.hand) this.setState({ hand: null }); this.onScroll(); };
+  flow = []; flowTarget = null; flowRaf = 0; flowT = 0;
+  kick = () => { if (!this.flowRaf) { this.flowT = 0; this.flowRaf = requestAnimationFrame(this.flowStep); } };
+  flowStep = (now) => { const dt = this.flowT ? Math.min(50, now - this.flowT) : 0; this.flowT = now; let busy = false; (this.flowTarget || []).forEach((t, j) => { if (t === undefined) return; let p = this.flow[j]; if (p === undefined) p = t; else if (p !== t) { p += (t > p ? 1 : -1) * dt / FLOW_MS; p = t > p ? Math.min(p, t) : Math.max(p, t); if (p !== t) busy = true; } this.flow[j] = p; }); this.setState({ fl: (this.state.fl || 0) + 1 }); if (busy) this.flowRaf = requestAnimationFrame(this.flowStep); else this.flowRaf = 0; };
+  sparks(k, p, x, fade) {
+    const E = React.createElement, t = this.state.t || 0;
+    if (p <= 0.005 || fade <= 0) return null;
+    const g = [], N = 16;
+    for (let i = 0; i < N; i++) {
+      const cyc = t * 2.4 + i / N + k * 0.37;
+      const ph = cyc % 1, seed = Math.floor(cyc) * 31 + i * 7 + k * 101;
+      const ang = -Math.PI / 2 + (-0.85 + hash(seed) * 1.7) * Math.PI / 2;
+      const sp = 30 + hash(seed + 1) * 80;
+      const vx = Math.cos(ang) * sp, vy0 = Math.sin(ang) * sp;
+      const oy = (hash(seed + 4) - 0.5) * 16, dx = vx * ph, dy = oy + vy0 * ph + ph * ph * 70;
+      const vy = vy0 + ph * 140, m = Math.hypot(vx, vy) || 1, tl = 4 + hash(seed + 2) * 8;
+      g.push(E('line', { key: i, x1: dx, y1: dy, x2: dx - vx / m * tl, y2: dy - vy / m * tl, stroke: hash(seed + 3) > 0.5 ? '#ffffff' : '#9fd0ff', strokeWidth: 2, strokeLinecap: 'round', opacity: 1 - ph }));
+    }
+    return E('g', { transform: 'translate(' + x + ' 220)', opacity: fade }, g);
+  }
+  burst(k, u) {
+    if (u <= 0 || u >= 1) return null;
+    const E = React.createElement, g = [], N = 26;
+    for (let i = 0; i < N; i++) {
+      const sd = i * 7 + k * 101 + 999;
+      const ang = Math.PI + hash(sd) * 1.75;
+      const sp = 70 + hash(sd + 1) * 170, ph = Math.min(1, u * (0.8 + hash(sd + 2) * 0.7));
+      const vx = Math.cos(ang) * sp, vy0 = Math.sin(ang) * sp;
+      const dx = vx * ph, dy = vy0 * ph + ph * ph * 110, vy = vy0 + ph * 220, m = Math.hypot(vx, vy) || 1, tl = 6 + hash(sd + 3) * 12;
+      g.push(E('line', { key: i, x1: dx, y1: dy, x2: dx - vx / m * tl, y2: dy - vy / m * tl, stroke: hash(sd + 4) > 0.5 ? '#ffffff' : '#9fd0ff', strokeWidth: 2.2, strokeLinecap: 'round', opacity: 1 - ph }));
+    }
+    g.push(E('circle', { key: 'f', r: 4 + 22 * (1 - u), fill: '#ffffff', opacity: Math.pow(1 - u, 2), style: { filter: 'drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #58abf6)' } }));
+    return E('g', { transform: 'translate(' + (GEND - L) + ' 220)' }, g);
+  }
+  frame(k, g, p) { return React.createElement('g', null, g.sparkFade > 0 ? this.sparks(k, p, g.headX, g.sparkFade) : null, this.burst(k, g.burstU)); }
+  bgFarRef = React.createRef(); bgNearRef = React.createRef();
+  // Paints one backdrop canvas covering plane region (x0,y0,w,h) in plane px: base colour, 2px grid every 200px (thickened + dimmed when the canvas is coarser than 2px), the old vignette radial, then the old 3400×3200 shadow mat (both centred on the plane's centre 5000,5000).
+  paintBackdrop(c, x0, y0, w, h) {
+    if (!c || c.dataset.drawn) return; c.dataset.drawn = 1;
+    const x = c.getContext('2d'), k = c.width / w; x.scale(k, c.height / h); x.translate(-x0, -y0);
+    x.fillStyle = '#111b31'; x.fillRect(x0, y0, w, h);
+    const lw = Math.max(2, 1 / k); x.fillStyle = 'rgba(88,171,246,' + (0.14 * 2 / lw).toFixed(3) + ')';
+    for (let v = 0; v < 10000; v += 200) { x.fillRect(v, y0, lw, h); x.fillRect(x0, v, w, lw); }
+    let g = x.createRadialGradient(5000, 5000, 0, 5000, 5000, 5000); g.addColorStop(0.35, 'rgba(11,21,38,0)'); g.addColorStop(1, '#0b1526'); x.fillStyle = g; x.fillRect(x0, y0, w, h);
+    const rx = 1700 * Math.SQRT2, ry = 1600 * Math.SQRT2;
+    x.save(); x.translate(5000, 5000); x.scale(1, ry / rx); g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(0,0,0,0.6)'); g.addColorStop(0.7, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(-rx, -rx, 2 * rx, 2 * rx); x.restore();
+  }
+  drawBackdrop() { this.paintBackdrop(this.bgFarRef.current, 0, 0, 10000, 10000); this.paintBackdrop(this.bgNearRef.current, 2600, 2700, 4800, 4600); }
+  componentDidMount() { this.drawBackdrop(); window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); this.cdTimer = setInterval(this.tick, 1000);
+    if (this.potRef.current && 'IntersectionObserver' in window) { this.potIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this.startPot(); this.potIO.disconnect(); } }, { threshold: 0.6 }); this.potIO.observe(this.potRef.current); } else this.startPot(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); cancelAnimationFrame(this.smRaf); if (this.potIO) this.potIO.disconnect(); }
+  componentDidUpdate() {
+    const g = this.g;
+    if (g && g.hand && !this.state.hand && this.hangRef.current) {
+      const hs = Array.from(this.hangRef.current.querySelectorAll('rect')).map(e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
+      if (hs.length === 3 && hs[0].h > 0) this.setState({ hand: hs });
+    }
+  }
+  geo() {
+    if (this.G) return this.G;
+    const g = build();
+    const segsAll = [];
+    g.lines.forEach(l => { for (let k = 1; k < l.pts.length; k++) segsAll.push({ a: l.pts[k - 1], b: l.pts[k], l, k, pad: l.w / 2 + 10 }); });
+    g.OUT.lines.forEach(l => segsAll.push({ a: l.pts[0], b: l.pts[1], l: null, pad: 22 }));
+    const near = (x, y, w, h, extra) => segsAll.some(s => { const p = s.pad + (extra || 0); return x < Math.max(s.a[0], s.b[0]) + p && x + w > Math.min(s.a[0], s.b[0]) - p && y < Math.max(s.a[1], s.b[1]) + p && y + h > Math.min(s.a[1], s.b[1]) - p; });
+    const arrive = (cx, cy, R) => {
+      let best = Infinity, hit = null;
+      segsAll.forEach(s => {
+        if (!s.l) return;
+        const dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], L2 = dx * dx + dy * dy || 1;
+        const t = clamp01(((cx - s.a[0]) * dx + (cy - s.a[1]) * dy) / L2);
+        const px = s.a[0] + dx * t, py = s.a[1] + dy * t, dist = Math.hypot(cx - px, cy - py);
+        if (dist > R) return;
+        const at = s.l.d0 + s.l.cum[s.k - 1] + t * Math.sqrt(L2);
+        if (at < best) { best = at; hit = { px, py, dist, horiz: Math.abs(dy) < 0.5, l: s.l, at }; }
+      });
+      return hit;
+    };
+    const parts = [];
+    const boxes = [{ x: CHIP.x - 40, y: CHIP.y - 40, w: CHIP.w + 80, h: CHIP.h + 80 }];
+    const free = (x, y, w, h, m) => !boxes.some(b => x < b.x + b.w + m && x + w > b.x - m && y < b.y + b.h + m && y + h > b.y - m);
+    const pins = [];
+    const addPart = (c) => {
+      const h = arrive(c.x + c.w / 2, c.y + c.d / 2, 900);
+      if (c.at == null) c.at = h ? h.at + 30 : g.chipAt * 0.5;
+      parts.push(c); boxes.push({ x: c.x - 12, y: c.y - 12, w: c.w + 24, h: c.d + 24 });
+    };
+    g.targets.forEach(addPart);
+    FIXED.forEach(c => { if (free(c.x, c.y, c.w, c.d, 6) && !near(c.x, c.y, c.w, c.d, 0)) addPart(Object.assign({}, c)); });
+    const CYL = CY - 60; // centre of the three main lines (the bundle is laid out from CY - 60 with offsets +60, 0, -60)
+    // USB-C power. A receptacle on the board's left edge, a plug + strain relief and a cable to a brick, all drawn in the board plane left of x = 0 (the far grid is 1150px below, so a wall is off screen: the brick's mains cord fades out toward the top left). Lit by the power phase (cu, before the board story), not by D. cabAt = the cu at which a part lights.
+    const bez = (p0, p1, p2, p3, m) => { const o = []; for (let k = 1; k <= m; k++) { const t = k / m, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
+    const poly = (pts, w, d0, extra) => { const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); return Object.assign({ pts, cum, len: cum[cum.length - 1], d0, w }, extra || {}); };
+    const Q0 = [-700, CYL - 560], Q1 = [-580, CYL - 420], Q2 = [-640, CYL - 150], Q3 = [-470, CYL + 100], Q4 = [-228, CYL];
+    const corePts = [Q0].concat(bez(Q0, [-620, CYL - 560], [-600, CYL - 520], Q1, 18), bez(Q1, [-560, CYL - 330], [-700, CYL - 210], Q2, 22), bez(Q2, [-560, CYL - 80], [-580, CYL + 90], Q3, 22), bez(Q3, [-360, CYL + 110], [-330, CYL], Q4, 18));
+    const core = poly(corePts, 10, 0, { cab: true });
+    const cordPts = [[-940, CYL - 560]].concat(bez([-940, CYL - 560], [-1040, CYL - 560], [-1080, CYL - 700], [-1250, CYL - 820], 14));
+    // Port stubs: the lines' first stretch, from under the receptacle to x = 170 where the original lines begin. D runs negative from -L0 at P = 0 (L0 = the distance D covers in the 0.02 lead-in), so the charge arrives at x = 170 at exactly the moment and speed the original lines started with.
+    const DT0 = g.dMax + 160, L0 = DT0 / 30, xs = Math.max(0, 170 - L0), d0s = -(170 - xs);
+    const portStubs = [-60, 0, 60].map(dy => poly([[xs, CYL + dy], [170, CYL + dy]], 16, d0s));
+    const HK = 0.55, Lc = core.len, Lh = HK * (xs + 228); // cable core, then the hidden stretch through the plug and receptacle to the stub start, counted at HK of its length so the unseen part passes quicker (the charge still reappears at board speed)
+    const cabLines = [core];
+    const cabStatic = [{ pts: corePts, w: 30, c: '#0e1627' }, { pts: corePts, w: 24, c: '#222e4b' }, { pts: corePts, w: 12, c: '#2b3858' }, { pts: corePts, w: 4, c: '#3a4a72' }, { pts: cordPts, w: 28, c: 'url(#cordG)' }];
+    [{ kind: 'usb', x: 0, y: CYL - 80, w: 70, d: 160, h: 20, r: 3, z: 0, cabAt: Lc + HK * 228 },
+     { kind: 'tongue', x: -12, y: CYL - 44, w: 12, d: 88, h: 12, r: 2, z: 4, cabAt: 2 },
+     { kind: 'plug', x: -168, y: CYL - 58, w: 156, d: 116, h: 30, r: 8, z: -5, cabAt: Lc + 10 },
+     { kind: 'relief', x: -228, y: CYL - 26, w: 60, d: 52, h: 24, r: 6, z: -2, cabAt: 2 },
+     { kind: 'brick', x: -940, y: CYL - 660, w: 240, d: 160, h: 56, r: 12, z: 0, cabAt: -1 },
+     { kind: 'plate', x: -880, y: CYL - 600, w: 110, d: 44, h: 1, r: 4, z: 56, cabAt: 2 }].forEach(c => parts.push(Object.assign({ at: Infinity }, c)));
+    const pinRow = (c, side, lines) => {
+      const ends = (lines || []).map(l => side === 'E' || side === 'W' ? l.end[1] : l.end[0]);
+      const span = side === 'E' || side === 'W' ? [c.y, c.d] : [c.x, c.w];
+      for (let v = span[0] + 12; v <= span[0] + span[1] - 12; v += 16) {
+        if (ends.some(e => Math.abs(e - v) < 9)) continue;
+        if (side === 'N') pins.push({ x: v - 3, y: c.y - 10, w: 6, h: 10, at: c.at });
+        if (side === 'S') pins.push({ x: v - 3, y: c.y + c.d, w: 6, h: 10, at: c.at });
+        if (side === 'W') pins.push({ x: c.x - 10, y: v - 3, w: 10, h: 6, at: c.at });
+        if (side === 'E') pins.push({ x: c.x + c.w, y: v - 3, w: 10, h: 6, at: c.at });
+      }
+      (lines || []).forEach(l => {
+        const e = l.end, at = l.d0 + l.len;
+        if (side === 'W') pins.push({ x: e[0], y: e[1] - 3, w: c.x - e[0], h: 6, at });
+        if (side === 'E') pins.push({ x: c.x + c.w, y: e[1] - 3, w: e[0] - c.x - c.w, h: 6, at });
+        if (side === 'N') pins.push({ x: e[0] - 3, y: e[1], w: 6, h: c.y - e[1], at });
+        if (side === 'S') pins.push({ x: e[0] - 3, y: c.y + c.d, w: 6, h: e[1] - c.y - c.d, at });
+      });
+    };
+    const opp = { E: 'W', W: 'E', N: 'S', S: 'N' };
+    parts.forEach(c => {
+      if (c.kind !== 'ic' && c.kind !== 'mem') return;
+      ['N', 'S', 'E', 'W'].forEach(sd => { if (c.kind === 'mem' && (sd === 'E' || sd === 'W') && c.side !== opp[sd] && c.side !== sd) return; pinRow(c, sd, c.feed && opp[c.side] === sd ? c.feed.lines : null); });
+    });
+    const chipFeeds = { N: [], S: [], W: [], E: [] };
+    g.lines.forEach(l => {
+      const e = l.end;
+      if (Math.abs(e[1] - (CHIP.y - 22)) < 3 && e[0] > CHIP.x && e[0] < CHIP.x + CHIP.w) chipFeeds.N.push(l);
+      if (Math.abs(e[1] - (CHIP.y + CHIP.h + 22)) < 3 && e[0] > CHIP.x && e[0] < CHIP.x + CHIP.w) chipFeeds.S.push(l);
+      if (Math.abs(e[0] - (CHIP.x - 22)) < 3) chipFeeds.W.push(l);
+    });
+    const cc = { x: CHIP.x, y: CHIP.y, w: CHIP.w, d: CHIP.h, at: g.chipAt };
+    ['N', 'S', 'W', 'E'].forEach(sd => {
+      const ends = chipFeeds[sd].map(l => sd === 'W' || sd === 'E' ? l.end[1] : l.end[0]);
+      const outY = sd === 'E' ? [CY - 34, CY, CY + 34] : [];
+      for (let v = (sd === 'W' || sd === 'E' ? CHIP.y : CHIP.x) + 14; v <= (sd === 'W' || sd === 'E' ? CHIP.y + CHIP.h : CHIP.x + CHIP.w) - 14; v += 16) {
+        if (ends.some(e => Math.abs(e - v) < 9) || outY.some(o => Math.abs(o - v) < 18)) continue;
+        if (sd === 'N') pins.push({ x: v - 3, y: CHIP.y - 22, w: 6, h: 22, at: g.chipAt });
+        if (sd === 'S') pins.push({ x: v - 3, y: CHIP.y + CHIP.h, w: 6, h: 22, at: g.chipAt });
+        if (sd === 'W') pins.push({ x: CHIP.x - 22, y: v - 3, w: 22, h: 6, at: g.chipAt });
+        if (sd === 'E') pins.push({ x: CHIP.x + CHIP.w, y: v - 3, w: 22, h: 6, at: g.chipAt });
+      }
+      chipFeeds[sd].forEach(l => { const e = l.end, at = l.d0 + l.len; if (sd === 'N') pins.push({ x: e[0] - 3, y: e[1], w: 6, h: 22, at }); if (sd === 'S') pins.push({ x: e[0] - 3, y: e[1] - 22, w: 6, h: 22, at }); if (sd === 'W') pins.push({ x: e[0], y: e[1] - 3, w: 22, h: 6, at }); });
+    });
+    const smd = [], stubs = [];
+    const chipC = [CHIP.x + CHIP.w / 2, CHIP.y + CHIP.h / 2];
+    const place = (x, y, rot, kind, stubR) => {
+      const w = rot ? 14 : 30, h = rot ? 30 : 14;
+      x = Math.round(x - w / 2); y = Math.round(y - h / 2);
+      if (x < 60 || y < 60 || x + w > BW - 60 || y + h > BH - 60) return false;
+      if (!free(x, y, w, h, 5) || near(x, y, w, h, 2)) return false;
+      const hit = arrive(x + w / 2, y + h / 2, 160);
+      const at = hit ? hit.at + 20 + hit.dist * 0.4 : g.chipAt + 60 + Math.hypot(x - chipC[0], y - chipC[1]) * 0.35;
+      boxes.push({ x: x - 3, y: y - 3, w: w + 6, h: h + 6 });
+      smd.push({ x, y, w, h, rot, kind, at });
+      if (hit && hit.dist < (stubR || 70)) {
+        const cx = x + w / 2, cy = y + h / 2;
+        const p0 = hit.horiz ? [cx, cy > hit.py ? y : y + h] : [cx > hit.px ? x : x + w, cy];
+        const p1 = hit.horiz ? [cx, hit.py] : [hit.px, cy];
+        const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+        if (len > 4) stubs.push({ pts: [p1, p0], cum: [0, len], len, d0: hit.at, w: 2.5, off: 0, end: p0 });
+      }
+      return true;
+    };
+    let n = 0;
+    g.B.forEach((bd, bi) => {
+      if (bd.spec.w > 8) return;
+      const V = bd.c.V, Dd = bd.c.D;
+      for (let k = 0; k < Dd.length; k++) {
+        const a = V[k], b2 = V[k + 1], d = Dd[k], L = Math.abs(b2[0] - a[0]) + Math.abs(b2[1] - a[1]);
+        if (L < 200) continue;
+        const sideSign = hash(bi * 13 + k) > 0.5 ? 1 : -1, nl = left(d), dist = bd.hw + 30;
+        for (const sgn of [sideSign, -sideSign]) {
+          if (sgn !== sideSign && hash(bi * 7 + k * 3) > 0.45) continue;
+          for (let t = 50; t < L - 50; t += 40) {
+            n++;
+            if (hash(n * 1.7) > 0.78) continue;
+            const x = a[0] + d[0] * t + nl[0] * dist * sgn, y = a[1] + d[1] * t + nl[1] * dist * sgn;
+            place(x, y, d[0] !== 0, hash(n + 3) > 0.5 ? 'cap' : 'res', 80);
+          }
+        }
+      }
+    });
+    parts.forEach((c, ci) => {
+      if (['ic', 'mem', 'reg', 'ind', 'can', 'xtal'].indexOf(c.kind) < 0) return;
+      const cand = [];
+      for (let t = 0.2; t <= 0.8; t += 0.3) {
+        cand.push([c.x + c.w * t, c.y - 38, true], [c.x + c.w * t, c.y + c.d + 38, true], [c.x - 40, c.y + c.d * t, false], [c.x + c.w + 40, c.y + c.d * t, false]);
+      }
+      cand.forEach((q, j) => { if (hash(ci * 31 + j) < 0.7) place(q[0], q[1], q[2], hash(ci + j * 5) > 0.5 ? 'cap' : 'res', 60); });
+    });
+    for (let y = 110; y < BH - 100; y += 70) {
+      for (let x = 110; x < BW - 100; x += 90) {
+        n++;
+        if (hash(n * 2.3) > 0.16) continue;
+        const rot = hash(n + 7) > 0.5;
+        place(x, y, rot, 'res', 40);
+        place(x + (rot ? 22 : 0), y + (rot ? 0 : 22), rot, 'cap', 40);
+      }
+    }
+    const holes = [[90, 90], [BW - 90, 90], [90, BH - 90], [BW - 90, BH - 90]].map(h => ({ x: h[0], y: h[1], r: 34, sw: 6 }));
+    for (let i = 0; i < 140; i++) {
+      const x = 80 + hash(i * 3 + 1) * (BW - 160), y = 80 + hash(i * 3 + 2) * (BH - 160);
+      if (free(x - 6, y - 6, 12, 12, 2) && !near(x - 6, y - 6, 12, 12, 0)) { holes.push({ x, y, r: 5, sw: 2 }); boxes.push({ x: x - 8, y: y - 8, w: 16, h: 16 }); }
+    }
+    const chipP = 0.02 + g.chipAt / (g.dMax + 160) * 0.6;
+    PQ0 = (chipP + 0.14) * PC;
+    const TX = 6, TY = 6, TW_ = BW / TX, TH_ = BH / TY;
+    // Cable tiles: the off-board region left of the port, cut like the board (small planes), keeping only the tiles the cable or cord passes through.
+    const cabTiles = []; for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) cabTiles.push({ x: -1300 + i * 1300 / 3, y: CYL - 860 + j * 500, w: 1300 / 3, h: 500 });
+    const hitBox = (pts, pad, t) => { for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; if (Math.min(a[0], b[0]) - pad < t.x + t.w && Math.max(a[0], b[0]) + pad > t.x && Math.min(a[1], b[1]) - pad < t.y + t.h && Math.max(a[1], b[1]) + pad > t.y) return true; } return false; };
+    const cabKeep = cabTiles.filter(t => hitBox(corePts, 16, t) || hitBox(cordPts, 14, t));
+    const tileIdx = (x0, y0, x1, y1) => { const out = []; for (let j = Math.max(0, Math.floor(y0 / TH_)); j <= Math.min(TY - 1, Math.floor(y1 / TH_)); j++) for (let i = Math.max(0, Math.floor(x0 / TW_)); i <= Math.min(TX - 1, Math.floor(x1 / TW_)); i++) out.push(j * TX + i); cabKeep.forEach((t, k) => { if (x0 < t.x + t.w && x1 > t.x && y0 < t.y + t.h && y1 > t.y) out.push(TX * TY + k); }); return out; };
+    const allLines = g.lines.concat(stubs, portStubs, cabLines);
+    allLines.forEach(l => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; l.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); l.tiles = tileIdx(x0 - 12, y0 - 12, x1 + 12, y1 + 12); l.dStr = 'M' + l.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); });
+    // Lit traces are drawn per segment (one <line> each, fixed order per tile) so a growing trace only repaints the segment its head is in, never the whole path's bbox.
+    const tileSegs = []; for (let i = 0; i < TX * TY + cabKeep.length; i++) tileSegs.push([]);
+    allLines.forEach(l => { for (let k = 1; k < l.pts.length; k++) { const a = l.pts[k - 1], b = l.pts[k], pd = l.w / 2 + 2, s = { l, a, b, s0: l.cum[k - 1], s1: l.cum[k], x1: a[0].toFixed(1), y1: a[1].toFixed(1) }; tileIdx(Math.min(a[0], b[0]) - pd, Math.min(a[1], b[1]) - pd, Math.max(a[0], b[0]) + pd, Math.max(a[1], b[1]) + pd).forEach(ti => tileSegs[ti].push(s)); } });
+    pins.forEach(pn => { pn.tiles = tileIdx(pn.x, pn.y, pn.x + pn.w, pn.y + pn.h); });
+    holes.forEach(h => { h.tiles = tileIdx(h.x - h.r - 4, h.y - h.r - 4, h.x + h.r + 4, h.y + h.r + 4); });
+    const tileGeo = []; for (let j = 0; j < TY; j++) for (let i = 0; i < TX; i++) tileGeo.push({ x: i * TW_, y: j * TH_, w: TW_, h: TH_, vb: (i * TW_) + ' ' + (j * TH_) + ' ' + TW_ + ' ' + TH_ });
+    cabKeep.forEach(t => tileGeo.push({ x: t.x, y: t.y, w: t.w, h: t.h, vb: t.x.toFixed(1) + ' ' + t.y.toFixed(1) + ' ' + t.w.toFixed(1) + ' ' + t.h.toFixed(1) }));
+    cabStatic.forEach(cs => { cs.d = 'M' + cs.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; cs.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); cs.tiles = tileIdx(x0 - 16, y0 - 16, x1 + 16, y1 + 16); });
+    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileSegs, tileIdx, cabStatic, core, Lc, Lh, HK, L0, d0s, F0: [-520, CY - 310] });
+    return this.G;
+  }
+  renderVals() {
+    const { q, hand } = this.state, t = this.state.t || 0, P = this.state.P, PR = this.state.PR, pc = clamp01(P / PC), cu = lseg(0, PW, PR);
+    const g0 = geo(q, t); this.g = g0;
+    const p = Math.min(1, q / QA);
+    const g = this.geo();
+    const DT = g.dMax + 160, D = Math.min(DT, Math.max(-g.L0, (pc - 0.02) / 0.6 * DT));
+    const vB = DT / (0.6 * PC * (1 - PW)), XQ = 0.9 * PW, Ltot = g.Lc + g.Lh, aQ = (Ltot - vB * XQ) / (XQ * XQ), xq = Math.max(0, PW - PR);
+    const cabS = PR >= PW ? Ltot : Math.max(0, Ltot - (vB * xq + aQ * xq * xq)); // charge distance from the brick; its speed at the port equals dD/dPR
+    const drawnOf = (l) => Math.max(0, Math.min(l.len, (l.cab ? cabS : D) - l.d0));
+    const uo = g0.uo;
+    const boardOp = (1 - 0.92 * uo).toFixed(3), matOp = Math.max(0, 1 - 1.1 * uo).toFixed(3), glowOp = Math.max(0, 1 - 3 * uo).toFixed(3);
+    const cp = g.chipP, done = lseg(cp + 0.07, cp + 0.14, pc);
+    const tiles = g.tileGeo.map((tg, ti) => ({ x: tg.x, y: tg.y, w: tg.w, h: tg.h, vb: tg.vb, op: boardOp, holes: [], lines: [], segs: g.tileSegs[ti].map(s => {
+      const drawn = drawnOf(s.l);
+      const e = drawn >= s.s1 ? s.b : drawn > s.s0 ? pointAt(s.l, drawn) : s.a;
+      return { x1: s.x1, y1: s.y1, x2: e[0].toFixed(1), y2: e[1].toFixed(1), w: s.l.w, op: drawn > s.s0 ? 1 : 0 };
+    }), pins: [], pads: [], heads: [] }));
+    g.allLines.forEach(l => {
+      const drawn = drawnOf(l), full = drawn >= l.len - 0.5;
+      const v = { d: l.dStr, w: l.w, c: '#1b2944' };
+      l.tiles.forEach(ti => tiles[ti].lines.push(v));
+      if (drawn > 0 && !full && l.w > 3) { const q = pointAt(l, drawn), cable = l.cab && l.w < 16, r = cable ? 4.5 : l.w > 8 ? 8 : 3.5, o = cable ? 0.55 : 0.95; g.tileIdx(q[0] - r, q[1] - r, q[0] + r, q[1] + r).forEach(ti => tiles[ti].heads.push({ x: q[0], y: q[1], r, o })); }
+    });
+    g.cabStatic.forEach(cs => { const v = { d: cs.d, w: cs.w, c: cs.c }; cs.tiles.forEach(ti => tiles[ti].lines.unshift(v)); });
+    g.holes.forEach(h => h.tiles.forEach(ti => tiles[ti].holes.push(h)));
+    const lit = (at) => D >= at;
+    const COL = {
+      conn: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
+      ind: ['#1a2236', '#2a3550', '#6350a1', '#a497cc'],
+      ecap: ['#18233a', '#26354f', '#6350a1', '#a497cc'],
+      reg: ['#141d30', '#24324d', '#1a2a47', '#58abf6'],
+      ic: ['#121c31', '#22304a', '#1d1a3c', '#a497cc'],
+      mem: ['#111a2e', '#1f2c45', '#1a1f3d', '#58abf6'],
+      can: ['#1a253c', '#2c3a56', '#2e3a55', '#d9d3ee'],
+      hdr: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
+      hdrv: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
+      xtal: ['#1e2a42', '#33435f', '#607090', '#f3f1ec'],
+      led: ['#16213a', '#26354f', '#58abf6', '#e9f4ff'],
+      usb: ['#2b3a58', '#4a5f85', '#2b3a58', '#58abf6'],
+      tongue: ['#8ea2c4', '#b7c6e0', '#8ea2c4', '#b7c6e0'],
+      plug: ['#161f36', '#273452', '#161f36', '#58abf6'],
+      relief: ['#131b30', '#1f2a44', '#131b30', '#1f2a44'],
+      brick: ['#1a2238', '#2b3754', '#1a2238', '#bfe0ff'],
+      plate: ['#141c30', '#2b3754', '#141c30', '#2b3754']
+    };
+    const parts = g.parts.map(c => {
+      const on = c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
+      let mk;
+      if (c.kind === 'ic' || c.kind === 'mem') mk = { mx: 10, my: 10, mw: 10, mh: 10, mr: 999 };
+      else if (c.kind === 'ecap') mk = { mx: c.w * 0.2, my: c.d * 0.2, mw: c.w * 0.6, mh: c.d * 0.6, mr: 999 };
+      else if (c.kind === 'plug') mk = { mx: 104, my: 52, mw: 36, mh: 12, mr: 6 };
+      else if (c.kind === 'brick') mk = { mx: 24, my: 24, mw: 16, mh: 16, mr: 999 };
+      else if (c.kind === 'plate') mk = { mx: 12, my: 19, mw: 56, mh: 6, mr: 3 };
+      else if (c.kind === 'usb' || c.kind === 'tongue' || c.kind === 'relief') mk = { mx: 0, my: 0, mw: 0, mh: 0, mr: 0 };
+      else if (c.kind === 'reg') mk = { mx: 0, my: 0, mw: c.w, mh: 24, mr: 4 };
+      else if (c.kind === 'can') mk = { mx: 16, my: 16, mw: c.w - 32, mh: 6, mr: 3 };
+      else if (c.kind === 'hdr') mk = { mx: 10, my: 14, mw: c.w - 20, mh: 12, mr: 3 };
+      else if (c.kind === 'hdrv') mk = { mx: 14, my: 10, mw: 12, mh: c.d - 20, mr: 3 };
+      else mk = { mx: c.w * 0.25, my: c.d * 0.25, mw: c.w * 0.5, mh: c.d * 0.5, mr: 4 };
+      return Object.assign({ x: c.x, y: c.y, w: c.w, d: c.d, h: c.h, r, wi: Math.max(0, c.w - 2 * r), di: Math.max(0, c.d - 2 * r), top: on ? col[2] : col[0], rim: on && c.kind !== 'brick' ? col[3] : col[1], south: '#0c1424', east: '#0a111f', mark: on ? col[3] : col[1], hm: c.h + 1, op: boardOp, zt: c.z ? 'translateZ(' + c.z + 'px)' : 'none' }, mk);
+    });
+    g.pins.forEach(pn => { const v = { x: pn.x, y: pn.y, w: pn.w, h: pn.h, fill: lit(pn.at) ? '#a497cc' : '#24324d' }; pn.tiles.forEach(ti => tiles[ti].pins.push(v)); });
+    const smd = g.smd.map(s => {
+      const on = lit(s.at), body = on ? (s.kind === 'cap' ? '#a497cc' : '#58abf6') : (s.kind === 'cap' ? '#1c2840' : '#141d30'), term = on ? '#e9f4ff' : '#2a3854';
+      const top = 'linear-gradient(' + (s.rot ? '180deg' : '90deg') + ',' + term + ' 0 6px,' + body + ' 6px calc(100% - 6px),' + term + ' calc(100% - 6px))';
+      return { x: s.x, y: s.y, w: s.w, h: s.h, top, south: on ? '#0d1626' : '#0a1220', east: on ? '#0a1220' : '#08101c', op: boardOp };
+    });
+    g.main.lines.forEach(l => { const on = D >= l.d0 + l.len, v = { x: l.end[0] - 6, y: l.end[1] - 58, w: 26, h: 116, fill: on ? '#1a2a47' : '#121d33', stroke: on ? '#58abf6' : '#24324d' }; g.tileIdx(v.x, v.y, v.x + v.w, v.y + v.h).forEach(ti => tiles[ti].pads.push(v)); });
+    const chipOn = D >= g.chipAt;
+    const chip = { top: chipOn ? '#191c3a' : '#111a2e', rim: chipOn ? '#a497cc' : '#22304a', south: '#0c1424', east: '#0a111f', dot: chipOn ? '#58abf6' : '#1d2b47', ink: chipOn ? '#f3f1ec' : '#1f2d47', halo: chipOn ? '0 0 ' + (6 + 16 * done).toFixed(1) + 'px rgba(88,171,246,' + (0.3 + 0.35 * done).toFixed(2) + ')' : 'none', sub: chipOn ? '#a497cc' : '#1b2842' };
+    const pSplit = (0.02 + (g.main.end.dist + 40) / DT * 0.6) * PC, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
+    const rp = (p) => PW + p * (1 - PW); // board-story P -> raw hero fraction
+    const K0 = [
+      [0.00, 400, CY, 2.2, 56, 0],
+      [pSplit, 600, CY, 2.0, 56, 0],
+      [pSplit + 0.2 * PC, 1200, CY + 140, 0.70, 55, 0],
+      ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
+      ...CAM_LANDINGS[CAM_LANDING](cp, PQ0, CX, CCY),
+      [0.70, 2480, CY, 1.4, 58, 36],
+      [0.80, 2760, CY, 1.1, 76, 68],
+      [0.972, 2800, CY, 0.8, 90, 90],
+      [1.00, 2800, CY, 0.8, 90, 90]
+    ];
+    // Power phase (PR 0..PW): open on the brick, cable and plug, then follow the charge to the port; K0[0] is where the board story used to start.
+    const pm = window.innerWidth < 720 ? 1.5 : 1; // phones: fit is width-bound, so the cable scene needs more zoom to read
+    const K = [[0, g.F0[0], g.F0[1], 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 80, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY - 60, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
+    const cam = (j) => {
+      let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
+      const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
+      const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
+      const m1 = i > 0 ? (k2[j] - k0[j]) / (k2[0] - k0[0]) * h : 0;
+      const m2 = i + 2 < K.length ? (k3[j] - k1[j]) / (k3[0] - k1[0]) * h : 0;
+      const t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
+    };
+    const rx = Math.max(0, Math.min(90, cam(4))), rz = Math.max(0, Math.min(90, cam(5)));
+    // Focus follows the charge from the brick to the split, so the camera never parks: on the cable a straight glide from the scene centre (F0) to the opening framing, pulled toward the charge mid-way; on the board the head plus a lead that shrinks to meet the pSplit keyframe (600, CY).
+    let fx = cam(1), fy = cam(2);
+    if (P < pSplit) {
+      const headX = 170 + Math.min(450, Math.max(D, g.d0s)), lead = 230 - 250 * Math.min(1, P / pSplit), F1 = [170 + Math.max(-g.L0, g.d0s) + 230, CY];
+      if (PR < PW) {
+        const tq = Ltot ? cabS / Ltot : 1, hp = cabS <= g.Lc ? pointAt(g.core, cabS) : [-228 + (cabS - g.Lc) / g.HK, CY - 60], w = 1.8 * tq * (1 - tq);
+        fx = g.F0[0] + (F1[0] - g.F0[0]) * tq; fy = g.F0[1] + (F1[1] - g.F0[1]) * tq;
+        fx += w * (hp[0] - fx); fy += w * (hp[1] - fy);
+      } else { fx = headX + lead; fy = CY; }
+    }
+    const camT = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) translate(' + (BW / 2 - fx).toFixed(1) + 'px,' + (BH / 2 - fy).toFixed(1) + 'px)';
+    const S = this.state.fit * Math.max(0.5, cam(3));
+    const lift = uo * ((window.innerHeight || 800) * 0.17 + g0.anchorX * S);
+    const fitT = 'translate(0,' + (-lift).toFixed(1) + 'px) scale(' + S.toFixed(4) + ')';
+    const E = React.createElement, gq = g0;
+    const n = Math.round(window.innerWidth * window.innerHeight * 55 / (520 * 320));
+    if (!this.stars || this.starsN !== n) {
+      this.starsN = n;
+      this.stars = E('svg', { className: 'sky', width: '112%', height: '112%', style: { position: 'absolute', left: '-6%', top: '-6%', pointerEvents: 'none' } }, Array.from({ length: n }, (_, i) => {
+        const r = 0.5 + hash(i + 7) * 1.1, twk = hash(i + 3) > 0.75;
+        return E('circle', { key: i, className: twk ? 'st' : undefined, cx: (hash(i) * 100) + '%', cy: (Math.pow(hash(i + 99), 1.15) * 100) + '%', r, fill: hash(i + 13) > 0.8 ? '#c9bfe8' : '#dbe9ff', opacity: twk ? undefined : 0.55 + hash(i + 11) * 0.4, style: twk ? { animationDuration: (2 + hash(i + 5) * 3).toFixed(2) + 's', animationDelay: (-hash(i + 17) * 5).toFixed(2) + 's' } : undefined });
+      }));
+    }
+    const stars = this.stars;
+    const z = { x: 0, y: 0, w: 0, h: 0 }, f = hand || [z, z, z], fl = {};
+    f.forEach((b, i) => { fl['f' + i + 'x'] = b.x; fl['f' + i + 'y'] = b.y; fl['f' + i + 'w'] = b.w; fl['f' + i + 'h'] = b.h; fl['f' + i + 'r'] = b.w / 2; fl['f' + i + 'cx'] = b.x + b.w / 2; fl['f' + i + 'ty'] = b.y + b.w / 2; fl['f' + i + 'by'] = b.y + b.h - b.w / 2; });
+    fl.padR = f[0].w * 1.1 * g0.padK; fl.dotR = Math.max(2, f[0].w * 0.3); fl.dotOp = g0.dotOp;
+    // Pinwheel: bars -> logo traces, rotating 1.5 turns around the bars' centre, then the triangle pops and the wordmark fades in.
+    const q2 = this.state.q2, on = !!hand && q2 > 0, km = seg(0, 0.55, q2), ks = backOut(lin(0.55, 0.72, q2)), ang = (1 - km) * Math.PI * 2;
+    const bars = f.slice().sort((a, b) => a.x - b.x), h0 = bars[0].h || 1, cx0 = (bars[0].x + bars[2].x + bars[2].w) / 2, cy0 = bars[0].y + h0 / 2, sc = h0 / 400;
+    const rot = p => { const s = Math.sin(ang), c = Math.cos(ang), dx = p[0] - cx0, dy = p[1] - cy0; return [cx0 + dx * c - dy * s, cy0 + dx * s + dy * c]; };
+    const L = { o2: 1, barsOp: on ? 0 : 1, logoOp: on ? 1 : 0, lw: on ? bars[0].w + (21 * sc - bars[0].w) * km : 0, lpr: on ? fl.padR + (22.5 * sc - fl.padR) * km : 0, dTri: '', triOp: ks > 0 ? 1 : 0, triT: 'translate(' + cx0 + ' ' + cy0 + ') scale(' + ks + ') translate(' + (-cx0) + ' ' + (-cy0) + ')', wordOp: seg(0.3, 0.8, q2), txS: h0 * 0.19, txY: cy0 + h0 * 0.07, txL: cx0 - 215 * sc, txR: cx0 + 215 * sc };
+    for (let i = 0; i < 3; i++) {
+      const b = bars[i], bx = b.x + b.w / 2, T = TRC[TRO[i]], pts = [];
+      if (on) for (let j = 0; j < NP; j++) { const u = j / (NP - 1), ax = bx, ay = b.y + b.w / 2 + (b.h - b.w) * u, tx = cx0 + T[j][0] * sc, ty = cy0 + T[j][1] * sc; pts.push(rot([ax + (tx - ax) * km, ay + (ty - ay) * km])); }
+      L['d' + i] = on ? toD(pts) : ''; const pa = pts[0] || [0, 0], pb = pts[NP - 1] || [0, 0];
+      L['p' + i + 'ax'] = pa[0]; L['p' + i + 'ay'] = pa[1]; L['p' + i + 'bx'] = pb[0]; L['p' + i + 'by'] = pb[1];
+    }
+    if (on) L.dTri = toD(TRI.map(p => [cx0 + p[0] * sc, cy0 + p[1] * sc]));
+    // Phase 8: the logo unlocks by "iris-opening" onto info box 0 and settling into three small L-brackets (TL, BL, BR); for every later box the brackets flow along a route onto the next box ("current flows"). Boxes are measured in viewport coords; sh removes the flat group's translate.
+    const boxes = this.state.bx || [], vh = window.innerHeight || 1;
+    if (on && q2 >= 1 && boxes[0]) {
+      const sh = g0.flatK * vh * 0.08, b0 = boxes[0], r0 = b0.y / vh, k1 = seg(1, 0.6, r0), k2 = seg(0.78, 0.5, r0);
+      if (k1 > 0) {
+        // Bracket catalogue (templates/landing/Bracket Layouts.html): [corner, hLen, vLen]; legs joined by a 45° chamfer. Order per box from CLAUDE.md.
+        const LEN = { L: 92, S: 22, E: 50 }, LAY = { 1: [['TL','L','S'],['BL','E','E'],['BR','L','S']], 4: [['TL','E','E'],['TR','L','S'],['BL','L','S']], 5: [['TR','L','S'],['BL','S','L'],['BR','E','E']], 3: [['TL','L','S'],['TR','S','L'],['BR','L','S']], 2: [['TL','S','L'],['BL','L','S'],['BR','S','L']], 10: [['TR','L','S'],['BR','L','S'],['BL','S','L']], 6: [['TL','S','L'],['TR','E','E'],['BL','L','S']], 7: [['TL','L','S'],['BR','S','L'],['TR','S','L']], 8: [['TR','S','L'],['BL','L','S'],['TL','E','E']], 9: [['TL','L','S'],['BL','L','S'],['TR','S','L']], 11: [['TL','S','L'],['BR','L','S'],['BL','E','E']], 12: [['TL','E','E'],['TR','E','E'],['BR','S','L']], 17: [['TR','E','E'],['BL','E','E'],['BR','S','L']], 18: [['TL','S','L'],['TR','S','L'],['BL','E','E']], 19: [['TR','L','S'],['BL','L','S'],['BR','S','L']], 20: [['TL','E','E'],['BL','S','L'],['TR','L','S']], 21: [['TR','E','E'],['BR','L','S'],['TL','S','L']], 14: [['TL','L','S'],['BR','L','S']], 15: [['TR','S','L'],['BL','S','L']] }, ORDER = [1, 4, 5, 3, 2, 10, 7, 9, 11, 6, 8, 12, 17, 18, 19, 20, 21];
+        if (!this.LAYS) { const CP = { TL: [0, 0], TR: [1, 0], BL: [0, 1], BR: [1, 1] }, PERM = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]; let prev = LAY[ORDER[0]]; this.LAYS = [prev]; for (let n = 1; n < ORDER.length; n++) { const Ln = LAY[ORDER[n]]; let best = Ln, bd = 1e9; for (const pm of PERM) { const cand = pm.map(k => Ln[k]), d = cand.reduce((acc, c, i) => acc + Math.abs(CP[c[0]][0] - CP[prev[i][0]][0]) + Math.abs(CP[c[0]][1] - CP[prev[i][0]][1]), 0); if (d < bd) { bd = d; best = cand; } } this.LAYS.push(best); prev = best; } }
+        const TOPLAY = [['TL','S','L'],['TR','S','L'],['TL','S','L']];
+        const BRK = (b, bi, i) => { const lay = b.top ? TOPLAY : this.LAYS[bi % this.LAYS.length], [cn, hl, vl] = lay[i % lay.length], O = 20, CHm = 14, GAP = 48; let h = LEN[hl], v = LEN[vl]; lay.forEach(([c2, h2, v2], k) => { if (k === i) return; if (c2[1] === cn[1] && c2[0] !== cn[0]) { const room = b.h + 2 * O - 2 * CHm - GAP, sum = v + LEN[v2]; if (sum > room) v *= Math.max(0, room) / sum; } if (c2[0] === cn[0] && c2[1] !== cn[1]) { const room = b.w + 2 * O - 2 * CHm - GAP, sum = h + LEN[h2]; if (sum > room) h *= Math.max(0, room) / sum; } }); const x = b.x, y = b.y - sh, sx = cn[1] === 'L' ? 1 : -1, sy = cn[0] === 'T' ? 1 : -1, cx = cn[1] === 'L' ? x - O : x + b.w + O, cy = cn[0] === 'T' ? y - O : y + b.h + O; return [[cx + sx * (CHm + h), cy], [cx + sx * CHm, cy], [cx, cy + sy * CHm], [cx, cy + sy * (CHm + v)]]; };
+        const Lpts = (P) => { const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const tot = C[C.length - 1]; return Array.from({ length: NP }, (_, j) => { const d = tot * j / (NP - 1); let k = 0; while (k < C.length - 2 && C[k + 1] < d) k++; const u = clamp((d - C[k]) / ((C[k + 1] - C[k]) || 1)); return [P[k][0] + (P[k + 1][0] - P[k][0]) * u, P[k][1] + (P[k + 1][1] - P[k][1]) * u]; }); };
+        const cum = P => { const C = [0]; for (let i = 1; i < P.length; i++) C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return C; };
+        const win = (P, C, s0, s1) => { const out = []; let j = 0; for (let k = 0; k < NP; k++) { const d = s0 + (s1 - s0) * k / (NP - 1); while (j < C.length - 2 && C[j + 1] < d) j++; const u = clamp((d - C[j]) / ((C[j + 1] - C[j]) || 1)); out.push([P[j][0] + (P[j + 1][0] - P[j][0]) * u, P[j][1] + (P[j + 1][1] - P[j][1]) * u]); } return out; };
+        let cur = [0, 1, 2].map(i => Lpts(BRK(b0, 0, i)));
+        for (let j = 1; j < boxes.length; j++) { const bj = boxes[j], pj = boxes[j - 1]; if (!bj) break; const kf = ease(this.flow[j] === undefined ? ((this.flowTarget && this.flowTarget[j]) || 0) : this.flow[j]); if (kf <= 0) break; const nxt = [0, 1, 2].map(i => Lpts(BRK(bj, j, i))); if (kf >= 1) { cur = nxt; continue; } cur = cur.map((S, i) => { const P = S.concat(nxt[i]), C = cum(P), LS = C[NP - 1], LT = C[C.length - 1] - C[NP], s0 = C[NP] * kf; return win(P, C, s0, s0 + LS + (LT - LS) * kf); }); }
+        const s = sc * (1 + 0.75 * k1), ox = cx0 + (b0.x + b0.w / 2 - cx0) * k1, oy = cy0 + (b0.y - sh + b0.h / 2 - cy0) * k1;
+        for (let i = 0; i < 3; i++) { const T = TRC[TRO[i]], lp = T.map(p => [ox + p[0] * s, oy + p[1] * s]), pts = lp.map((p, j) => [p[0] + (cur[i][j][0] - p[0]) * k2, p[1] + (cur[i][j][1] - p[1]) * k2]); L['d' + i] = toD(pts); L['p' + i + 'ax'] = pts[0][0]; L['p' + i + 'ay'] = pts[0][1]; L['p' + i + 'bx'] = pts[NP - 1][0]; L['p' + i + 'by'] = pts[NP - 1][1]; }
+        const jt = boxes.findIndex(b => b && b.top); if (jt > 0) { const fi = j => ease(this.flow[j] === undefined ? ((this.flowTarget && this.flowTarget[j]) || 0) : this.flow[j]); L.o2 = 1 - fi(jt) * (1 - fi(jt + 1)); }
+        L.lw = 21 * s + (5 - 21 * s) * k2; L.lpr = 22.5 * s + (6 - 22.5 * s) * k2;
+        L.dTri = toD(TRI.map(p => [ox + p[0] * s, oy + p[1] * s])); L.triOp = ks > 0 ? 1 - lin(0, 0.6, k1) : 0; L.triT = '';
+        L.wordOp *= 1 - lin(0, 0.4, k1);
+      }
+    }
+    Object.assign(fl, L);
+    return { ...this.pageVals(), stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
+      tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
+      fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
+      hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',
+      neckX: g0.neckX, neckW: g0.neckW, neckH: g0.neckH, neckY0: g0.neckY0, neckY1: g0.neckY1, neckY2: g0.neckY2, pulseX: g0.pulseX, pulseOp: g0.pulseOp,
+      flatDisp: hand ? 'block' : 'none', flatT: 'translate(0 ' + (g0.flatK * window.innerHeight * 0.08) + ')', ...fl };
+  }
+}
+</script>
+</body>
+</html>
