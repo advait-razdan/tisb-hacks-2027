@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor TISB Hacks 2027</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/tokens.css">
+<link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/components.css">
+<script src="https://cdn.jsdelivr.net/npm/animejs@4/dist/bundles/anime.umd.min.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Sponsors" description="TISB Hacks 2027 — sponsorship prospectus: why, where your brand appears, tiers, line items, where the money goes, interest form" -->
+<helmet><style>
+html,body{margin:0;background:var(--bg)}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,24px)}}
+.st{animation:tw 3s ease-in-out infinite alternate}
+.sky{animation:drift 90s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.st,.sky{animation:none}}
+.sp-stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sp-nav{position:sticky;top:0;z-index:10}
+.pg-wrap{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-5)}
+.pg-sec{position:relative;z-index:1;padding:96px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+.pg-head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.pg-head h2{margin:0}
+.pg-muted{color:var(--ink-muted);margin:0;max-width:var(--measure)}
+.pg-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px}
+/* Reveals: hidden until the observer fires, then anime.js (or the fallback) sets the final state inline. Reduced motion shows everything at once. */
+.rv{opacity:0}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1}}
+/* Hero */
+.sp-hero{padding:72px 0 96px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
+.sp-hero__copy{display:flex;flex-direction:column;gap:24px}
+.sp-hero__copy h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06}
+.sp-hero__copy h1 em{font-style:italic;color:var(--sky-text)}
+.sp-hero__ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sp-pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid var(--line-strong);border-radius:999px;font-family:var(--font-ui);font-size:13px;line-height:18px;font-weight:600;color:var(--ink);width:max-content}
+.sp-pill .th-notice__dot{background:var(--sky);box-shadow:0 0 10px #58abf6b3}
+.sp-pill--few .th-notice__dot{background:var(--warning);box-shadow:none}
+.sp-pill small{font-weight:400;color:var(--ink-muted)}
+/* Terminal: one card, mono, lines revealed one by one (never typed). */
+.sp-term{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 30px 80px -40px #6350a180}
+.sp-term__bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sp-term__bar i{width:10px;height:10px;border-radius:50%;background:var(--line-strong);display:block}
+.sp-term__bar span{margin-left:auto;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-muted)}
+.sp-term__body{padding:20px 20px 24px;font-family:var(--font-mono);font-size:14px;line-height:26px;color:var(--ink);display:flex;flex-direction:column;min-height:196px}
+.sp-term__body .c{color:var(--accent)}
+.sp-term__body .ok{color:var(--sky-text)}
+.sp-term__body b{font-weight:600;color:var(--paper)}
+.sp-term__cur{display:inline-block;width:8px;height:16px;background:var(--ink-muted);vertical-align:-2px;margin-left:2px}
+/* 2026 in numbers: four figures on hairlines */
+.sp-nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sp-num{padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);padding-left:24px}
+.sp-num:first-child{border-left:0;padding-left:0}
+.sp-num__v{font-family:var(--font-subhead);font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;text-shadow:0 0 36px #a497cc4d}
+.sp-num__v small{font-size:.55em;color:var(--ink-muted);text-shadow:none;margin-right:2px}
+.sp-num__l{font-family:var(--font-ui);font-size:14px;line-height:20px;color:var(--ink-muted)}
+/* Photo marquee (as on the landing page) */
+.pg-mq{padding:48px 0 32px;border-bottom:0}
+.pg-mq__win{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pg-mq__track{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.pg-mq__win:hover .pg-mq__track{animation-play-state:paused}
+.pg-mq__img{height:240px;width:auto;object-fit:cover;border-radius:var(--radius-md);flex:none;display:block;background:var(--surface)}
+@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
+@media (prefers-reduced-motion: reduce){.pg-mq__track{animation:none}.pg-mq__win{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+/* Why: four numbered statements on hairlines */
+.sp-why{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sp-why li{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.1fr);gap:24px 32px;align-items:baseline;padding:32px 0;border-bottom:1px solid var(--line)}
+.sp-why__n{font-family:var(--font-subhead);font-size:40px;line-height:1;font-weight:700;color:var(--accent)}
+.sp-why h3{margin:0;font-family:var(--font-display);font-size:clamp(22px,2.6vw,32px);line-height:1.2;font-weight:600;color:var(--ink)}
+.sp-why p{margin:0;color:var(--ink-muted);font-size:16px;line-height:26px;max-width:52ch}
+/* Your brand on our stage: the input, then six mockups. */
+.sp-brand{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;margin-bottom:32px}
+.sp-brand .th-field{flex:1 1 280px;max-width:420px}
+.sp-file{display:flex;flex-direction:column;gap:8px}
+.sp-file input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sp-mocks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sp-mock{display:flex;flex-direction:column;gap:12px}
+.sp-mock__fr{position:relative;aspect-ratio:16/10;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sp-mock b{font-family:var(--font-subhead);font-size:17px;line-height:24px;font-weight:600;color:var(--ink)}
+.sp-mock small{display:block;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.sp-brandname{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.sp-logoimg{display:block;background:center/contain no-repeat;flex:none}
+/* a) stage: the 2026 photo, a panel over the projector screen */
+.sp-stage{position:absolute;inset:0;background:url(assets/photos/finals-2026-01.jpg) center/cover no-repeat}
+.sp-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b152600 60%,#0b152699 100%)}
+.sp-screen{position:absolute;left:38.4%;top:29%;width:27.4%;height:33%;background:#0b1526;color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:2% 3%;box-sizing:border-box;text-align:center;box-shadow:0 0 24px #58abf640;overflow:hidden}
+.sp-screen .e{font-family:var(--font-mono);font-size:clamp(5px,.55vw,7px);letter-spacing:.04em;color:var(--sky-text);white-space:nowrap;line-height:1.3}
+.sp-screen .sp-brandname{font-size:clamp(9px,1.25vw,15px);color:var(--paper)}
+.sp-screen .sp-logoimg{width:80%;height:34%}
+/* b) entrance banner */
+.sp-banner{position:absolute;left:8%;right:8%;top:18%;height:52%;background:linear-gradient(135deg,#0b1526 0%,#132038 100%);border:1px solid var(--line-strong);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:0 6%;box-shadow:0 20px 40px -20px #000}
+.sp-banner::before,.sp-banner::after{content:"";position:absolute;top:-8px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:1px solid var(--line-strong)}
+.sp-banner::before{left:12px}.sp-banner::after{right:12px}
+.sp-banner__t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sp-banner__t .e{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--lilac)}
+.sp-banner__t .h{font-family:var(--font-display);font-size:clamp(13px,1.3vw,17px);line-height:1.15;font-weight:700;color:var(--paper)}
+.sp-banner__t .sp-brandname{font-size:clamp(12px,1.1vw,15px);color:var(--sky-text)}
+.sp-banner__t .sp-logoimg{height:28px;width:140px;max-width:100%;background-position:left center}
+.sp-banner__logo{width:44px;height:44px;flex:none}
+.sp-pole{position:absolute;left:8%;right:8%;top:16%;height:2px;background:var(--line-strong)}
+/* c) lanyard and badge */
+.sp-lan{position:absolute;left:50%;top:0;width:22%;height:40%;transform:translateX(-50%);background:var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
+.sp-lan span{writing-mode:vertical-rl;font-family:var(--font-ui);font-size:8px;letter-spacing:.14em;color:#f3f1ec;white-space:nowrap;font-weight:600;opacity:.9}
+.sp-badge{position:absolute;left:50%;top:37%;width:44%;height:60%;transform:translateX(-50%);background:var(--paper);color:var(--navy);border-radius:6px;padding:5% 6%;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;overflow:hidden;box-shadow:0 14px 30px -14px #000}
+.sp-badge::before{content:"";width:16px;height:5px;border-radius:3px;background:var(--navy);opacity:.25;margin:0 auto 4px}
+.sp-badge .e{font-family:var(--font-mono);font-size:7px;letter-spacing:.08em;color:#6350a1}
+.sp-badge .n{font-family:var(--font-subhead);font-size:clamp(11px,1.1vw,14px);line-height:1.1;font-weight:700}
+.sp-badge .t{font-size:8px;line-height:1.4;color:#3b4660;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-badge__foot{margin-top:auto;padding-top:4px;border-top:1px solid #0b152626;display:flex;align-items:center;gap:4px;min-width:0}
+.sp-badge__foot .sp-brandname{font-size:9px;color:var(--navy)}
+.sp-badge__foot .e{font-size:6px}
+.sp-badge__foot .sp-logoimg{height:14px;width:60%;background-position:left center}
+/* d) T-shirt */
+.sp-tee{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sp-tee svg{height:88%;width:auto;overflow:visible}
+.sp-tee__chest{position:absolute;left:50%;top:33%;transform:translateX(-50%);width:34%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.sp-tee__chest .h{font-family:var(--font-display);font-size:clamp(9px,.9vw,12px);font-weight:700;color:var(--paper);letter-spacing:.02em}
+.sp-tee__chest .e{font-family:var(--font-mono);font-size:6px;letter-spacing:.1em;color:var(--lilac)}
+.sp-tee__chest .sp-brandname{font-size:clamp(9px,.95vw,12px);color:var(--sky-text)}
+.sp-tee__chest .sp-logoimg{height:22px;width:90px}
+/* e) the website's sponsor strip */
+.sp-site{position:absolute;inset:0;padding:10% 8%;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#0b1526,#101b30)}
+.sp-site__nav{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:10px;font-weight:700;color:var(--paper)}
+.sp-site__nav i{margin-left:auto;width:36px;height:12px;border-radius:999px;background:var(--primary);display:block}
+.sp-site__nav img{width:14px;height:14px}
+.sp-site__e{font-family:var(--font-mono);font-size:7px;letter-spacing:.1em;color:var(--lilac)}
+.sp-site__h{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--paper);margin:-8px 0 0}
+.sp-site__row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:auto}
+.sp-site__row span{font-family:var(--font-ui);font-size:8px;font-weight:600;color:var(--ink-muted);letter-spacing:.02em}
+.sp-site__row .sp-brandname{font-size:11px;color:var(--sky-text)}
+.sp-site__row .sp-logoimg{height:18px;width:70px;background-position:left center}
+/* f) certificate */
+.sp-cert{position:absolute;left:12%;right:12%;top:10%;bottom:10%;background:var(--paper);color:var(--navy);border:1px solid #d8d2e3;padding:5% 7%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;box-shadow:0 20px 40px -24px #000}
+.sp-cert::before{content:"";position:absolute;inset:5px;border:1px solid #6350a166;pointer-events:none}
+.sp-cert .e{font-family:var(--font-mono);font-size:6.5px;letter-spacing:.12em;color:#6350a1}
+.sp-cert .h{font-family:var(--font-display);font-size:clamp(9px,1vw,13px);font-weight:700;line-height:1.1}
+.sp-cert .sp-brandname{font-size:clamp(11px,1.2vw,15px);color:var(--navy);margin-top:2px}
+.sp-cert .sp-logoimg{height:22px;width:100px;margin-top:2px}
+.sp-cert .t{font-size:7px;color:#3b4660;margin-top:auto}
+.sp-cert img.seal{width:22px;height:22px;position:absolute;right:8%;bottom:9%}
+.sp-mocknote{margin:24px 0 0;font-size:14px;line-height:20px;color:var(--ink-muted)}
+/* When, three phases on one rule (the landing page's stepper) */
+.pg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.pg-steps li{position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px}
+.pg-steps li::before{content:"";position:absolute;left:0;right:-40px;top:0;height:1px;background:var(--line)}
+.pg-steps li:last-child::before{right:0}
+.pg-steps li::after{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--sky);box-shadow:0 0 14px #58abf6b3}
+.pg-steps h3{margin:4px 0 0;font-family:var(--font-subhead);font-size:22px;line-height:28px;font-weight:600;color:var(--ink)}
+.pg-steps ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pg-steps ul li{padding:0 0 0 18px;position:relative;color:var(--ink-muted);font-size:15px;line-height:24px}
+.pg-steps ul li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);right:auto;height:6px}
+.pg-steps ul li::after{display:none}
+/* Tiers: three plinths, Platinum in the middle with the primary border and the house glow on its price. */
+.sp-tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.sp-tier{display:flex;flex-direction:column;gap:14px;padding:28px 24px;border:1px solid var(--line);border-radius:var(--radius-md);background:linear-gradient(180deg,var(--surface) 0%,transparent 100%);transition:border-color 150ms ease}
+.sp-tier:hover{border-color:var(--line-strong)}
+.sp-tier--platinum{order:2;border-color:var(--primary);box-shadow:0 -24px 80px -40px #6350a1b3}
+.sp-tier--platinum:hover{border-color:var(--primary-hover)}
+.sp-tier--gold{order:1}.sp-tier--silver{order:3}
+.sp-tier__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sp-tier__price{font-family:var(--font-subhead);font-size:clamp(40px,4.2vw,56px);line-height:1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.sp-tier--platinum .sp-tier__price{text-shadow:0 0 36px #a497cc66}
+.sp-tier__price small{font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-muted);margin-left:6px}
+.sp-tier__line{margin:0;font-family:var(--font-display);font-size:20px;line-height:1.25;font-weight:600;color:var(--ink)}
+.sp-tier__perks{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;flex:1}
+.sp-tier__perks li{position:relative;padding-left:24px;color:var(--ink-muted);font-size:15px;line-height:22px}
+.sp-tier__perks li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:5px;border-left:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:rotate(-45deg)}
+.sp-tier__slots{display:flex;align-items:center;gap:8px;font-family:var(--font-ui);font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
+.sp-tier__slots .th-notice__dot{background:var(--success)}
+.sp-tier__slots--few .th-notice__dot{background:var(--warning)}
+.sp-tier__slots--none .th-notice__dot{background:var(--line-strong)}
+.sp-tiers__note{margin:32px 0 0;color:var(--ink-muted);font-size:16px;line-height:26px;max-width:var(--measure)}
+.sp-tiers__note b{font-family:var(--font-subhead);color:var(--ink);font-weight:600}
+.sp-cmp{margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sp-cmp summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-family:var(--font-subhead);font-size:19px;line-height:26px;font-weight:600;color:var(--ink)}
+.sp-cmp summary::-webkit-details-marker{display:none}
+.sp-cmp summary::after{content:"+";flex:none;width:24px;text-align:center;font-family:var(--font-mono);color:var(--accent)}
+.sp-cmp[open] summary::after{content:"\2212"}
+.sp-cmp table{width:100%;border-collapse:collapse;margin:0 0 24px}
+.sp-cmp th,.sp-cmp td{padding:12px 8px;border-top:1px solid var(--line);text-align:center;font-size:14px;line-height:20px;color:var(--ink)}
+.sp-cmp th{font-family:var(--font-subhead);font-weight:600;border-top:0;padding-top:0}
+.sp-cmp td:first-child,.sp-cmp th:first-child{text-align:left;padding-left:0;color:var(--ink-muted)}
+.sp-cmp td.y{color:var(--sky-text);font-family:var(--font-subhead);font-weight:600}
+.sp-cmp td.n{color:var(--line-strong)}
+/* Line items: hairline rows with the amount in Chakra Petch */
+.sp-items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sp-items li{display:grid;grid-template-columns:minmax(0,1.2fr) 150px minmax(0,1.6fr) auto;gap:16px 24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.sp-items b{font-family:var(--font-subhead);font-size:19px;line-height:26px;font-weight:600;color:var(--ink)}
+.sp-items .amt{font-family:var(--font-subhead);font-size:24px;line-height:1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-items .amt small{font-family:var(--font-sans);font-size:13px;font-weight:400;color:var(--ink-muted)}
+.sp-items p{margin:0;color:var(--ink-muted);font-size:15px;line-height:22px}
+/* Where the money goes: one stacked bar, segments grow once on reveal */
+.sp-bar{display:flex;height:72px;gap:3px;margin-top:8px}
+.sp-bar__s{height:100%;border-radius:4px;box-sizing:border-box;display:flex;align-items:flex-end;padding:8px 10px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;overflow:hidden;white-space:nowrap;min-width:0}
+.sp-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-top:20px}
+.sp-key div{display:grid;grid-template-columns:12px 1fr;gap:10px;align-items:baseline;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.sp-key i{width:12px;height:12px;border-radius:3px;display:block;transform:translateY(1px)}
+.sp-key b{font-family:var(--font-subhead);color:var(--ink);font-weight:600;display:block}
+.sp-money__h{margin:0 0 8px;font-family:var(--font-display);font-size:clamp(24px,3vw,40px);line-height:1.15;font-weight:600;color:var(--ink);max-width:24ch}
+.sp-money__h em{font-style:normal;color:var(--sky-text)}
+/* FAQ */
+.pg-faq{border-top:1px solid var(--line)}
+.pg-faq:last-child{border-bottom:1px solid var(--line)}
+.pg-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-family:var(--font-subhead);font-size:19px;line-height:26px;font-weight:600;color:var(--ink)}
+.pg-faq summary::-webkit-details-marker{display:none}
+.pg-faq summary::after{content:"+";flex:none;width:24px;text-align:center;font-family:var(--font-mono);color:var(--accent);font-weight:400}
+.pg-faq[open] summary::after{content:"\2212"}
+.pg-faq p{margin:0 0 20px;max-width:var(--measure);color:var(--ink-muted);font-size:16px;line-height:26px}
+/* Interest: the band, form on the right */
+.pg-band{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+.pg-form{display:flex;flex-direction:column;gap:20px}
+.pg-form .th-btn[disabled]{opacity:.6;cursor:default}
+.sp-contact{display:flex;flex-direction:column;gap:4px;padding-top:24px;border-top:1px solid var(--line)}
+.sp-contact b{font-family:var(--font-subhead);font-size:18px;line-height:24px;font-weight:600;color:var(--ink)}
+.sp-contact span{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.sp-contact a{color:var(--sky-text);font-family:var(--font-subhead);font-size:17px;line-height:24px;text-decoration:none;margin-top:6px}
+.sp-contact a:hover{text-decoration:underline}
+.sp-deadline{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:20px;color:var(--ink-muted);margin-top:8px}
+.sp-deadline b{color:var(--ink);font-family:var(--font-subhead);font-weight:600}
+.pg-foot{position:relative;z-index:1;padding:48px 0 64px}
+.pg-foot small{display:block;color:var(--ink-muted);font-size:14px;line-height:22px}
+.pg-foot a{color:var(--ink-muted);text-decoration:none;font-size:14px}
+.pg-foot a:hover{color:var(--ink)}
+.sp-printonly{display:none}
+@media (max-width:1000px){.sp-mocks{grid-template-columns:repeat(2,1fr)}.sp-tiers{grid-template-columns:1fr;max-width:520px}.sp-tier--platinum{order:1}.sp-tier--gold{order:2}.sp-why li{grid-template-columns:64px minmax(0,1fr)}.sp-why p{grid-column:2}}
+@media (max-width:720px){.sp-nav{padding:0 12px;gap:12px}.sp-nav .th-btn{padding:0 12px}.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.sp-hero{grid-template-columns:1fr;gap:40px;padding:48px 0 64px}.sp-hero__copy h1{max-width:none}.sp-nums{grid-template-columns:1fr 1fr}.sp-num{border-left:0;padding-left:0;padding:20px 0}.sp-num:nth-child(-n+2){border-bottom:1px solid var(--line)}.sp-mocks{grid-template-columns:1fr}.pg-steps{grid-template-columns:1fr;gap:32px}.pg-steps li::before{right:0}.sp-why li{grid-template-columns:48px minmax(0,1fr);gap:12px 16px;padding:24px 0}.sp-why__n{font-size:28px}.sp-items li{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.sp-items p{grid-column:1 / -1}.sp-items .th-btn{grid-column:1 / -1;justify-self:start}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.sp-bar{height:56px}.sp-bar__s{padding:6px}.sp-cmp th,.sp-cmp td{padding:10px 4px;font-size:13px}}
+/* Print: the light theme (set on <html> by beforeprint), two pages, no nav, no form, no marquee. */
+@media print{
+  @page{margin:14mm}
+  html{scroll-behavior:auto}body{background:#fff}
+  .sp-stars,.sp-nav,.pg-mq,.sp-brand,.sp-cmp,.sp-interest .pg-form,.sp-interest .th-btn,.sp-items .th-btn,.sp-tier .th-btn,.sp-hero__ctas,.sp-noprint{display:none !important}
+  .sp-printonly{display:block}
+  .rv{opacity:1 !important;transform:none !important}
+  .pg-sec{padding:28px 0;border-bottom:1px solid #ddd8e8;break-inside:avoid}
+  .sp-hero{padding:0 0 24px;grid-template-columns:1fr 1fr;gap:32px}
+  .sp-tier,.sp-tier--platinum{box-shadow:none}
+  #tiers{break-before:page}
+  .sp-mocks{grid-template-columns:repeat(3,1fr);gap:12px}
+  .pg-band{padding:24px;grid-template-columns:1fr;border-color:#ddd8e8}
+  a{color:inherit}
+}
+</style></helmet>
+<div class="sp-stars" aria-hidden="true">{{ stars }}</div>
+<header class="th-nav sp-nav">
+<a class="th-nav__brand" href="Main.dc.html"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
+<ul class="th-nav__links">
+<li><a class="th-nav__link" href="#why">Why sponsor</a></li>
+<li><a class="th-nav__link" href="#stage">Your brand</a></li>
+<li><a class="th-nav__link" href="#tiers">Tiers</a></li>
+<li><a class="th-nav__link" href="#money">Where it goes</a></li>
+<li><a class="th-nav__link" href="#faq">FAQ</a></li>
+</ul>
+<a class="th-btn th-btn--primary th-btn--sm" href="#interest">I'm interested</a>
+</header>
+<main>
+
+<section class="pg-sec" id="top" data-screen-label="Hero" style="padding:0">
+<div class="pg-wrap sp-hero">
+<div class="sp-hero__copy">
+<p class="th-eyebrow hv" style="margin:0">sponsorship prospectus · tisb hacks 2027 · finals 30 jan 2027</p>
+<h1 class="display-xl hv">Build the future with <em>Bangalore's</em> next builders.</h1>
+<p class="body-lg pg-muted hv">TISB Hacks is an inter-school hackathon run by students at The International School Bangalore. In January 2027, teams from grades 6 to 12 across the city spend a week building working prototypes, then demo them live on our campus. We're inviting {{ slotsTotal }} companies to power it.</p>
+<div class="sp-hero__ctas hv"><a class="th-btn th-btn--primary" href="#interest">I'm interested</a><a class="th-btn th-btn--secondary" href="#tiers">See the tiers</a></div>
+<p class="sp-pill hv {{ pillCls }}" style="margin:0"><span class="th-notice__dot"></span>{{ pillText }} <small>· confirm by {{ confirmBy }}</small></p>
+</div>
+<div class="sp-term hv" aria-label="A terminal showing what sponsoring sets up">
+<div class="sp-term__bar"><i></i><i></i><i></i><span>tisb-hack · zsh</span></div>
+<div class="sp-term__body">
+<span class="tl"><span class="c">$</span> tisb-hack init --sponsor <b>"{{ brandSlug }}"</b></span>
+<sc-for list="{{ termLines }}" as="l"><span class="tl"><span class="ok">✓</span> {{ l }}</span></sc-for>
+<span class="tl"><span class="c">$</span><span class="sp-term__cur" aria-hidden="true"></span></span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pg-sec" id="proof" data-screen-label="2026 in numbers">
+<div class="pg-wrap">
+<div class="pg-head rv"><p class="th-eyebrow">2026 · the first edition</p><h2 class="heading-1">We did this last year.</h2><p class="body-lg pg-muted">TISB Hacks 2026 ran on 7 Feb 2026 in the TISB auditorium: a week of building, then a day of demos, judging and prizes, with three sponsors behind it.</p></div>
+<div class="sp-nums rv" data-i="1">
+<sc-for list="{{ stats }}" as="s"><div class="sp-num"><span class="sp-num__v" data-count="{{ s.n }}" data-fmt="{{ s.fmt }}"><sc-if value="{{ s.pre }}"><small>{{ s.pre }}</small></sc-if>{{ s.text }}</span><span class="sp-num__l">{{ s.label }}</span></div></sc-for>
+</div>
+</div>
+</section>
+
+<section class="pg-sec pg-mq" aria-label="Photos from the 2026 finals">
+<div class="pg-wrap"><p class="th-eyebrow" style="margin:0 0 20px">finals day · 7 feb 2026 · tisb auditorium</p></div>
+<div class="pg-mq__win"><div class="pg-mq__track" style="animation-duration:{{ mqDur }}">
+<sc-for list="{{ photos }}" as="p"><img class="pg-mq__img" src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy"></sc-for>
+<sc-for list="{{ photos }}" as="p"><img class="pg-mq__img" src="{{ p.src }}" alt="" aria-hidden="true" loading="lazy"></sc-for>
+</div></div>
+</section>
+
+<section class="pg-sec" id="why" data-screen-label="Why sponsor">
+<div class="pg-wrap">
+<div class="pg-head rv"><p class="th-eyebrow">why sponsor</p><h2 class="heading-1">Your brand, where young engineers are made.</h2><p class="body-lg pg-muted">In front of the students who build, and the families and teachers around them.</p></div>
+<ol class="sp-why">
+<sc-for list="{{ why }}" as="w"><li class="rv" data-i="{{ w.i }}"><span class="sp-why__n">{{ w.n }}</span><h3>{{ w.title }}</h3><p>{{ w.body }}</p></li></sc-for>
+</ol>
+</div>
+</section>
+
+<section class="pg-sec" id="stage" data-screen-label="Your brand on our stage">
+<div class="pg-wrap">
+<div class="pg-head rv"><p class="th-eyebrow">see it</p><h2 class="heading-1">Your brand on our stage.</h2><p class="body-lg pg-muted">Where sponsors appear at the event. Type your company name to preview it, or drop in a logo.</p></div>
+<div class="sp-brand rv sp-noprint" data-i="1">
+<div class="th-field"><label class="th-field__label" for="f-brand">Your company</label><input class="th-field__input" id="f-brand" value="{{ brand }}" oninput="{{ setBrand }}" placeholder="Your company" autocomplete="organization" maxlength="48"></div>
+<div class="sp-file"><label class="th-btn th-btn--secondary" for="f-logo" style="position:relative">{{ logoLabel }}<input id="f-logo" type="file" accept="image/*" onchange="{{ pickLogo }}"></label></div>
+<sc-if value="{{ hasLogo }}"><button class="th-btn th-btn--ghost" type="button" onclick="{{ clearLogo }}">Remove logo</button></sc-if>
+</div>
+<div class="sp-mocks">
+<div class="sp-mock rv" data-i="2"><div class="sp-mock__fr"><div class="sp-stage" role="img" aria-label="The 2026 opening ceremony with your brand on the stage screen"><div class="sp-screen"><span class="e">tisb hacks 2027</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if><span class="e">presenting partner</span></div></div></div><b>The stage screen</b><small>Every ceremony, every demo, every photo of the day.</small></div>
+<div class="sp-mock rv" data-i="3"><div class="sp-mock__fr"><div class="sp-pole"></div><div class="sp-banner"><div class="sp-banner__t"><span class="e">30 jan 2027 · tisb, bangalore</span><span class="h">Welcome to TISB Hacks 2027</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">Powered by {{ brandShown }}</span></sc-if></div><img class="sp-banner__logo" src="assets/logo.svg" alt=""></div></div><b>The entrance banner</b><small>The first thing every participant and parent sees on arrival.</small></div>
+<div class="sp-mock rv" data-i="4"><div class="sp-mock__fr"><div class="sp-lan"><span>{{ brandUpper }} · TISB HACKS 2027 · {{ brandUpper }}</span></div><div class="sp-badge"><span class="e">participant</span><span class="n">Aarav S.</span><span class="t">Team Null Pointers · Seniors</span><div class="sp-badge__foot"><span class="e">with</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if></div></div></div><b>Lanyards and badges</b><small>Worn all day, in every photo.</small></div>
+<div class="sp-mock rv" data-i="5"><div class="sp-mock__fr"><div class="sp-tee"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M62 18 L84 8 Q100 28 116 8 L138 18 L178 44 L158 72 L142 62 L142 188 L58 188 L58 62 L42 72 L22 44 Z" fill="#132038" stroke="#607090" stroke-width="1.5" stroke-linejoin="round"/><path d="M84 8 Q100 28 116 8" fill="none" stroke="#607090" stroke-width="1.5"/></svg><div class="sp-tee__chest"><img src="assets/logo.svg" alt="" width="26" height="26"><span class="h">TISB HACKS 2027</span><span class="e">powered by</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if></div></div></div><b>The event T-shirt</b><small>Worn on the day and long after it.</small></div>
+<div class="sp-mock rv" data-i="6"><div class="sp-mock__fr"><div class="sp-site"><div class="sp-site__nav"><img src="assets/logo.svg" alt="">TISB Hacks 2027<i></i></div><span class="sp-site__e">sponsors</span><p class="sp-site__h">Sponsors</p><div class="sp-site__row"><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if><span>Sponsor</span><span>Sponsor</span><span>Sponsor</span></div></div></div><b>The website</b><small>On the landing page from the day you confirm, and on every registration page.</small></div>
+<div class="sp-mock rv" data-i="7"><div class="sp-mock__fr"><div class="sp-cert"><span class="e">certificate of partnership</span><span class="h">TISB Hacks 2027</span><span class="e" style="margin-top:4px">presented to</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if><span class="t">The International School Bangalore · 30 Jan 2027</span><img class="seal" src="assets/logo.svg" alt=""></div></div><b>The partnership certificate</b><small>Presented on stage at the closing ceremony, for your office wall.</small></div>
+</div>
+<p class="sp-mocknote">The stage, badge and T-shirt are illustrations; the stage photo is from our 2026 finals. Final placements and sizes are confirmed with each sponsor. Your logo stays in your browser: nothing on this page is uploaded.</p>
+</div>
+</section>
+
+<section class="pg-sec" id="when" data-screen-label="Where you appear, and when">
+<div class="pg-wrap">
+<div class="pg-head rv"><p class="th-eyebrow">before · during · after</p><h2 class="heading-1">Where you appear, and when.</h2><p class="body-lg pg-muted">Sponsorship runs for two months, not one day.</p></div>
+<ol class="pg-steps">
+<sc-for list="{{ phases }}" as="ph"><li class="rv" data-i="{{ ph.i }}"><p class="th-eyebrow" style="margin:0">{{ ph.when }}</p><h3>{{ ph.title }}</h3><ul><sc-for list="{{ ph.items }}" as="it"><li>{{ it }}</li></sc-for></ul></li></sc-for>
+</ol>
+</div>
+</section>
+
+<section class="pg-sec" id="tiers" data-screen-label="Tiers">
+<div class="pg-wrap">
+<div class="pg-head rv"><p class="th-eyebrow">three ways to partner</p><h2 class="heading-1">Pick a tier.</h2><p class="body-lg pg-muted">{{ slotsTotal }} slots in total, allocated in the order sponsors confirm. GST applies on top; The International School Bangalore raises the invoice.</p></div>
+<ol class="sp-tiers">
+<sc-for list="{{ tiers }}" as="t"><li class="sp-tier sp-tier--{{ t.id }} rv" data-i="{{ t.i }}">
+<div class="sp-tier__top"><p class="th-eyebrow" style="margin:0">{{ t.eyebrow }}</p><span class="sp-tier__slots {{ t.slotCls }}"><span class="th-notice__dot"></span>{{ t.slotText }}</span></div>
+<span class="sp-tier__price">{{ t.price }}<small>+ GST</small></span>
+<p class="sp-tier__line">{{ t.line }}</p>
+<ul class="sp-tier__perks"><sc-for list="{{ t.perks }}" as="p"><li>{{ p }}</li></sc-for></ul>
+<div><button class="th-btn {{ t.btnCls }} th-btn--block" type="button" data-tier="{{ t.id }}" onclick="{{ pickTier }}">{{ t.btn }}</button></div>
+</li></sc-for>
+</ol>
+<p class="sp-tiers__note rv">Every tier includes a partnership certificate, a thank-you from the stage and a place on our sponsor wall. Total across all {{ slotsTotal }} slots: <b>{{ total }}</b>.</p>
+<details class="sp-cmp rv"><summary>Compare everything</summary>
+<table>
+<thead><tr><th>What you get</th><sc-for list="{{ tiers }}" as="t"><th>{{ t.name }}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{ matrix }}" as="r"><tr><td>{{ r.label }}</td><sc-for list="{{ r.cells }}" as="c"><td class="{{ c.cls }}">{{ c.text }}</td></sc-for></tr></sc-for></tbody>
+</table>
+</details>
+</div>
+</section>
+
+<section class="pg-sec" id="items" data-screen-label="Line items">
+<div class="pg-wrap">
+<div class="pg-head rv"><p class="th-eyebrow">or pick a line item</p><h2 class="heading-1">Put your name on one thing.</h2><p class="body-lg pg-muted">For smaller budgets and in-kind sponsors. These are our 2026 costs; the 2027 figures are confirmed when you ask.</p></div>
+<ul class="sp-items">
+<sc-for list="{{ items }}" as="it"><li class="rv" data-i="{{ it.i }}"><b>{{ it.name }}</b><span class="amt">{{ it.amount }}</span><p>{{ it.note }}</p><button class="th-btn th-btn--ghost th-btn--sm" type="button" data-item="{{ it.name }}" onclick="{{ pickItem }}">Ask about this</button></li></sc-for>
+</ul>
+</div>
+</section>
+
+<section class="pg-sec" id="money" data-screen-label="Where the money goes">
+<div class="pg-wrap pg-g2">
+<div class="rv"><p class="th-eyebrow">where the money goes</p><h2 class="sp-money__h">Students run it. The school hosts it. <em>Every rupee</em> goes to the event.</h2><p class="pg-muted body">This is where 2026's {{ budgetTotal }} went. Prize money is the biggest line by far, and 2027's extra budget goes the same way: more prize money, more teams and more schools in the room.</p></div>
+<div class="rv" data-i="1">
+<p class="th-eyebrow" style="margin:0">2026 · {{ budgetTotal }}</p>
+<div class="sp-bar" role="img" aria-label="{{ budgetAria }}"><sc-for list="{{ budget }}" as="b"><div class="sp-bar__s" data-w="{{ b.pct }}" style="width:0%;background:{{ b.bg }};color:{{ b.fg }};border:{{ b.border }}">{{ b.label }}</div></sc-for></div>
+<div class="sp-key"><sc-for list="{{ budget }}" as="b"><div><i style="background:{{ b.bg }};border:{{ b.border }}"></i><span><b>{{ b.name }}</b>{{ b.amount }} · {{ b.pctText }}</span></div></sc-for></div>
+</div>
+</div>
+</section>
+
+<section class="pg-sec" id="faq" data-screen-label="FAQ">
+<div class="pg-wrap pg-g2">
+<div class="pg-head rv" style="margin:0"><p class="th-eyebrow">sponsor faq</p><h2 class="heading-1">Questions</h2><p class="body-lg pg-muted">Anything else, write to <a href="mailto:{{ email }}">{{ email }}</a>.</p></div>
+<div class="rv" data-i="1">
+<sc-for list="{{ faq }}" as="q"><details class="pg-faq"><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details></sc-for>
+</div>
+</div>
+</section>
+
+<section class="pg-sec sp-interest" id="interest" data-screen-label="Interested" style="border-bottom:0">
+<div class="pg-wrap">
+<div class="pg-band rv">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="th-eyebrow">interested? let's talk</p>
+<h2 class="display-lg" style="margin:0">Say hello.</h2>
+<p class="body pg-muted">Pick a tier, add a few details and press the button. It opens an email to our hackathon lead with everything filled in, so it reaches him directly.</p>
+<p class="sp-deadline"><span class="th-notice__dot" style="background:var(--sky);margin-top:6px"></span><span><b>Confirm by {{ confirmBy }}</b> to be on the T-shirts and banners. Later is fine for everything else.</span></p>
+<div class="sp-contact"><b>{{ contactName }}</b><span>{{ contactRole }}</span><span>The International School Bangalore</span><a href="mailto:{{ email }}">{{ email }}</a></div>
+<div class="sp-noprint" style="margin-top:12px"><button class="th-btn th-btn--ghost" type="button" onclick="{{ printPage }}">Download as PDF</button></div>
+<p class="sp-printonly pg-muted" style="font-size:13px">Live page with the interest form: {{ pageUrl }}</p>
+</div>
+<div>
+<sc-if value="{{ sent }}">
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="th-notice th-notice--success"><span class="th-notice__dot"></span>Your mail app should have opened with the details filled in. Press send and we'll reply within two days.</div>
+<div class="th-card"><p class="th-eyebrow">if it didn't open</p><h3 class="th-card__title">Copy the message instead</h3><p class="th-card__body">Paste it into an email to <a href="mailto:{{ email }}">{{ email }}</a>.</p><div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap"><button class="th-btn th-btn--secondary" type="button" onclick="{{ copyMsg }}">{{ copyLabel }}</button><button class="th-btn th-btn--ghost" type="button" onclick="{{ resetForm }}">Start again</button></div></div>
+</div>
+</sc-if>
+<sc-if value="{{ notSent }}">
+<form class="pg-form" novalidate onsubmit="{{ submit }}">
+<div class="th-field"><label class="th-field__label" for="f-tier">What you're interested in</label><select class="th-field__input" id="f-tier" name="tier" value="{{ tier }}" onchange="{{ setTier }}"><sc-for list="{{ tierOptions }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></div>
+<div class="th-field {{ err.name }}"><label class="th-field__label" for="f-name">Your name</label><input class="th-field__input" id="f-name" name="name" placeholder="Full name" autocomplete="name"><p class="th-field__hint">{{ hint.name }}</p></div>
+<div class="th-field {{ err.company }}"><label class="th-field__label" for="f-company">Company</label><input class="th-field__input" id="f-company" name="company" value="{{ brand }}" oninput="{{ setBrand }}" placeholder="Company name" autocomplete="organization"><p class="th-field__hint">{{ hint.company }}</p></div>
+<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email">Work email</label><input class="th-field__input" id="f-email" name="email" type="email" placeholder="name@company.com" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field"><label class="th-field__label" for="f-phone">Phone (optional)</label><input class="th-field__input" id="f-phone" name="phone" type="tel" placeholder="+91" autocomplete="tel"></div>
+<div class="th-field"><label class="th-field__label" for="f-msg">Anything you'd like us to know</label><textarea class="th-field__input" id="f-msg" name="message" placeholder="A challenge you'd like teams to take on, a product you'd like them to use, a question."></textarea></div>
+<div><button class="th-btn th-btn--primary th-btn--block" type="submit">I'm interested — email {{ contactFirst }}</button></div>
+</form>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="pg-foot"><div class="pg-wrap" style="display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between">
+<small>TISB Hacks 2027 · organised by TISB students · The International School Bangalore, NAFL Valley, Whitefield – Sarjapur Road, Bengaluru 562125</small>
+<div style="display:flex;gap:24px;flex-wrap:wrap"><a href="Main.dc.html">The event site</a><a href="Rules.dc.html">Rules</a><a href="mailto:{{ email }}">{{ email }}</a></div>
+</div></footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+// ── Sponsorship data. Edit here only. Lines marked PLACEHOLDER are awaiting confirmation. ──
+const EVENT = {
+  email: 'raadvait@tisb.ac.in',
+  registerEndpoint: '',                        // PLACEHOLDER: the same Google Apps Script web app as Main.dc.html. Empty = the email is the only channel.
+  finals: '30 Jan 2027', buildWeek: '23–29 Jan 2027', regOpens: '1 Dec 2026' // PLACEHOLDER dates as on Main.dc.html
+};
+const SPONSOR = {
+  confirmBy: '10 Jan 2027',                    // PLACEHOLDER: print deadline for T-shirts and banners
+  contact: { name: 'Advait Razdan', role: 'Hackathon Lead, TISB Hacks 2027', email: EVENT.email },
+  // id, name, price, slots, taken, one line, headline perks. Advait, 27 Nov 2026: Silver 20k, Gold 40k, Platinum 75k.
+  tiers: [
+    ['platinum', 'Platinum', 75000, 1, 0, 'The presenting partner.', ['"TISB Hacks 2027, presented by you" on the stage screen, the banner and the site', 'A five-minute slot at the opening ceremony', 'Your own challenge track, with a prize you name', 'A seat on the final-round judging panel', 'Logo on T-shirts, lanyards, certificates and every social post', 'A mentor session with the teams in build week', 'A table at the finals']],
+    ['gold', 'Gold', 40000, 2, 0, 'Your product, in their hands.', ['Logo on the banner, lanyards, T-shirts, the site and social posts', 'A challenge track, or one sub-event named after you', 'A seat on the prelims judging panel', 'A mentor session with the teams in build week']],
+    ['silver', 'Silver', 20000, 4, 0, 'Be in the room.', ['Logo on the entrance banner, the site and social posts', 'A thank-you from the stage at the opening and the prizes', 'A place on the sponsor wall']]
+  ],
+  // The full comparison: label, then one cell per tier (true, false or text).
+  matrix: [
+    ['Logo on the entrance banner', true, true, true], ['Logo on the website and social posts', true, true, true], ['Thank-you from the stage', true, true, true],
+    ['Post-event report with photos and numbers', true, true, true], ['Logo on lanyards and badges', true, true, false], ['Logo on the event T-shirt', true, true, false],
+    ['Mentor session in build week', true, true, false], ['Judging seat', 'Final round', 'Prelims', false], ['Your own challenge track', 'With a prize you name', 'Yes', false],
+    ['Naming', 'Presenting partner', 'One sub-event', false], ['Opening-ceremony slot', '5 minutes', false, false], ['Logo on certificates', true, false, false], ['A table at the finals', true, false, false]
+  ],
+  // Line items from Budget.xlsx (2026 actuals): name, amount (null = in kind), note.
+  items: [
+    ['Lunch for the hall', 30000, 'Food for every participant, judge and volunteer on finals day. "Lunch by you" on the menu board and from the stage.'],
+    ['The senior prizes', 50000, '1st, 2nd and 3rd for grades 9–12, handed over by you on stage.'],
+    ['The junior prizes', 27000, '1st, 2nd and 3rd for grades 6–8, handed over by you on stage.'],
+    ['A sub-event, powered by you', 10000, 'Code It Out, the UI/UX Challenge or Decipher: its three prizes and your name on it all day.'],
+    ['Gifts for the judges and chief guest', 7663, 'Five judges and a chief guest. Your product, if it fits.'],
+    ['Certificates, standees and print', 5340, 'Every participant takes a certificate home.'],
+    ['In kind', null, 'Cloud credits, devices, swag, snacks or prizes. Tell us what you have and we\'ll find its place.']
+  ],
+  budget2026: [['Prize money', 107000], ['Food', 30000], ['Gifts for judges and the chief guest', 7663], ['Standees and certificates', 5340], ['Transport and stationery', 5000]], // Budget.xlsx, total ₹1,55,003
+  stats2026: [[150, 'students on finals day', '~'], [107000, 'in cash prizes', '₹'], [3, 'sponsors behind it', ''], [null, 'grades 6–12, from schools across Bangalore', '']] // first value is approximate (Advait, 27 Nov 2026)
+};
+const WHY = [
+  ['Brand visibility', 'Your logo on stage, on banners, on T-shirts and across our channels before, during and after the event.'],
+  ['Early talent', 'Meet driven students early. Mentor teams, judge demos and see first-hand who builds what.'],
+  ['Your product, in use', 'Set a challenge around your API, platform or problem space and watch teams build on it for a week.'],
+  ['Community impact', 'A visible, local commitment to STEM education in Bangalore that fits naturally within CSR goals.']
+];
+const PHASES = [
+  ['before · ' + EVENT.regOpens.toLowerCase() + ' → 22 jan', 'Before', ['Announcement post and your logo on the site the day you confirm', 'Your challenge brief goes to every registered team', 'Logo on everything we print']],
+  ['during · ' + EVENT.buildWeek.toLowerCase() + ', finals ' + EVENT.finals.toLowerCase(), 'During', ['A mentor session with the teams in build week', 'Banner, lanyards and T-shirts on finals day', 'A seat on the judging panel and a thank-you from the stage']],
+  ['after · feb 2027', 'After', ['Results post with the winners and your logo', 'A post-event report: photos, numbers, what the teams built', 'A thank-you from the teams, and first call on 2028']]
+];
+const FAQ = [
+  ['Who do we invoice, and does GST apply?', 'The International School Bangalore raises the invoice, and GST applies on top of the tier amount. You get a tax invoice and a receipt from the school.'],
+  ['Can we sponsor in kind?', 'Yes. Cloud credits, devices, swag, food and prizes all count, on their own or alongside a tier. Tell us what you have on the form and we\'ll find its place.'],
+  ['By when do you need our logo?', 'Confirm by ' + SPONSOR.confirmBy + ' so your logo makes it onto the T-shirts and banners. Later is fine for the site, the stage screen and social posts. Send a vector file (SVG or PDF) if you have one.'],
+  ['Can our team mentor or judge?', 'Platinum and Gold include a mentor session in build week and a seat on a judging panel. Silver sponsors are welcome at the finals as guests.'],
+  ['Is there category exclusivity?', 'Platinum is one slot, so it is exclusive by definition. We don\'t promise exclusivity on Gold or Silver. If it matters to you, say so on the form and we\'ll talk.'],
+  ['What reach should we expect?', 'About 150 students came to the 2026 finals, with their teachers and parents. 2027 is open to schools across Bangalore, so we expect more. We report the actual numbers to every sponsor after the event.'],
+  ['Who are you?', 'Students at The International School Bangalore. We organise the event; the school hosts it and handles the money. Advait Razdan leads the team.']
+];
+const PHOTOS = [ // 2026 finals, 7 Feb 2026, TISB auditorium; as on Main.dc.html
+  ['assets/photos/finals-2026-01.jpg', 'The opening ceremony: organisers at the podium under a "Welcome to TISB Hacks 2026" slide'],
+  ['assets/photos/finals-2026-02.jpg', 'The guest speaker at the TISB podium during the opening talk'],
+  ['assets/photos/finals-2026-03.jpg', 'A student presenting from the podium'],
+  ['assets/photos/finals-2026-04.jpg', 'Three teammates working through their notes on the auditorium stairs'],
+  ['assets/photos/finals-2026-05.jpg', 'A student at the microphone during the presentations'],
+  ['assets/photos/finals-2026-06.jpg', 'The guest speaker pointing to a slide'],
+  ['assets/photos/finals-2026-07.jpg', 'A participant at a laptop in the lab'],
+  ['assets/photos/finals-2026-08.jpg', 'A presenter on stage under the "Hackathon finals" slide']
+];
+// Indian grouping, no space: ₹1,07,000.
+const fmtINR = n => { const s = String(Math.round(n)); if (s.length <= 3) return '₹' + s; return '₹' + s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3); };
+const fmtN = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+// Derived, never typed: the total across slots and the slots still open.
+const TOTAL = SPONSOR.tiers.reduce((a, t) => a + t[2] * t[3], 0);
+const SLOTS = SPONSOR.tiers.reduce((a, t) => a + t[3], 0), OPEN = SPONSOR.tiers.reduce((a, t) => a + t[3] - t[4], 0);
+const BUDGET_TOTAL = SPONSOR.budget2026.reduce((a, b) => a + b[1], 0);
+const BAR = [['var(--primary)', '#f3f1ec', '0'], ['var(--sky)', '#0b1526', '0'], ['var(--lilac)', '#0b1526', '0'], ['var(--surface-raised)', 'var(--ink)', '1px solid var(--line-strong)'], ['var(--line)', 'var(--ink)', '0']];
+const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const slug = s => (s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-brand';
+const Q = new URLSearchParams(location.search);
+
+class Component extends DCLogic {
+  state = { brand: (Q.get('for') || '').slice(0, 48), logo: null, tier: ['platinum', 'gold', 'silver'].includes(Q.get('tier')) ? Q.get('tier') : 'notsure', err: {}, sent: null, copied: false };
+  setBrand = (e) => this.setState({ brand: e.currentTarget.value.slice(0, 48) });
+  setTier = (e) => this.setState({ tier: e.currentTarget.value });
+  pickTier = (e) => { this.setState({ tier: e.currentTarget.dataset.tier, sent: null }); this.goForm(); };
+  pickItem = (e) => { this.setState({ tier: 'item:' + e.currentTarget.dataset.item, sent: null }); this.goForm(); };
+  goForm = () => { const el = document.getElementById('interest'); if (el) el.scrollIntoView({ behavior: RM() ? 'instant' : 'smooth', block: 'start' }); setTimeout(() => { const n = document.getElementById('f-name'); if (n && window.innerWidth > 720) n.focus({ preventScroll: true }); }, RM() ? 0 : 700); };
+  // The logo never leaves the browser: an object URL for the chosen file, held in state.
+  pickLogo = (e) => { const f = e.currentTarget.files && e.currentTarget.files[0]; if (!f || !f.type.startsWith('image/')) return; if (this.state.logo) URL.revokeObjectURL(this.state.logo); this.setState({ logo: URL.createObjectURL(f), logoName: f.name }); };
+  clearLogo = () => { if (this.state.logo) URL.revokeObjectURL(this.state.logo); this.setState({ logo: null, logoName: null }); };
+  printPage = () => window.print();
+  resetForm = () => this.setState({ sent: null, err: {}, copied: false });
+  tierLabel = (v) => v.startsWith('item:') ? v.slice(5) : ({ platinum: 'Platinum', gold: 'Gold', silver: 'Silver', inkind: 'In kind', notsure: 'Not sure yet' })[v] || v;
+  submit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget, d = Object.fromEntries(new FormData(form).entries()); d.tier = this.state.tier;
+    const er = {};
+    if (!(d.name || '').trim()) er.name = 'Enter your full name.';
+    if (!(d.company || '').trim()) er.company = 'Enter your company\'s name.';
+    if (!/^\S+@\S+\.\S+$/.test(d.email || '')) er.email = 'Enter a full email address, like name@company.com.';
+    this.setState({ err: er });
+    if (Object.keys(er).length) return;
+    const tierText = this.tierLabel(d.tier);
+    const subject = 'Sponsoring TISB Hacks 2027 — ' + d.company.trim() + ' (' + tierText + ')';
+    const body = ['Hi ' + SPONSOR.contact.name.split(' ')[0] + ',', '', 'We\'re interested in sponsoring TISB Hacks 2027.', '', 'Interested in: ' + tierText, 'Name: ' + d.name.trim(), 'Company: ' + d.company.trim(), 'Email: ' + d.email.trim(), 'Phone: ' + ((d.phone || '').trim() || '—'), '', (d.message || '').trim(), '', 'Sent from the sponsorship page' + (this.state.brand ? ' (' + location.origin + location.pathname + '?for=' + encodeURIComponent(this.state.brand) + ')' : '') + '.'].join('\n');
+    const mailto = 'mailto:' + EVENT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    try {
+      if (EVENT.registerEndpoint) fetch(EVENT.registerEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ kind: 'sponsor', ...d, at: new Date().toISOString() }) }).catch(() => {});
+      else console.log('[sponsor] no endpoint configured; the email is the only channel', d);
+    } catch (_) {}
+    this.setState({ sent: { subject, body, mailto }, copied: false });
+    window.location.href = mailto;
+  };
+  copyMsg = async () => { const s = this.state.sent; if (!s) return; try { await navigator.clipboard.writeText('To: ' + EVENT.email + '\nSubject: ' + s.subject + '\n\n' + s.body); this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2000); } catch (_) { window.prompt('Copy this message', s.subject + '\n\n' + s.body); } };
+
+  // ── Motion. Everything one-shot: the hero on load, the rest when 20% of the block is in view. anime.js v4 (UMD global) does the tweens; without it, or under reduced motion, the final state is set at once. ──
+  reveal(el, i) {
+    const A = window.anime;
+    if (RM() || !A) { el.style.opacity = 1; return; }
+    A.animate(el, { opacity: [0, 1], y: [24, 0], duration: 600, delay: i * 80, ease: 'outCubic' });
+  }
+  countUp(el) {
+    const n = Number(el.dataset.count); if (!n) return;
+    const fmt = el.dataset.fmt === 'inr' ? fmtINR : fmtN, small = el.querySelector('small'), set = v => { el.textContent = ''; if (small) el.appendChild(small); el.appendChild(document.createTextNode(fmt(v))); };
+    const A = window.anime;
+    if (RM() || !A) { set(n); return; }
+    const o = { v: 0 }; set(0);
+    A.animate(o, { v: n, duration: 1600, ease: 'outCubic', onUpdate: () => set(o.v) });
+  }
+  growBar(el) {
+    const segs = Array.from(el.querySelectorAll('.sp-bar__s')), A = window.anime;
+    segs.forEach((s, i) => { const w = s.dataset.w + '%'; if (RM() || !A) s.style.width = w; else A.animate(s, { width: ['0%', w], duration: 1200, delay: i * 60, ease: 'outCubic' }); });
+  }
+  heroIn() {
+    const A = window.anime, els = Array.from(document.querySelectorAll('.hv')), lines = Array.from(document.querySelectorAll('.sp-term .tl'));
+    if (RM() || !A) { els.forEach(e => e.style.opacity = 1); return; }
+    els.forEach(e => e.style.opacity = 0); lines.forEach(l => l.style.opacity = 0);
+    const tl = A.createTimeline({ defaults: { ease: 'outCubic' } });
+    tl.add(els, { opacity: [0, 1], y: [24, 0], duration: 700, delay: A.stagger(70) }, 100)
+      .add(lines, { opacity: [0, 1], x: [-6, 0], duration: 260, delay: A.stagger(140) }, '-=350');
+  }
+  componentDidMount() {
+    this.heroIn();
+    document.querySelectorAll('.hv').forEach(e => { if (!e.style.opacity) e.style.opacity = 1; });
+    if ('IntersectionObserver' in window && !RM()) {
+      this.io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const el = en.target; this.io.unobserve(el); this.reveal(el, Number(el.dataset.i || 0)); el.querySelectorAll('[data-count]').forEach(c => this.countUp(c)); if (el.querySelector('.sp-bar')) this.growBar(el); }), { threshold: 0.2, rootMargin: '0px 0px -5% 0px' });
+      document.querySelectorAll('.rv').forEach(el => this.io.observe(el));
+    } else {
+      document.querySelectorAll('.rv').forEach(el => { el.style.opacity = 1; el.querySelectorAll('[data-count]').forEach(c => this.countUp(c)); if (el.querySelector('.sp-bar')) this.growBar(el); });
+    }
+    // Print on the light theme (the design system's print theme), then back.
+    this.onBefore = () => { this.themeWas = document.documentElement.dataset.theme; document.documentElement.dataset.theme = 'light'; };
+    this.onAfter = () => { document.documentElement.dataset.theme = this.themeWas || 'dark'; };
+    window.addEventListener('beforeprint', this.onBefore); window.addEventListener('afterprint', this.onAfter);
+  }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); window.removeEventListener('beforeprint', this.onBefore); window.removeEventListener('afterprint', this.onAfter); }
+
+  renderVals() {
+    const E = React.createElement, s = this.state;
+    const n = Math.round(Math.max(320, window.innerWidth) * Math.max(320, window.innerHeight) * 55 / (520 * 320));
+    if (!this.stars || this.starsN !== n) {
+      this.starsN = n;
+      this.stars = E('svg', { className: 'sky', width: '112%', height: '112%', style: { position: 'absolute', left: '-6%', top: '-6%', pointerEvents: 'none' } }, Array.from({ length: n }, (_, i) => {
+        const r = 0.5 + hash(i + 7) * 1.1, twk = hash(i + 3) > 0.75;
+        return E('circle', { key: i, className: twk ? 'st' : undefined, cx: (hash(i) * 100) + '%', cy: (Math.pow(hash(i + 99), 1.15) * 100) + '%', r, fill: hash(i + 13) > 0.8 ? '#c9bfe8' : '#dbe9ff', opacity: twk ? undefined : 0.55 + hash(i + 11) * 0.4, style: twk ? { animationDuration: (2 + hash(i + 5) * 3).toFixed(2) + 's', animationDelay: (-hash(i + 17) * 5).toFixed(2) + 's' } : undefined });
+      }));
+    }
+    const brand = s.brand.trim(), brandShown = brand || 'Your brand';
+    const tiers = SPONSOR.tiers.map(([id, name, price, slots, taken, line, perks], i) => { const open = slots - taken; return { id, name, i, price: fmtINR(price), line, perks, eyebrow: name.toLowerCase() + ' · ' + slots + (slots > 1 ? ' slots' : ' slot'), slotText: open === 0 ? 'Taken' : open === slots ? (open === 1 ? 'Open' : 'All ' + open + ' open') : open + ' of ' + slots + ' left', slotCls: open === 0 ? 'sp-tier__slots--none' : open === 1 && slots > 1 ? 'sp-tier__slots--few' : '', btn: open === 0 ? 'Join the waitlist' : 'Choose ' + name, btnCls: id === 'platinum' ? 'th-btn--primary' : 'th-btn--secondary' }; });
+    const matrix = SPONSOR.matrix.map(r => ({ label: r[0], cells: r.slice(1).map(c => c === true ? { text: '✓', cls: 'y' } : c === false ? { text: '—', cls: 'n' } : { text: c, cls: 'y' }) }));
+    const items = SPONSOR.items.map(([name, amount, note], i) => ({ name, note, i, amount: amount == null ? 'Your call' : fmtINR(amount) }));
+    const budget = SPONSOR.budget2026.map(([name, v], i) => { const pct = v / BUDGET_TOTAL * 100; return { name, amount: fmtINR(v), pct: pct.toFixed(2), pctText: Math.round(pct) + '%', label: pct >= 6 ? Math.round(pct) + '%' : '', bg: BAR[i][0], fg: BAR[i][1], border: BAR[i][2] }; });
+    const stats = SPONSOR.stats2026.map(([v, label, pre]) => ({ n: v == null ? '' : v, label, pre: pre === '₹' ? '' : pre, fmt: pre === '₹' ? 'inr' : 'n', text: v == null ? '6–12' : pre === '₹' ? fmtINR(v) : fmtN(v) }));
+    const tierOptions = [...SPONSOR.tiers.map(t => ({ v: t[0], label: t[1] + ' · ' + fmtINR(t[2]) + ' + GST' })), ...(s.tier.startsWith('item:') ? [{ v: s.tier, label: 'Line item · ' + s.tier.slice(5) }] : []), { v: 'inkind', label: 'In kind' }, { v: 'notsure', label: 'Not sure yet' }];
+    const termLines = ['logo on the entrance banner', 'challenge track created', 'seat on the judging panel', '150 students notified'];
+    const why = WHY.map(([title, body], i) => ({ n: '0' + (i + 1), title, body, i }));
+    const phases = PHASES.map(([when, title, items], i) => ({ when, title, items, i }));
+    const faq = FAQ.map(([q, a]) => ({ q, a }));
+    const pageUrl = location.origin.startsWith('http') ? location.origin + location.pathname : 'tisbhacks.tisb.org/Sponsors.dc.html';
+    return {
+      stars: this.stars, email: EVENT.email, contactName: SPONSOR.contact.name, contactRole: SPONSOR.contact.role, contactFirst: SPONSOR.contact.name.split(' ')[0], confirmBy: SPONSOR.confirmBy, pageUrl,
+      slotsTotal: SLOTS, slotsOpen: OPEN, pillText: OPEN + ' of ' + SLOTS + ' sponsor slots open', pillCls: OPEN <= 2 ? 'sp-pill--few' : '', total: fmtINR(TOTAL), budgetTotal: fmtINR(BUDGET_TOTAL),
+      budgetAria: '2026 spending: ' + budget.map(b => b.name + ' ' + b.pctText).join(', '),
+      brand: s.brand, brandShown, brandUpper: brandShown.toUpperCase(), brandSlug: slug(brand), hasLogo: !!s.logo, noLogo: !s.logo, logo: s.logo, logoLabel: s.logoName ? 'Logo: ' + s.logoName : 'Add your logo',
+      termLines, stats, photos: PHOTOS.map(([src, alt]) => ({ src, alt })), mqDur: (PHOTOS.length * 7.5) + 's', why, phases, tiers, matrix, items, budget, faq, tierOptions,
+      tier: s.tier, setBrand: this.setBrand, setTier: this.setTier, pickTier: this.pickTier, pickItem: this.pickItem, pickLogo: this.pickLogo, clearLogo: this.clearLogo, printPage: this.printPage, submit: this.submit, copyMsg: this.copyMsg, resetForm: this.resetForm,
+      sent: s.sent, notSent: !s.sent, copyLabel: s.copied ? 'Copied' : 'Copy the message',
+      err: { name: s.err.name ? 'th-field--error' : '', company: s.err.company ? 'th-field--error' : '', email: s.err.email ? 'th-field--error' : '' },
+      hint: { name: s.err.name || '', company: s.err.company || '', email: s.err.email || 'We reply to this address.' }
+    };
+  }
+}
+</script>
+</body>
+</html>

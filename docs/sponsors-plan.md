@@ -129,17 +129,14 @@ Each step ends with a check that can fail.
    hidden, URL printed in the footer. Contrast sweep. Commit, then publish `Sponsors.dc.html`
    to the landing canvas as `project/Sponsors.dc.html`.
 
-## Decisions for Advait (none block step 1)
+## Decisions (Advait, 27 Nov 2026)
 
-- **Tier prices.** The prototype's tier table did not survive export. The split above
-  (₹1,60,000 / ₹60,000 / ₹30,000) sums to ₹4,00,000; replace with the real one.
-- **₹4,00,000 vs 2026's ₹1,55,000.** Sponsors will ask what the extra buys. The page should
-  answer it in the money section: a bigger pot, more schools, a second venue, a hardware
-  track? One sentence is enough.
-- **2026 numbers.** Participants, schools, parents and teachers on the day, social reach.
-- **Contact email.** The prototype says `advait.razdan@tisb.ac.in`; Main uses `hacks@tisb.org`
-  as a placeholder. Pick one for both pages.
-- **May we show the 2026 sponsor logos?** Flipkart's especially. Logo files needed either way.
-- **Invoicing.** Does the school issue the invoice, and is GST involved? This decides the FAQ
-  answer and whether a "pay via school" note goes on the tiers.
-- **Print deadline** for logos on T-shirts and banners.
+- Tiers: Silver ₹20,000 ×4, Gold ₹40,000 ×2, Platinum ₹75,000 ×1. Total across the seven
+  slots ₹2,35,000 (summed in the page, never typed).
+- 2026: about 150 students came. The 2026 sponsors' names and logos do not appear.
+- Contact email on every page: raadvait@tisb.ac.in.
+- The school raises the invoice and GST applies on top.
+- Still PLACEHOLDER in the page: the print deadline (10 Jan 2027), the 2026 school count, and
+  the Apps Script endpoint for mirroring interest emails into a sheet.
+
+Built as `landing/Sponsors.dc.html` the same day; see CLAUDE.md for how it is put together.
