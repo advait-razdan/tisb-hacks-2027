@@ -46,6 +46,26 @@ keyframes for the phase are in PR; the board story's `K0` is remapped through `r
 4. q2 (0.6vh after the hero): pinwheel — bars become the logo, wordmark fades in.
    Then the logo flows onto the info boxes as brackets.
 
+Information beats (27 Nov 2026, Advait's call: keep the hero, make three frames carry facts).
+`landing/Scaffold-2026-11-27-hero.dc.html` and tag `scaffold-2026-11-27-hero` are the page
+before them. Copy lives in `HERO`, geometry in `INFO`; every figure is read from EVENT / PRIZES /
+POT, nothing is typed twice. (a) First frame: `.pg-intro`, the page's only H1, flat HTML over the
+scene bottom-left on the nav's left edge (eyebrow, name, claim, the nav's CTA), fades with the
+scroll pill over PR 0–0.03; plus a printed "open to" spec label (grades / teams / entry) in the
+board plane right of the cable at x −470..−50, always ink, nothing powers it. (b) Widest view
+(2.2–3.0 screens): `INFO.A`, a display module (kind `disp`) with the prize pot and the
+hackathon / sub-event split at x 730..1410, y 1400..1760 (the FIXED mem at 1000,1560 and ic at
+1440,1720 were removed for it); `INFO.B`, a date sticker (kind `tag`) below the chip; `INFO.C`,
+the sub-events as silkscreen top-left. They light when D reaches their `at` (C 2050, A 2450,
+B 2900: in sequence inside the wide view, before the chip at 3765); `geo()` warns in the console
+if one sits within a trace's clearance, and registers them in `boxes` so smd and vias keep clear.
+(c) Chip frame: the face's sub-line is the date + a live registration line (`regLine`), and
+`INFO.L` is a silkscreen timeline legend in the pocket left of the chip (lit with the chip, the
+timeline's current phase in ink); on screens narrower than ~1600px the camera's drift carries it
+to the left edge early. Labels are small flat text planes, dimmed per leaf with `boardOp`, lit by
+a colour switch (never opacity on a 3D parent). Phones (<720px): the facts join the flat block,
+and `.pg-cap` shows the module text / the chip's lines as a caption while each is on screen.
+
 Camera loop onto the chip is switchable: `CAM_LOOP` = 'early' (current: drift + lift begin
 before the chip lights, on an arc) or 'classic' (the path up to 25 Nov 2026); both keyframe sets
 live in `CAM_LOOPS` next to it, so a revert is a one-word change. The landing at PQ0 is switchable
