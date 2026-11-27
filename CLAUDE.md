@@ -79,9 +79,18 @@ in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 
 ## After the hero (Main.dc.html, sections in order)
 Fixed nav (fades in at P>0.05; links About · Themes · Timeline · Sub-events · Prizes · FAQ + Register)
-→ About (the first two of fourteen bracket targets, `boxRefs[i]` = `box<i>Ref` in the template,
-in document order; the brackets flow from one to the next with a different layout each, order
-in `ORDER`; keep the About cards first, the logo overlay hovers over whatever follows the hero).
+→ Hook (`#hook`, the scroll button's target): the prize-pot count-up (box 0, the brackets' first
+landing target: ₹0 counts up to `POT.total` once, when 60% of it is in view, 1.6 s ease-out, written
+to `potRef` in rAF, `potDone` is the one setState at the end; the total is summed from `PRIZES`,
+never typed) and the countdown (box 1: days : hours : minutes : seconds, milestone label and date,
+updated through refs by `tick`, plus the Register button)
+→ About (box 2: one display sentence + the fact strip) → How it works (box 3: the three-step
+stepper) → the rest. Fifteen bracket targets, `boxRefs[i]` = `box<i>Ref` in the template, in
+document order; the brackets flow from one to the next with a different layout each, order in
+`ORDER` (cycled with modulo when there are more boxes); keep the hook block first, the logo
+overlay iris-opens onto box 0 whatever follows the hero.
+`landing/Scaffold-2026-11-27.dc.html` and tag `scaffold-2026-11-27` are the page before the
+info-section uplevel of 27 Nov 2026 (two About cards + stats row + photo placeholders first).
 Advait's rule: the blue lines must never be off screen. So the handoff to the next box starts
 when the next box's top reaches 72% of the viewport OR the current box's bottom reaches 55%,
 whichever is first (scroll only fires the handoff: next top above 40% or current bottom above
@@ -111,7 +120,14 @@ Separate pages: `Rules.dc.html`, `AIPolicy.dc.html` (same nav/footer, static).
 - Content rules from Advait: grades 6–12, teams of 1–4, free; don't mention schools in
   eligibility copy; Decipher's format is undecided (keep as placeholder).
 - Body sections follow `design-system/README.md`: `th-` classes from
-  `landing/ds/.../components.css`, no motion beyond 150ms hovers and the countdown tick.
+  `landing/ds/.../components.css`. Motion rule (revised 27 Nov 2026, Advait's call): visual
+  appeal wins over austerity. Allowed: one-shot scroll-triggered reveals and count-ups (≤1.6 s,
+  once per page load), the countdown tick, slow pausable marquees, soft glows on hero numbers
+  and accents (the hero's sky-blue glow is the house glow), gradients and texture behind
+  sections. Still banned: anything per-frame through setState, looping motion that cannot be
+  paused, motion that survives `prefers-reduced-motion: reduce`, and text below 4.5:1.
+  Information should not default to a grid of equal cards: use big numbers, type statements,
+  steppers, podiums, strips on hairlines; cards are for FAQ, team, forms.
 - Render check: `scripts/render.py` needs Playwright (none installed system-wide; a venv in
   the scratchpad works). Countdown/registration states can be tested by overriding `Date`.
 

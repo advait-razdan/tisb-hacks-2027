@@ -47,12 +47,13 @@ Usage: set `data-theme="dark"` on `<html>` (website default) or `data-theme="lig
 - **Type:** five families, one job each — Unbounded (display, ≥28px, ≤5 words), Chakra Petch (subheads, card titles, every number, has ₹), Figtree (reading), Sora (buttons/labels/nav/tags, no ₹), JetBrains Mono (lowercase eyebrows + code only). `display-xl` once per page, drops to `display-lg` <720px. Running text ≤64ch.
 - **Spacing:** 4px scale `space-1…9` (4 8 12 16 24 32 48 64 96). Card padding 24; gutters 16 phone / 24 desktop; sections 64 phone / 96 desktop. 1200px container with 24px gutters.
 - **Layout:** grids of equal cards (themes/prizes 3-up, sub-events 3–4, stats in a row) collapsing to one column on phones. Sticky 64px nav. 44px controls = min tap target. Leave space empty rather than decorate.
-- **Backgrounds:** solid navy only. No images behind text, no patterns, no gradients, no falling-code or grid overlays (retired). Never full-width sections on white, purple or blue.
-- **Depth:** flat. `bg → surface → surface-raised` steps plus 1px `line` hairlines. Only shadow: `shadow-overlay` (menus, mobile nav sheet, dialogs). No glows, halos, text-shadow, frosted glass, transparency/blur.
+- **Backgrounds:** navy, with the site's star field and soft radial gradients allowed behind sections (revised 27 Nov 2026). No images behind text, no falling-code overlays (retired). Never full-width sections on white, purple or blue.
+- **Depth:** mostly flat. `bg → surface → surface-raised` steps plus 1px `line` hairlines. Shadows: `shadow-overlay` (menus, mobile nav sheet, dialogs). Glows are allowed as accents, not decoration: the hero's sky-blue glow on hero numbers (prize pot, countdown), stepper dots and bracket lines; frosted glass on the floating nav only.
 - **Borders:** 1px `line` (decorative) on cards/dividers; `line-strong` (≥3:1) on controls and hovered cards. First-place prize gets a `primary` border. No colored left-border accents.
 - **Radii:** 6px buttons/inputs/notices · 10px cards/images · 16px big panels (register band) · pill only for tags and dots.
 - **Cards:** surface fill, 1px line border, 10px radius, 24px padding, no shadow. Link cards hover to surface-raised + line-strong.
-- **Motion:** 150ms ease on color/background/border only. No loops, parallax, typing effects, pulses — a countdown may tick. Reduced-motion turns transitions off.
+- **Motion (revised 27 Nov 2026):** 150ms ease on color/background/border for interaction. Beyond that: one-shot scroll-triggered reveals and number count-ups (≤1.6s, once per page load), the countdown tick, and slow marquees that pause on hover. No typing effects, no pulses, no motion that cannot be paused. Reduced-motion turns all of it off and shows the final state.
+- **Layout of information:** not a grid of equal cards by default. Lead with big numbers and one-sentence statements; use steppers, podiums, hairline strips and numbered rows. Cards are for FAQ, team, forms and tickets.
 - **Hover:** primary → `primary-hover` (lighter on dark); secondary → surface-raised fill; ghost → accent-soft fill; links thicken underline 1→2px; nav links muted → ink.
 - **Press:** buttons translate down 1px. No shrink, no color flash.
 - **Focus:** always visible, 2px `focus` (lilac) outline, 2px offset.
