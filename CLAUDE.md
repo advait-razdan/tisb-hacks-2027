@@ -85,10 +85,15 @@ to `potRef` in rAF, `potDone` is the one setState at the end; the total is summe
 never typed) and the countdown (box 1: days : hours : minutes : seconds, milestone label and date,
 updated through refs by `tick`, plus the Register button)
 → About (box 2: one display sentence + the fact strip) → How it works (box 3: the three-step
-stepper) → the rest. Fifteen bracket targets, `boxRefs[i]` = `box<i>Ref` in the template, in
-document order; the brackets flow from one to the next with a different layout each, order in
-`ORDER` (cycled with modulo when there are more boxes); keep the hook block first, the logo
-overlay iris-opens onto box 0 whatever follows the hero.
+stepper) → Themes (box 4: numbered rows from `THEMES`, dimmed + dated while empty) → Timeline
+(box 5: the five phases; box 6: the finals day as a time bar from `AGENDA`, block width =
+minutes via flex-grow, vertical on phones via `--m`, with a key and the list under it) →
+Sub-events (box 7) → Prizes (box 8: Seniors/Juniors toggle `prizeCat` over a podium, 1st in the
+middle on the tallest plinth, then the sub-event strip from `PRIZES.sub`; box 9: judging card)
+→ Sponsors (10) → FAQ (11) → Team (12) → Register (13). Fourteen bracket targets, `boxRefs[i]`
+= `box<i>Ref` in the template, in document order; the brackets flow from one to the next with a
+different layout each, order in `ORDER` (cycled with modulo when there are more boxes); keep
+the hook block first, the logo overlay iris-opens onto box 0 whatever follows the hero.
 `landing/Scaffold-2026-11-27.dc.html` and tag `scaffold-2026-11-27` are the page before the
 info-section uplevel of 27 Nov 2026 (two About cards + stats row + photo placeholders first).
 Advait's rule: the blue lines must never be off screen. So the handoff to the next box starts

@@ -64,10 +64,51 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .pg-steps__n{font-family:var(--font-subhead);font-size:56px;line-height:1;font-weight:700;color:var(--accent)}
 .pg-steps h3{margin:4px 0 0;font-family:var(--font-subhead);font-size:22px;line-height:28px;font-weight:600;color:var(--ink)}
 .pg-steps p{margin:0;color:var(--ink-muted);font-size:15px;line-height:24px;max-width:38ch}
-.pg-agenda{display:grid;grid-template-columns:118px 1fr;gap:8px 16px;margin:0;font-size:14px;line-height:22px}
-.pg-agenda dt{font-family:var(--font-mono);font-size:12px;line-height:22px;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
-.pg-agenda dd{margin:0;color:var(--ink)}
-.pg-agenda dd small{display:block;color:var(--ink-muted)}
+/* Themes: numbered rows on hairlines; an unannounced row is dimmed and tagged with the date. */
+.pg-themes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pg-themes__r{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);transition:background-color 150ms ease}
+.pg-themes__n{font-family:var(--font-subhead);font-size:40px;line-height:1;font-weight:700;color:var(--accent)}
+.pg-themes__c{display:flex;flex-direction:column;gap:8px}
+.pg-themes__t{margin:0;font-family:var(--font-display);font-size:clamp(22px,2.6vw,32px);line-height:1.2;font-weight:600;color:var(--ink);transition:color 150ms ease}
+.pg-themes__b{margin:0;color:var(--ink-muted);font-size:16px;line-height:24px;max-width:60ch}
+.pg-themes__tag{white-space:nowrap}
+.pg-themes__r--tba .pg-themes__n,.pg-themes__r--tba .pg-themes__t{color:var(--ink-muted)}
+.pg-themes__r--live:hover .pg-themes__t{color:var(--sky-text)}
+/* Finals-day time bar: block width = minutes (flex-grow); on phones the bar turns vertical and --m sets the height. */
+.pg-day{display:flex;flex-direction:column;gap:20px;margin-top:72px}
+.pg-day__ticks{position:relative;height:16px;margin-bottom:-8px}
+.pg-day__ticks span{position:absolute;top:0;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;line-height:16px;letter-spacing:.04em;color:var(--ink-muted)}
+.pg-day__bar{display:flex;gap:3px;height:136px}
+.pg-day__b{flex:0 1 0;min-width:0;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px 12px;border-radius:6px;border:1px solid transparent}
+.pg-day__t{font-family:var(--font-mono);font-size:11px;line-height:16px;letter-spacing:.04em;opacity:.8;margin-bottom:auto}
+.pg-day__b b{font-family:var(--font-subhead);font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-day__b small{font-size:12px;line-height:16px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-day__b--s .pg-day__t,.pg-day__b--s b,.pg-day__b--s small{display:none}
+.pg-day__b--hack{background:var(--primary);color:#f3f1ec}
+.pg-day__b--sub{background:var(--sky-soft);color:var(--sky-text);border-color:#58abf64d}
+.pg-day__b--open{background:var(--accent-soft);color:var(--ink)}
+.pg-day__b--break{background:var(--surface);color:var(--ink-muted);border-color:var(--line)}
+.pg-day__key{display:flex;flex-wrap:wrap;gap:8px 12px}
+.pg-day__k{font-family:var(--font-ui);font-size:12px;line-height:16px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.pg-day__list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 32px}
+.pg-day__row{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pg-day__row dt{font-family:var(--font-mono);font-size:12px;line-height:22px;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
+.pg-day__row dd{margin:0;color:var(--ink);font-size:14px;line-height:22px}
+.pg-day__row dd small{display:block;color:var(--ink-muted)}
+/* Prizes: a podium, 1st in the middle on the tallest plinth; the toggle swaps the category. */
+.pg-podium{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end}
+.pg-podium__p{display:flex;flex-direction:column;gap:8px;padding:24px 24px 0;border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-md) var(--radius-md) 0 0;background:linear-gradient(180deg,var(--surface) 0%,transparent 100%)}
+.pg-podium__p--1{order:2;border-color:var(--primary);padding-top:32px;--h:120px;box-shadow:0 -24px 80px -40px #6350a1b3}
+.pg-podium__p--2{order:1;--h:72px}
+.pg-podium__p--3{order:3;--h:40px}
+.pg-podium__place{font-family:var(--font-subhead);font-size:18px;line-height:24px;font-weight:600;color:var(--ink-muted)}
+.pg-podium__place sup{font-size:11px;vertical-align:super}
+.pg-podium__amt{font-family:var(--font-subhead);font-size:44px;line-height:1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.pg-podium__p--1 .pg-podium__amt{font-size:clamp(48px,5.2vw,72px);text-shadow:0 0 36px #a497cc66}
+.pg-podium__x{margin:0;color:var(--ink-muted);font-size:14px;line-height:20px;min-height:40px}
+.pg-podium__step{display:flex;align-items:flex-start;justify-content:center;height:var(--h);margin:16px -24px 0;padding-top:10px;box-sizing:border-box;background:var(--surface);border-top:1px solid var(--line-strong);font-family:var(--font-subhead);font-size:36px;line-height:1;font-weight:700;color:var(--line-strong)}
+.pg-podium__p--1 .pg-podium__step{background:var(--primary);border-top-color:#a497cc;color:#f3f1ec}
+.pg-subprizes .th-stat__value{font-size:32px;line-height:38px}
 .pg-prizes{font-family:var(--font-subhead);font-size:21px;line-height:28px;font-weight:600;color:var(--accent)}
 .pg-prizes small{font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-muted)}
 .pg-logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
@@ -96,7 +137,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .pg-foot a:hover{color:var(--ink)}
 .pg-foot-links{display:flex;flex-direction:column;gap:6px}
 .pg-foot small{display:block;color:var(--ink-muted);font-size:14px;line-height:22px}
-@media (max-width:720px){.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-cd__units{gap:2px}.pg-cd__l{font-size:10px;letter-spacing:.04em}.pg-steps{grid-template-columns:1fr;gap:32px}.pg-steps li::before{right:0}.pg-steps__n{font-size:40px}}</style></helmet>
+@media (max-width:720px){.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-cd__units{gap:2px}.pg-cd__l{font-size:10px;letter-spacing:.04em}.pg-steps{grid-template-columns:1fr;gap:32px}.pg-steps li::before{right:0}.pg-steps__n{font-size:40px}.pg-themes__r{grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.pg-themes__n{font-size:28px}.pg-themes__tag{grid-column:2}.pg-day__ticks{display:none}.pg-day__bar{flex-direction:column;height:auto}.pg-day__b{flex:0 0 auto;min-height:calc(var(--m) * 1px);justify-content:center}.pg-day__t{margin-bottom:0}.pg-day__b b,.pg-day__b small{white-space:normal}.pg-seg__x{display:none}.pg-podium{grid-template-columns:1fr;gap:16px}.pg-podium__p--1,.pg-podium__p--2,.pg-podium__p--3{order:0;--h:40px}.pg-podium__p--1{padding-top:24px}}</style></helmet>
 <div style="position:fixed;inset:0;pointer-events:none;z-index:0">{{ stars }}</div>
 <header class="th-nav pg-nav">
 <a class="th-nav__brand" href="#top" onclick="{{ closeMenu }}"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
@@ -257,42 +298,37 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="themes" class="pg-sec" data-screen-label="Themes">
 <div class="pg-wrap">
 <div ref="{{ box4Ref }}">
-<div class="pg-head"><p class="th-eyebrow">themes</p><h2 class="heading-1">Themes</h2><p class="body-lg pg-muted">Pick one. Every theme is open to Juniors and Seniors. The themes are announced when registration opens.</p></div>
-<div class="pg-g3" data-split>
-<div class="th-card"><p class="th-eyebrow">theme 01</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
-<div class="th-card"><p class="th-eyebrow">theme 02</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
-<div class="th-card"><p class="th-eyebrow">theme 03</p><h3 class="th-card__title">To be announced</h3><p class="th-card__body">Placeholder. One sentence on what this theme asks you to build.</p></div>
-</div>
+<div class="pg-head"><p class="th-eyebrow">themes</p><h2 class="heading-1">Themes</h2><p class="body-lg pg-muted">Pick one. Every theme is open to Juniors and Seniors. The themes are announced when registration opens, {{ regOpensText }}.</p></div>
+<ol class="pg-themes" data-split>
+<sc-for list="{{ themes }}" as="t">
+<li class="pg-themes__r {{ t.cls }}"><span class="pg-themes__n">{{ t.n }}</span><div class="pg-themes__c"><h3 class="pg-themes__t">{{ t.title }}</h3><p class="pg-themes__b">{{ t.body }}</p></div><span class="th-eyebrow pg-themes__tag">{{ t.tag }}</span></li>
+</sc-for>
+</ol>
 </div>
 </div>
 </section>
 
 <!-- 4. Timeline: five phases, plus the finals-day agenda (from Day Structure.docx) -->
 <section id="timeline" class="pg-sec" data-screen-label="Timeline">
-<div class="pg-wrap pg-g2">
-<div style="display:flex;flex-direction:column;gap:32px">
+<div class="pg-wrap">
+<div class="pg-g2">
 <div class="pg-head" style="margin:0"><p class="th-eyebrow">timeline</p><h2 class="heading-1">Timeline</h2><p class="body-lg pg-muted">A week online, then a day on stage. Everything before the finals happens wherever your team is.</p></div>
-<div class="th-card" ref="{{ box5Ref }}">
-<p class="th-eyebrow">finals day · sat 30 jan 2027 · on campus</p>
-<h3 class="th-card__title">The day, hour by hour</h3>
-<dl class="pg-agenda">
-<dt>7:30 – 8:30</dt><dd>Registration<small>Doors open. Check in your team.</small></dd>
-<dt>8:30 – 9:00</dt><dd>Opening ceremony</dd>
-<dt>9:00 – 11:00</dt><dd>Junior and Senior prelims</dd>
-<dt>11:00 – 11:15</dt><dd>Break</dd>
-<dt>11:15 – 12:15</dt><dd>Code It Out <small>Seniors only · runs alongside the UI/UX Challenge (Juniors only)</small></dd>
-<dt>12:15 – 12:45</dt><dd>Lunch</dd>
-<dt>12:45 – 1:45</dt><dd>Decipher <small>Seniors only</small></dd>
-<dt>1:45 – 3:45</dt><dd>Final round <small>Seniors and Juniors</small></dd>
-<dt>3:45 – 4:15</dt><dd>Prize distribution and closing ceremony</dd>
-</dl>
-</div>
-</div>
-<ol class="th-timeline" data-split ref="{{ box6Ref }}" style="align-self:center">
+<ol class="th-timeline" data-split ref="{{ box5Ref }}" style="align-self:center">
 <sc-for list="{{ phases }}" as="ph">
 <li class="th-timeline__item {{ ph.cls }}"><span class="th-timeline__dot"></span><p class="th-eyebrow">{{ ph.eyebrow }}</p><h3 class="th-timeline__title">{{ ph.title }}</h3><p class="th-timeline__body">{{ ph.body }}</p></li>
 </sc-for>
 </ol>
+</div>
+<!-- Finals day as a time bar: one block per AGENDA row, width (height on phones) proportional to its minutes. -->
+<div ref="{{ box6Ref }}" class="pg-day" data-split>
+<div class="pg-head" style="margin:0;gap:8px"><p class="th-eyebrow">finals day · sat 30 jan 2027 · on campus · doors 7:30 am</p><h3 class="heading-2" style="margin:0">The day, hour by hour</h3></div>
+<div class="pg-day__ticks" aria-hidden="true"><sc-for list="{{ ticks }}" as="k"><span style="left:{{ k.left }}%">{{ k.label }}</span></sc-for></div>
+<div class="pg-day__bar" role="list">
+<sc-for list="{{ day }}" as="b"><div role="listitem" class="pg-day__b {{ b.cls }}" style="flex-grow:{{ b.min }};--m:{{ b.min }}" title="{{ b.tip }}"><span class="pg-day__t">{{ b.start }}</span><b>{{ b.title }}</b><small>{{ b.sub }}</small></div></sc-for>
+</div>
+<div class="pg-day__key"><span class="pg-day__k pg-day__b--hack">Hackathon rounds</span><span class="pg-day__k pg-day__b--sub">Sub-events</span><span class="pg-day__k pg-day__b--open">Ceremonies</span><span class="pg-day__k pg-day__b--break">Breaks</span></div>
+<dl class="pg-day__list" style="margin:0"><sc-for list="{{ day }}" as="b"><div class="pg-day__row"><dt>{{ b.time }}</dt><dd>{{ b.title }}<small>{{ b.sub }}</small></dd></div></sc-for></dl>
+</div>
 </div>
 </section>
 
@@ -332,23 +368,24 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="prizes" class="pg-sec" data-screen-label="Prizes">
 <div class="pg-wrap" style="display:flex;flex-direction:column;gap:48px">
 <div class="pg-head" style="margin:0"><p class="th-eyebrow">prizes</p><h2 class="heading-1">Prizes</h2><p class="body-lg pg-muted">Cash for the top three teams in each category, plus certificates for everyone who takes part.</p></div>
-<div ref="{{ box8Ref }}" style="display:flex;flex-direction:column;gap:16px">
-<h3 class="heading-2" style="margin:0">Seniors (grades 9–12)</h3>
-<div class="pg-g3" data-split>
-<sc-for list="{{ seniorPrizes }}" as="pz"><div class="th-prize {{ pz.cls }}"><div class="th-prize__head"><span class="th-prize__place">{{ pz.place }}<sup>{{ pz.suffix }}</sup></span><span class="th-tag th-tag--sky">Senior</span></div><span class="th-prize__amount">{{ pz.amount }}</span><p class="th-prize__extra">{{ pz.extra }}</p></div></sc-for>
+<div ref="{{ box8Ref }}" style="display:flex;flex-direction:column;gap:32px">
+<div class="pg-seg" role="group" aria-label="Category">
+<button type="button" data-cat="senior" aria-pressed="{{ catSenior }}" onclick="{{ setCat }}">Seniors<span class="pg-seg__x"> (grades 9–12)</span></button>
+<button type="button" data-cat="junior" aria-pressed="{{ catJunior }}" onclick="{{ setCat }}">Juniors<span class="pg-seg__x"> (grades 6–8)</span></button>
 </div>
-</div>
-<div ref="{{ box9Ref }}" style="display:flex;flex-direction:column;gap:16px">
-<h3 class="heading-2" style="margin:0">Juniors (grades 6–8)</h3>
-<div class="pg-g3" data-split>
-<sc-for list="{{ juniorPrizes }}" as="pz"><div class="th-prize {{ pz.cls }}"><div class="th-prize__head"><span class="th-prize__place">{{ pz.place }}<sup>{{ pz.suffix }}</sup></span><span class="th-tag th-tag--sky">Junior</span></div><span class="th-prize__amount">{{ pz.amount }}</span><p class="th-prize__extra">{{ pz.extra }}</p></div></sc-for>
+<ol class="pg-podium" data-split>
+<sc-for list="{{ podium }}" as="pz"><li class="pg-podium__p {{ pz.cls }}"><span class="pg-podium__place">{{ pz.place }}<sup>{{ pz.suffix }}</sup> place</span><span class="pg-podium__amt">{{ pz.amount }}</span><p class="pg-podium__x">{{ pz.extra }}</p><span class="pg-podium__step" aria-hidden="true">{{ pz.place }}</span></li></sc-for>
+</ol>
+<div class="pg-day__key" style="margin-top:-8px"><span class="th-eyebrow">sub-events, on finals day · one person each</span></div>
+<div class="th-stats pg-facts pg-subprizes">
+<sc-for list="{{ subPrizes }}" as="s"><div class="th-stat"><span class="th-stat__value">{{ s.first }}</span><span class="th-stat__label">{{ s.name }} · 1st, then {{ s.second }} and {{ s.third }}</span></div></sc-for>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <h3 class="heading-3" style="margin:0">Where {{ potTotal }} comes from</h3>
 <p class="body pg-muted">Cash prizes add up to {{ potTotal }}: {{ potHack }} across the two hackathon categories and {{ potSub }} across the three sub-events. Every participant gets a certificate.</p>
 </div>
-<div class="th-card" ref="{{ box10Ref }}" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<div class="th-card" ref="{{ box9Ref }}" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
 <div style="display:flex;flex-direction:column;gap:8px"><p class="th-eyebrow">judging</p><h3 class="th-card__title">Criteria and rules</h3><p class="th-card__body">Placeholder. The judging criteria, submission rules and code of conduct are published before registration opens.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="th-btn th-btn--secondary th-btn--sm" href="Rules.dc.html">Read the rules</a><a class="th-btn th-btn--ghost th-btn--sm" href="AIPolicy.dc.html">AI policy</a></div>
 </div>
@@ -358,7 +395,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <!-- 7. Sponsors (placeholders) -->
 <section id="sponsors" class="pg-sec" data-screen-label="Sponsors">
 <div class="pg-wrap">
-<div ref="{{ box11Ref }}">
+<div ref="{{ box10Ref }}">
 <div class="pg-head"><p class="th-eyebrow">sponsors</p><h2 class="heading-1">Sponsors</h2><p class="body-lg pg-muted">The people who make the prizes, the food and the day possible.</p></div>
 <div class="pg-logos">
 <div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div><div class="pg-logo">Sponsor logo</div>
@@ -372,7 +409,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section id="faq" class="pg-sec" data-screen-label="FAQ">
 <div class="pg-wrap pg-g2">
 <div class="pg-head" style="margin:0"><p class="th-eyebrow">faq</p><h2 class="heading-1">Questions</h2><p class="body-lg pg-muted">Anything else, write to <a href="mailto:{{ email }}">{{ email }}</a>.</p></div>
-<div ref="{{ box12Ref }}" data-brk-top>
+<div ref="{{ box11Ref }}" data-brk-top>
 <details class="pg-faq" ontoggle="{{ remeasure }}"><summary>Who can take part?</summary><p>Students in grades 6 to 12. Grades 6–8 compete as Juniors and grades 9–12 as Seniors. A team's category is set by its oldest member.</p></details>
 <details class="pg-faq" ontoggle="{{ remeasure }}"><summary>Does it cost anything?</summary><p>No. Registration, the build week and the finals day are free.</p></details>
 <details class="pg-faq" ontoggle="{{ remeasure }}"><summary>How big can a team be?</summary><p>One to four people. One person registers for the whole team.</p></details>
@@ -390,7 +427,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <!-- 9. Team (placeholders) -->
 <section id="team" class="pg-sec" data-screen-label="Team">
 <div class="pg-wrap">
-<div ref="{{ box13Ref }}">
+<div ref="{{ box12Ref }}">
 <div class="pg-head"><p class="th-eyebrow">organisers</p><h2 class="heading-1">The team</h2><p class="body-lg pg-muted">Organised by students at The International School Bangalore.</p></div>
 <div class="pg-team" data-split>
 <div class="pg-person"><span class="pg-avatar"></span><b>Advait Razdan</b><span>Chief organiser</span></div>
@@ -407,7 +444,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <!-- 10. Register: in-page form. Posts JSON to EVENT.registerEndpoint when set. -->
 <section id="register" class="pg-sec" data-screen-label="Register" style="border-bottom:0">
 <div class="pg-wrap">
-<div class="pg-band" ref="{{ box14Ref }}">
+<div class="pg-band" ref="{{ box13Ref }}">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p class="th-eyebrow">{{ regEyebrow }}</p>
 <h2 class="display-lg" style="margin:0">Bring your team.</h2>
@@ -771,10 +808,28 @@ const PRIZES = { // Budget.xlsx
 const fmtINR = n => { const s = String(Math.round(n)); if (s.length <= 3) return '₹' + s; return '₹' + s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3); };
 const rupees = s => Number(String(s).replace(/[^\d]/g, ''));
 const POT = { hack: [...PRIZES.senior, ...PRIZES.junior].reduce((a, r) => a + rupees(r[2]), 0), sub: PRIZES.sub.reduce((a, r) => a + r[1] + r[2] + r[3], 0) }; POT.total = POT.hack + POT.sub;
-const prizeRows = rows => rows.map(([place, suffix, amount, extra], i) => ({ place, suffix, amount, extra, cls: i === 0 ? 'th-prize--first' : '' }));
+// Themes: fill in title + body when announced; an empty title renders as a dimmed "to be announced" row.
+const THEMES = [['', ''], ['', ''], ['', '']]; // PLACEHOLDER
+// Finals day (Day Structure.docx): [start, end, title, detail, kind]. kind: hack | sub | open | break. Times are 12-hour, 7:30 am to 4:15 pm.
+const AGENDA = [
+  ['7:30', '8:30', 'Registration', 'Doors open. Check in your team.', 'open'],
+  ['8:30', '9:00', 'Opening ceremony', '', 'open'],
+  ['9:00', '11:00', 'Prelims', 'Juniors and Seniors', 'hack'],
+  ['11:00', '11:15', 'Break', '', 'break'],
+  ['11:15', '12:15', 'Code It Out · UI/UX Challenge', 'Seniors · Juniors, in parallel', 'sub'],
+  ['12:15', '12:45', 'Lunch', '', 'break'],
+  ['12:45', '1:45', 'Decipher', 'Seniors', 'sub'],
+  ['1:45', '3:45', 'Final round', 'Juniors and Seniors', 'hack'],
+  ['3:45', '4:15', 'Prizes and closing', '', 'open']
+];
+const toMin = t => { const [h, m] = t.split(':').map(Number); return (h < 7 ? h + 12 : h) * 60 + m; };
+const DAY0 = toMin(AGENDA[0][0]), DAY1 = toMin(AGENDA[AGENDA.length - 1][1]);
+const DAY = AGENDA.map(([s, e, title, sub, kind]) => { const min = toMin(e) - toMin(s); return { min, start: s, time: s + ' – ' + e, title, sub, tip: s + ' – ' + e + ' ' + title + (sub ? ' (' + sub + ')' : ''), cls: 'pg-day__b--' + kind + (min < 45 ? ' pg-day__b--s' : '') }; });
+const TICKS = []; for (let m = Math.ceil(DAY0 / 60) * 60; m <= DAY1; m += 60) TICKS.push({ left: (m - DAY0) / (DAY1 - DAY0) * 100, label: String(m / 60 > 12 ? m / 60 - 12 : m / 60) });
 
 class Component extends DCLogic {
-  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false };
+  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior' };
+  setCat = (e) => this.setState({ prizeCat: e.currentTarget.dataset.cat }, () => this.onScroll()); // the podium height can change, so the bracket boxes are re-measured
   cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef();
   // Prize pot count-up: once, when 60% of the number is in view, 1.6 s ease-out written straight to the DOM; the single setState at the end lets the render own the final figure.
   startPot = () => { const el = this.potRef.current; if (!el || this.potRun) return; this.potRun = true; const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T = 1600, t0 = performance.now(); const step = now => { const k = rm ? 1 : Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtINR(POT.total * e); if (k < 1) requestAnimationFrame(step); else this.setState({ potDone: true }); }; requestAnimationFrame(step); };
@@ -836,7 +891,10 @@ class Component extends DCLogic {
       cdD: cd.parts.d, cdH: cd.parts.h, cdM: cd.parts.m, cdS: cd.parts.s, cdLabel: cd.label, cdTitle: cd.title, cdDRef: this.cdDRef, cdHRef: this.cdHRef, cdMRef: this.cdMRef, cdSRef: this.cdSRef, cdLabRef: this.cdLabRef, cdWhenRef: this.cdWhenRef, subRef: this.subRef,
       potRef: this.potRef, potText: this.state.potDone ? fmtINR(POT.total) : '₹0', potCls: this.state.potDone ? 'pg-pot__num--lit' : '', potTotal: fmtINR(POT.total), potHack: fmtINR(POT.hack), potSub: fmtINR(POT.sub),
       regCloseText: fmtWhen(EVENT.regCloses), submitText: fmtWhen(EVENT.submitDeadline), email: EVENT.email,
-      phases, seniorPrizes: prizeRows(PRIZES.senior), juniorPrizes: prizeRows(PRIZES.junior),
+      phases, podium: PRIZES[this.state.prizeCat].map(([place, suffix, amount, extra]) => ({ place, suffix, amount, extra, cls: 'pg-podium__p--' + place })), catSenior: this.state.prizeCat === 'senior', catJunior: this.state.prizeCat === 'junior', setCat: this.setCat,
+      subPrizes: PRIZES.sub.map(([name, a, b, c]) => ({ name, first: fmtINR(a), second: fmtINR(b), third: fmtINR(c) })),
+      themes: THEMES.map(([title, body], i) => ({ n: pad2(i + 1), title: title || 'To be announced', body: body || 'Announced with registration. Open to Juniors and Seniors.', tag: title ? 'theme ' + pad2(i + 1) : fmtDate(EVENT.regOpens, true), cls: title ? 'pg-themes__r--live' : 'pg-themes__r--tba' })),
+      regOpensText: fmtDate(EVENT.regOpens), day: DAY, ticks: TICKS,
       regEyebrow: open ? 'registrations close ' + fmtDate(EVENT.regCloses, true) : now < new Date(EVENT.regOpens).getTime() ? 'registration opens ' + fmtDate(EVENT.regOpens, true) : 'registration closed',
       regOpen: open && !done, regDone: done, regClosed: !open,
       regClosedText: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens on ' + fmtWhen(EVENT.regOpens) + '.' : 'Registration closed on ' + fmtDate(EVENT.regCloses) + '. See you on 30 Jan.',
@@ -844,7 +902,7 @@ class Component extends DCLogic {
       kindTeam: kind === 'team', kindSub: kind === 'sub', err: errCls, hint, regBusy: this.state.regBusy, submitLabel: this.state.regBusy ? 'Sending' : kind === 'team' ? 'Register your team' : 'Register for the sub-event'
     };
   }
-  heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 15 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
+  heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 14 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
   onScroll = () => {
     const el = this.heroRef.current; if (!el) return;
     this.geo();
