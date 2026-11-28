@@ -56,19 +56,17 @@ scroll pill over PR 0–0.03; plus a printed "open to" spec label (grades / team
 board plane right of the cable at x −470..−50, always ink, nothing powers it. (b) Widest view
 (2.2–3.0 screens): three modules, parts of kind `disp` / `sub` that light when the charge
 distance D reaches their `at` (a part lights at P = PC·(0.02 + at/DT·0.6)): `INFO.A`, a display
-module with the prize pot (geometry: see Playhead below), lit at D 900 (as the charge
+module with the prize pot (geometry: see Playhead below), lit at D 1580 (as the charge
 runs along the bundle on its top edge); `INFO.S`, the three sub-events (name, band, start) in the pocket under the top bundle at
 x 716..1166, y 720..1160, lit at 2350 (≈2.3); `INFO.B`, an LED clock module with the finals date
 and doors time below the chip, lit at 2750 (≈2.5); the chip lights at 3765 (≈3.5). The FIXED mem
 (1000,960), mem (1000,1560) and ic (1440,1720) were removed for them; `geo()` warns in the
 console if a module sits within a trace's clearance and registers them in `boxes` so smd and vias
-keep clear. Its figures sit as dark zeros (`zeros()`, ₹0,00,000) until A lights; then `startScramble`
+keep clear. Its figure sits as dark zeros (`zeros()`, ₹0,00,000) until A lights; then `startScramble`
 (from componentDidUpdate, once per page load, not scroll-driven) runs a timed sequence through
-refs, TextScramble-style with random 0/1 glyphs re-drawn every 50 ms so the binary reads: a 0.45 s
-beat with the box lit, the pot unscrambles over 1.2 s, a 0.6 s pause, the hackathon share 0.9 s, a
-pause, the sub-events share. `state.scr` is the phase (0–4); each setState hands the previous
-figure's final text to the render and lights the next one (dim zeros until its turn); the hook's
-count-up uses the same ref-writing pattern. Reduced motion shows the figures at once. Advait may yet prefer a count-up here instead. (c) Chip frame: the
+refs, TextScramble-style with random 0/1 glyphs re-drawn every 50 ms so the binary reads: a 0.3 s
+beat with the box lit, the pot unscrambles over 0.8 s. `state.scr` is the phase (0 dormant, 1 scrambling, 2 done, 3 sub-events lit, 4 clock lit); the
+hook's count-up uses the same ref-writing pattern. Reduced motion shows the figures at once. Advait may yet prefer a count-up here instead. (c) Chip frame: the
 face's sub-line is the date + a live registration line (`regLine`). Nothing else is printed
 around the chip (a timeline legend there was tried and dropped: no timeline on the board). Labels
 are small flat text planes, dimmed per leaf with `boardOp`, lit by a colour switch (never opacity
@@ -83,26 +81,30 @@ keyframe, `g.PRs·SV·vh`), the autoplay's own value from there to `yLogo` (the 
 first time calls `startAuto`: one anime.js `createTimeline` (vendored `landing/anime.umd.min.js`,
 UMD global `anime`) tweens `auto.y` through the beats in `AUTO`: one linear segment at `draw`
 (0.06 P/s) from the split until the chip lights, so the traces run at one constant speed while the
-camera pulls out (the wide keyframe is 0.06 P after the split, so that takes a second) and the
-modules boot; then `dive` 1 s onto the chip (deliberately faster), `bars` 5 s, `logo` 2.5 s;
+camera pulls out (the wide keyframe is 0.11 P after the split, so the pull-out takes 1.8 s, and the pot lights, D 1580, the moment the camera arrives) and the
+modules boot; then `dive` 1.2 s onto the chip (deliberately faster), `bars` 5 s, `logo` 2.5 s;
 `onUpdate` feeds `heroVals`; while it runs the page is locked (wheel/touch/scroll keys swallowed, a scroll that slips
 through is clamped back to ySplit in `onScroll`; a jump over 3vh, the skip button or a nav link,
 ends it via `finishAuto`). A restored position past the split and reduced motion count as already
 played. Scrolling back above the split re-arms it (and `resetSeq` darkens the modules), so the next
 crossing replays; the frame jumps from the logo to the split there, by design. The wide keyframe
-right after the split is `WIDE` = `[1400, CY + 450, 0.5, 55, 0]` (0.5 is the zoom floor in fitT) (pull-out quick, lower modules
+right after the split is `WIDE` = `[1400, CY + 340, 0.56, 55, 0]` (the bundle under the pot is the last thing in frame at the bottom; 0.5 is the zoom floor in fitT) (pull-out quick, lower modules
 in frame), and `CAM_LOOP` = 'hold' repeats it at `cp·PC`, so the camera stands still until the
-chip lights, then one keyframe sweeps onto the chip and the 'drift' landing finishes ('early' and
+chip lights, then the loop runs inside the dive (left + lift, right + down) and the 'drift' landing finishes ('early' and
 'classic' are still in `CAM_LOOPS`). `cam()` uses monotone (Fritsch–Carlson style) tangents:
 no overshoot between unevenly spaced keyframes, and two equal keyframes are a true hold. The module sequence (`startSeq`, phases in `state.scr`) is an
 anime.js timeline of `.call`s started when the pot lights (D 1300, on the autoplay's clock):
-0.3 s beat, pot scramble 0.8 s on a `createTimer`, 0.4 s, hackathon 0.6 s, 0.4 s, sub-events
-0.6 s, then phase 5 lights the sub-events module (+0.4 s) and phase 6 the clock (+0.6 s). Layout for this: the
+0.3 s beat, pot scramble 0.8 s on a `createTimer` (the module shows one figure, the total; the
+hackathon / sub-event split was dropped on 28 Nov 2026 for pace), then phase 3 lights the
+sub-events module (1.5 s after the pot lit) and phase 4 the clock (2.1 s). When an info module
+lights, its face's `data-flash` flips to 1 and the `pgflash` keyframes flare the rim thick and
+white with an outer glow, easing back to the 2px rim (`--rim`) in 1.1 s, so each light-up reads
+against everything else coming on (Advait's ask); reduced motion skips it. Layout for this: the
 middle bundle M1 is straight, BA runs along the pot's top edge to an IC right of it, SB crosses the
-board at y 2339; the sub-events module is at x 740..1580, y 1310..1760 and the pot at y 1870..2290.
+board at y 2339; the sub-events module is at x 740..1580, y 1310..1760 and the pot at y 1870..2170.
 
 Camera loop onto the chip is switchable: `CAM_LOOP` = 'hold' (current since 28 Nov 2026: the wide
-view stands still until the chip lights, then one fast sweep onto the chip), 'early' (drift + lift
+view stands still until the chip lights, then a fast left-lift-right loop onto the chip), 'early' (drift + lift
 begin before the chip lights, on an arc; current 25–28 Nov) or 'classic' (the path up to 25 Nov
 2026); all keyframe sets live in `CAM_LOOPS` next to it, so a revert is a one-word change. The landing at PQ0 is switchable
 too: `CAM_LANDING` = 'drift' (current: keeps the loop's momentum, swings past the chip, settles
