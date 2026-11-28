@@ -800,14 +800,14 @@ function build() {
   return { lines, chipAt, dMax, main, OUT, targets: T, B };
 }
 
-// Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see scramble()); S, the three sub-events in the pocket under the top bundle; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub' that light when the charge distance D reaches `at`, chosen so they boot in sequence as the view opens (A 1000, just after the charge passes the bundle above it; S 2350; B 2750; the chip lights at 3765). The FIXED mem at (1000,960), mem at (1000,1560) and ic at (1440,1720) were removed to make room. The labels' markup is in the template; this is the single source of their geometry.
+// Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see startSeq); S, the three sub-events above it; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub'. A lights when the charge distance D reaches its `at` (900, as the charge runs along the bundle on its top edge; on the autoplay's clock that is under a second after the split); S and B light from the module sequence (state.scr phases 5 and 6), so their `at` is Infinity. The FIXED mem at (1000,1560) and ic at (1440,1720) were removed to make room; the middle bundle M1 runs straight, BA turns along the pot's top edge and SB crosses lower for the same reason. The labels' markup is in the template; this is the single source of their geometry.
 const INFO = {
   S: { info: 'S', kind: 'sub', x: 740, y: 1310, w: 840, d: 450, h: 8, r: 8, at: Infinity },
-  A: { info: 'A', kind: 'disp', x: 740, y: 1870, w: 840, d: 420, h: 10, r: 8, at: 1300 },
+  A: { info: 'A', kind: 'disp', x: 740, y: 1870, w: 840, d: 420, h: 10, r: 8, at: 900 },
   B: { info: 'B', kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: Infinity }
 };
-// After the three lines split, the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats, in ms. zoom: pull out to the wide view; dwell: the wide view while the traces draw and the modules boot; loop: the camera loop and the dive onto the chip; bars: the three bars grow, run, fall and hand off; logo: the pinwheel and the wordmark. Scroll takes over at AUTO_Q2 (the logo frame).
-const AUTO = { zoom: 1200, dwell: 7500, loop: 4000, bars: 5000, logo: 2500 }, AUTO_Q2 = 0.8;
+// After the three lines split, the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats. draw: the playhead rate (board-story P per second) from the split until the chip lights, one constant speed for the traces while the camera pulls out (the wide keyframe is 0.06 P after the split, so that takes a second) and the modules boot; dive (ms): the sweep onto the chip, deliberately faster; bars (ms): the three bars grow, run, fall and hand off; logo (ms): the pinwheel and the wordmark. Scroll takes over at AUTO_Q2 (the logo frame).
+const AUTO = { draw: 0.06, dive: 1500, bars: 5000, logo: 2500 }, AUTO_Q2 = 0.8;
 const FIXED = [
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
@@ -829,7 +829,9 @@ const REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: 
 // Camera loop onto the chip (keyframes [P, x, y, zoom, rotateX, rotateZ] between the wide view and the top-down landing at PQ0).
 // Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
 // run bottom-right -> top-left, loop late); 'early' = the drift left and lift begin before the chip lights, on an arc.
-const CAM_LOOP = 'early';
+const CAM_LOOP = 'hold';
+// The wide view right after the split; the 'hold' loop keeps exactly this framing until the chip lights (identical keyframes = a still camera, see the monotone tangents in cam()).
+const WIDE = [1200, CY + 280, 0.68, 55, 0];
 // Landing on the chip at PQ0. 'flat' = the camera stops over the chip and looks straight down (the path up to 25 Nov 2026);
 // 'drift' = it keeps the loop's momentum: swings a little past the chip, settles back with some tilt left and the roll already begun.
 const CAM_LANDING = 'drift';
@@ -849,6 +851,11 @@ const CAM_LOOPS = {
   ],
   // 'early': the drift left and the lift happen while the view is still wide (before the chip lights); from the chip
   // lighting on, the focus closes in on the chip while the tilt drops, so the chip stays fully in frame the whole way.
+  // 'hold' (28 Nov 2026, Advait: no zooming in before the dive): the wide view is held until the chip lights, then one fast sweep lifts and closes onto the chip (the 'drift' landing finishes it).
+  hold: (cp, PQ0, CX, CCY) => [
+    [cp * PC, ...WIDE],
+    [(cp + 0.05) * PC, 1480, CY + 40, 1.0, 42, 0]
+  ],
   early: (cp, PQ0, CX, CCY) => [
     [(cp - 0.1) * PC, 1380, CY + 220, 0.64, 55, 0],
     [(cp - 0.07) * PC, 1180, CY + 160, 0.60, 56, 0],
@@ -937,7 +944,7 @@ class Component extends DCLogic {
   state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior', scr: 0 };
   setCat = (e) => this.setState({ prizeCat: e.currentTarget.dataset.cat }, () => this.onScroll()); // the podium height can change, so the bracket boxes are re-measured
   cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef(); potARef = React.createRef(); hackARef = React.createRef(); subARef = React.createRef();
-  // Module sequence (anime.js). When the prize module lights, one timeline of timed calls runs once: a beat, the pot unscrambles from binary (1.2 s), a pause, the hackathon share (0.9 s), a pause, the sub-events share, then the sub-events module lights (phase 5) and the clock (phase 6). state.scr is the phase; each setState hands the previous figure's final text to the render; the scramble frames are written straight to the DOM. Scramble rule as motion-primitives' TextScramble: the revealed prefix grows with progress, the rest is random 0/1 redrawn every 50 ms, the rupee sign and commas stay put. Rewinding past the pot (resetSeq) stops everything and the modules go dark. Reduced motion: everything lit at once.
+  // Module sequence (anime.js). When the prize module lights, one timeline of timed calls runs once: a 0.3 s beat, the pot unscrambles from binary (0.8 s), a 0.4 s pause, the hackathon share (0.6 s), a pause, the sub-events share, then the sub-events module lights (phase 5) and the clock (phase 6). state.scr is the phase; each setState hands the previous figure's final text to the render; the scramble frames are written straight to the DOM. Scramble rule as motion-primitives' TextScramble: the revealed prefix grows with progress, the rest is random 0/1 redrawn every 50 ms, the rupee sign and commas stay put. Rewinding past the pot (resetSeq) stops everything and the modules go dark. Reduced motion: everything lit at once.
   scrambleTo(el, text, dur) { let tick = -1, rnd = ''; const t = anime.createTimer({ duration: dur, onUpdate: self => { const k = self.progress, n = Math.floor(k * text.length), tk = Math.floor(self.currentTime / 50); if (tk !== tick) { tick = tk; rnd = ''; for (let i = 0; i < text.length; i++) rnd += Math.random() < 0.5 ? '0' : '1'; } let out = ''; for (let i = 0; i < text.length; i++) { const ch = text[i]; out += i < n || ch === '₹' || ch === ',' ? ch : rnd[i]; } if (el) el.textContent = out; }, onComplete: () => { if (el) el.textContent = text; } }); this.seqTimers.push(t); }
   seqRun = false; seq = null; seqTimers = [];
   startSeq = () => {
@@ -945,10 +952,10 @@ class Component extends DCLogic {
     if (REDUCED() || !window.anime) { this.setState({ scr: 6 }); return; }
     const total = fmtINR(POT.total), hack = fmtINR(POT.hack), sub = fmtINR(POT.sub), S = k => () => this.setState({ scr: k });
     const tl = anime.createTimeline({ autoplay: false });
-    tl.call(S(1), 450).call(() => this.scrambleTo(this.potARef.current, total, 1200), 450)
-      .call(S(2), 2250).call(() => this.scrambleTo(this.hackARef.current, hack, 900), 2250)
-      .call(S(3), 3750).call(() => this.scrambleTo(this.subARef.current, sub, 900), 3750)
-      .call(S(4), 4650).call(S(5), 5150).call(S(6), 6050);
+    tl.call(S(1), 300).call(() => this.scrambleTo(this.potARef.current, total, 800), 300)
+      .call(S(2), 1500).call(() => this.scrambleTo(this.hackARef.current, hack, 600), 1500)
+      .call(S(3), 2500).call(() => this.scrambleTo(this.subARef.current, sub, 600), 2500)
+      .call(S(4), 3100).call(S(5), 3500).call(S(6), 4100);
     this.seq = tl; tl.play();
   };
   resetSeq = () => { this.seqRun = false; if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; if (this.state.scr) this.setState({ scr: 0 }); };
@@ -1037,7 +1044,7 @@ class Component extends DCLogic {
     a.state = 'running'; a.y = m.ySplit; this.lock();
     if (!window.anime) { console.warn('[hero] anime.js missing, skipping the autoplay'); this.finishAuto(); return; }
     const tl = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' }, onUpdate: () => this.setState(this.heroVals(a.y, true)), onComplete: () => this.finishAuto() });
-    tl.add(a, { y: yP(g.pSplit + 0.06), duration: AUTO.zoom }).add(a, { y: yP((cp - 0.1) * PC), duration: AUTO.dwell }).add(a, { y: yP(PQ0), duration: AUTO.loop }).add(a, { y: yP(1), duration: AUTO.bars }).add(a, { y: m.yLogo, duration: AUTO.logo });
+    tl.add(a, { y: yP(cp * PC), duration: (cp * PC - g.pSplit) / AUTO.draw * 1000 }).add(a, { y: yP(PQ0), duration: AUTO.dive }).add(a, { y: yP(1), duration: AUTO.bars }).add(a, { y: m.yLogo, duration: AUTO.logo });
     a.tl = tl; tl.play();
   }
   finishAuto() { const a = this.auto; if (a.tl) { a.tl.pause(); a.tl = null; } a.state = 'done'; this.unlock(); if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; this.seqRun = true; this.setState(Object.assign({ scr: 6 }, this.heroVals(this.yT, true))); }
@@ -1424,7 +1431,7 @@ class Component extends DCLogic {
     const K0 = [
       [0.00, 400, CY, 2.2, 56, 0],
       [pSplit, 600, CY, 2.0, 56, 0],
-      [pSplit + 0.06, 1200, CY + 280, 0.68, 55, 0],
+      [pSplit + 0.06, ...WIDE],
       ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
       ...CAM_LANDINGS[CAM_LANDING](cp, PQ0, CX, CCY),
       [0.70, 2480, CY, 1.4, 58, 36],
@@ -1439,8 +1446,11 @@ class Component extends DCLogic {
       let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
       const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
       const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
-      const m1 = i > 0 ? (k2[j] - k0[j]) / (k2[0] - k0[0]) * h : 0;
-      const m2 = i + 2 < K.length ? (k3[j] - k1[j]) / (k3[0] - k1[0]) * h : 0;
+      // Monotone tangents (Fritsch–Carlson style): the mean of the two secants, zero at an extremum or a hold, never more than 3× the smaller secant, so the camera neither overshoots a keyframe nor drifts between two equal ones.
+      const sl = (a, b) => (b[j] - a[j]) / ((b[0] - a[0]) || 1e-9), d1 = sl(k1, k2);
+      const mono = (dA, dB) => dA * dB <= 0 ? 0 : Math.sign(dA) * Math.min(Math.abs(dA + dB) / 2, 3 * Math.min(Math.abs(dA), Math.abs(dB)));
+      const m1 = (i > 0 ? mono(sl(k0, k1), d1) : 0) * h;
+      const m2 = (i + 2 < K.length ? mono(d1, sl(k2, k3)) : 0) * h;
       const t2 = t * t, t3 = t2 * t;
       return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
     };
