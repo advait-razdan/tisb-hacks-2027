@@ -14,7 +14,8 @@ They run in any browser from `scripts/serve.py`. Keep the `<script src="./suppor
 head line exactly as is.
 
 ## The hero, in order
-The hero is 864vh. `PR` = raw scroll fraction (`y / (SV·vh)`, `SV = SV0 + PWV` = 6.4 + 0.64); the
+The hero's progress is a function of a hero-y (see "Playhead" below; up to the split it is the real
+scroll, then an autoplay clock, then the real scroll again). `PR` = hero-y fraction (`y / (SV·vh)`, `SV = SV0 + PWV` = 6.4 + 0.64); the
 first `PW` (= PWV/SV ≈ 0.09) of it is the USB-C power phase, and `P = lin(PW, 1, PR)` is the board
 story below, so every P-keyed timing (chipP, PQ0, the loop) is untouched by the phase. Camera
 keyframes for the phase are in PR; the board story's `K0` is remapped through `rp()`.
@@ -55,8 +56,8 @@ scroll pill over PR 0–0.03; plus a printed "open to" spec label (grades / team
 board plane right of the cable at x −470..−50, always ink, nothing powers it. (b) Widest view
 (2.2–3.0 screens): three modules, parts of kind `disp` / `sub` that light when the charge
 distance D reaches their `at` (a part lights at P = PC·(0.02 + at/DT·0.6)): `INFO.A`, a display
-module with the prize pot at x 730..1410, y 1400..1760, lit at D 1000 (≈1.4 screens, right after
-the charge passes the bundle above it, while the module is biggest on screen); `INFO.S`, the three sub-events (name, band, start) in the pocket under the top bundle at
+module with the prize pot (geometry: see Playhead below), lit at D 1300 (as the charge
+runs along the bundle on its top edge); `INFO.S`, the three sub-events (name, band, start) in the pocket under the top bundle at
 x 716..1166, y 720..1160, lit at 2350 (≈2.3); `INFO.B`, an LED clock module with the finals date
 and doors time below the chip, lit at 2750 (≈2.5); the chip lights at 3765 (≈3.5). The FIXED mem
 (1000,960), mem (1000,1560) and ic (1440,1720) were removed for them; `geo()` warns in the
@@ -73,6 +74,27 @@ around the chip (a timeline legend there was tried and dropped: no timeline on t
 are small flat text planes, dimmed per leaf with `boardOp`, lit by a colour switch (never opacity
 on a 3D parent). Phones (<720px): the facts join the flat block, and `.pg-cap` shows the module
 text / the chip's lines as a caption while each is on screen.
+
+Playhead (28 Nov 2026, Advait's call: after the three lines split, the hero runs itself). `ph(y)` maps
+the real position to the hero-y every state read goes through: real y up to `ySplit` (the split
+keyframe, `g.PRs·SV·vh`), the autoplay's own value from there to `yLogo` (the logo frame, q2 =
+`AUTO_Q2` = 0.8), and `yLogo + (y − ySplit)` after. So the hero section is only
+`100vh + ySplit + 0.12vh` tall (`heroH`): the autoplayed middle costs no scroll. Crossing ySplit the
+first time calls `startAuto`: one anime.js `createTimeline` (vendored `landing/anime.umd.min.js`,
+UMD global `anime`) tweens `auto.y` through the beats in `AUTO` (zoom 1.2 s to the wide view, dwell
+7.5 s, loop 4 s to the chip, bars 5 s, logo 2.5 s; linear, one `.add` each), `onUpdate` feeds
+`heroVals`; while it runs the page is locked (wheel/touch/scroll keys swallowed, a scroll that slips
+through is clamped back to ySplit in `onScroll`; a jump over 3vh, the skip button or a nav link,
+ends it via `finishAuto`). A restored position past the split and reduced motion count as already
+played. Scrolling back above the split re-arms it (and `resetSeq` darkens the modules), so the next
+crossing replays; the frame jumps from the logo to the split there, by design. The wide keyframe
+right after the split is `[pSplit + 0.06, 1200, CY + 280, 0.68, 55]` so the pull-out is quick
+and the lower modules are in frame. The module sequence (`startSeq`, phases in `state.scr`) is an
+anime.js timeline of `.call`s started when the pot lights (D 1300, on the autoplay's clock):
+0.45 s beat, pot scramble 1.2 s on a `createTimer`, 0.6 s, hackathon 0.9 s, 0.6 s, sub-events
+0.9 s, then phase 5 lights the sub-events module and phase 6 the clock. Layout for this: the
+middle bundle M1 is straight, BA runs along the pot's top edge to an IC right of it, SB crosses the
+board at y 2339; the sub-events module is at x 740..1580, y 1310..1760 and the pot at y 1870..2290.
 
 Camera loop onto the chip is switchable: `CAM_LOOP` = 'early' (current: drift + lift begin
 before the chip lights, on an arc) or 'classic' (the path up to 25 Nov 2026); both keyframe sets

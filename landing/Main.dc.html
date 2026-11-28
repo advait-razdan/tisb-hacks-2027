@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TISB Hacks 2027 — landing</title>
 <script src="./support.js"></script>
+<script src="./anime.umd.min.js"></script>
 <link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/tokens.css">
 <link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/components.css">
 </head>
@@ -191,7 +192,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <a href="#about" onclick="{{ closeMenu }}">About</a><a href="#themes" onclick="{{ closeMenu }}">Themes</a><a href="#timeline" onclick="{{ closeMenu }}">Timeline</a><a href="#sub-events" onclick="{{ closeMenu }}">Sub-events</a><a href="#prizes" onclick="{{ closeMenu }}">Prizes</a><a href="#sponsors" onclick="{{ closeMenu }}">Sponsors</a><a href="#faq" onclick="{{ closeMenu }}">FAQ</a><a href="#register" onclick="{{ closeMenu }}">{{ ctaLabel }}</a>
 </nav>
 </sc-if>
-<section ref="{{ heroRef }}" id="top" data-screen-label="Hero" style="position:relative;height:864vh;z-index:1">
+<section ref="{{ heroRef }}" id="top" data-screen-label="Hero" style="position:relative;height:{{ heroH }};z-index:1">
 <div style="position:sticky;top:0;height:100vh;overflow:hidden">
 <div style="position:absolute;inset:0;perspective:2000px;perspective-origin:50% 30%">
 <div style="position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d;transform:{{ fitT }}">
@@ -240,12 +241,12 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:14px 0;border-top:2px solid #2b3858"><span style="font-family:var(--font-mono);font-size:24px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:#8e9bb3">{{ f.k }}</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:60px;line-height:1;color:#e9f4ff;font-variant-numeric:tabular-nums">{{ f.v }}</span></div>
 </sc-for>
 </div>
-<div style="position:absolute;left:{{ ia.x }}px;top:{{ ia.y }}px;width:{{ ia.w }}px;height:{{ ia.h }}px;box-sizing:border-box;padding:28px 40px 26px;display:flex;flex-direction:column;transform:{{ ia.zt }};opacity:{{ boardOp }}">
-<div style="font-family:var(--font-mono);font-size:28px;line-height:34px;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">prize pot · {{ nPrizes }} prizes</div>
-<div style="margin:auto 0;font-family:var(--font-subhead);font-weight:700;font-size:110px;line-height:1;letter-spacing:-.02em;color:{{ ia.num }};text-shadow:{{ ia.halo }};font-variant-numeric:tabular-nums;white-space:nowrap" ref="{{ potARef }}">{{ potScrText }}</div>
+<div style="position:absolute;left:{{ ia.x }}px;top:{{ ia.y }}px;width:{{ ia.w }}px;height:{{ ia.h }}px;box-sizing:border-box;padding:30px 44px 28px;display:flex;flex-direction:column;transform:{{ ia.zt }};opacity:{{ boardOp }}">
+<div style="font-family:var(--font-mono);font-size:30px;line-height:36px;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">prize pot · {{ nPrizes }} prizes</div>
+<div style="margin:auto 0;font-family:var(--font-subhead);font-weight:700;font-size:136px;line-height:1;letter-spacing:-.02em;color:{{ ia.num }};text-shadow:{{ ia.halo }};font-variant-numeric:tabular-nums;white-space:nowrap" ref="{{ potARef }}">{{ potScrText }}</div>
 <div style="display:flex;gap:56px;border-top:2px solid {{ ia.line }};padding-top:16px">
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">hackathon</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;min-height:56px;color:{{ ia.hackCol }};font-variant-numeric:tabular-nums" ref="{{ hackARef }}">{{ hackScrText }}</span></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">sub-events</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;min-height:56px;color:{{ ia.subCol }};font-variant-numeric:tabular-nums" ref="{{ subARef }}">{{ subScrText }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">hackathon</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:64px;line-height:1;min-height:64px;color:{{ ia.hackCol }};font-variant-numeric:tabular-nums" ref="{{ hackARef }}">{{ hackScrText }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">sub-events</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:64px;line-height:1;min-height:64px;color:{{ ia.subCol }};font-variant-numeric:tabular-nums" ref="{{ subARef }}">{{ subScrText }}</span></div>
 </div>
 </div>
 <div style="position:absolute;left:{{ ib.x }}px;top:{{ ib.y }}px;width:{{ ib.w }}px;height:{{ ib.h }}px;box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:8px;transform:{{ ib.zt }};opacity:{{ boardOp }}">
@@ -256,10 +257,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="font-family:var(--font-mono);font-size:17px;line-height:22px;letter-spacing:.1em;text-transform:uppercase;color:{{ ib.key }}">doors {{ finDoors }}</div>
 </div>
 </div>
-<div style="position:absolute;left:{{ is.x }}px;top:{{ is.y }}px;width:{{ is.w }}px;height:{{ is.h }}px;box-sizing:border-box;padding:26px 32px 22px;display:flex;flex-direction:column;transform:{{ is.zt }};opacity:{{ boardOp }}">
+<div style="position:absolute;left:{{ is.x }}px;top:{{ is.y }}px;width:{{ is.w }}px;height:{{ is.h }}px;box-sizing:border-box;padding:26px 40px 22px;display:flex;flex-direction:column;transform:{{ is.zt }};opacity:{{ boardOp }}">
 <div style="font-family:var(--font-mono);font-size:26px;line-height:32px;letter-spacing:.1em;text-transform:uppercase;color:{{ is.key }};white-space:nowrap">on the day · {{ nSub }} sub-events</div>
 <sc-for list="{{ subRows }}" as="sr" hint-placeholder-count="0">
-<div style="display:flex;flex-direction:column;gap:8px;padding:20px 0 18px;border-top:2px solid {{ is.line }};margin-top:auto"><span style="font-family:var(--font-subhead);font-weight:600;font-size:42px;line-height:1.05;color:{{ is.ink }};white-space:nowrap">{{ sr.name }}</span><span style="font-family:var(--font-mono);font-size:26px;line-height:30px;letter-spacing:.08em;text-transform:uppercase;color:{{ is.key }}">{{ sr.meta }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:20px 0 18px;border-top:2px solid {{ is.line }};margin-top:auto"><span style="font-family:var(--font-subhead);font-weight:600;font-size:46px;line-height:1.05;color:{{ is.ink }};white-space:nowrap">{{ sr.name }}</span><span style="font-family:var(--font-mono);font-size:28px;line-height:32px;letter-spacing:.08em;text-transform:uppercase;color:{{ is.key }}">{{ sr.meta }}</span></div>
 </sc-for>
 </div>
 
@@ -749,7 +750,7 @@ function build() {
   const tTX = target(TX, 'mem', 120, 70, 14), tTA = target(TA, 'ic', 150, 110, 16);
   T.push(tTX, tTA);
 
-  const M1 = sp(1, [120, 'S', 100, 'E', 220, 'N', 100, 'E', 200]);
+  const M1 = sp(1, [540]); // straight: the sub-events module sits right under it
   const MA = child(M1, [0, 1], [50, 'N', 130, 'E', 150]);
   const MB = child(M1, [2, 3, 4, 5], [{ to: CWX }]);
   B.push(M1, MA, MB);
@@ -758,14 +759,14 @@ function build() {
   const B1 = sp(2, [36, 'S', 300]);
   const BX = child(B1, [4, 5], [70, 'W', 250, 'S', 150]);
   const B2 = child(B1, [0, 1, 2, 3], [210, 'E', 400]);
-  const BA = child(B2, [2, 3], [40, 'S', 170, 'E', 260]);
+  const BA = child(B2, [2, 3], [{ to: 1700 }, 'S', 130]); // runs along the prize module's top edge, then down to its IC right of the module
   const BB = child(B2, [0, 1], [{ to: 1930 }, 'N', { to: CSY }]);
   B.push(B1, BX, B2, BA, BB);
   const tBX = target(BX, 'mem', 120, 70, 14), tBA = target(BA, 'ic', 150, 110, 16);
   T.push(tBX, tBA);
 
   const NB = fromPart(tTX, 'N', 4, [170, 'E', { to: 1840 }, 'S', { to: CNY }]);
-  const SB = fromPart(tBX, 'E', 4, [{ to: 560 }, 'S', 270, 'E', { to: 1990 }, 'N', { to: CSY }]);
+  const SB = fromPart(tBX, 'E', 4, [{ to: 560 }, 'S', 470, 'E', { to: 1990 }, 'N', { to: CSY }]); // crosses the board below the prize module
   const TH = fromPart(tTA, 'N', 6, [{ to: 124 }]);
   const BH2 = fromPart(tBX, 'S', 6, [{ to: BH - 124 }]);
   const TM = fromPart(tTA, 'E', 6, [{ to: 2150 }, 'S', 150]);
@@ -801,10 +802,12 @@ function build() {
 
 // Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see scramble()); S, the three sub-events in the pocket under the top bundle; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub' that light when the charge distance D reaches `at`, chosen so they boot in sequence as the view opens (A 1000, just after the charge passes the bundle above it; S 2350; B 2750; the chip lights at 3765). The FIXED mem at (1000,960), mem at (1000,1560) and ic at (1440,1720) were removed to make room. The labels' markup is in the template; this is the single source of their geometry.
 const INFO = {
-  A: { kind: 'disp', x: 730, y: 1400, w: 680, d: 360, h: 10, r: 8, at: 1000 },
-  S: { kind: 'sub', x: 716, y: 720, w: 450, d: 440, h: 8, r: 8, at: 2350 },
-  B: { kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: 2750 }
+  S: { info: 'S', kind: 'sub', x: 740, y: 1310, w: 840, d: 450, h: 8, r: 8, at: Infinity },
+  A: { info: 'A', kind: 'disp', x: 740, y: 1870, w: 840, d: 420, h: 10, r: 8, at: 1300 },
+  B: { info: 'B', kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: Infinity }
 };
+// After the three lines split, the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats, in ms. zoom: pull out to the wide view; dwell: the wide view while the traces draw and the modules boot; loop: the camera loop and the dive onto the chip; bars: the three bars grow, run, fall and hand off; logo: the pinwheel and the wordmark. Scroll takes over at AUTO_Q2 (the logo frame).
+const AUTO = { zoom: 1200, dwell: 7500, loop: 4000, bars: 5000, logo: 2500 }, AUTO_Q2 = 0.8;
 const FIXED = [
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
@@ -812,6 +815,7 @@ const FIXED = [
   { kind: 'ecap', x: 340, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'ecap', x: 450, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'xtal', x: 2120, y: 1700, w: 110, d: 60, h: 20, r: 30 },
+  { kind: 'mem', x: 1000, y: 960, w: 150, d: 76, h: 14, r: 6 },
   { kind: 'ic', x: 1440, y: 760, w: 120, d: 120, h: 12, r: 6 },
   { kind: 'reg', x: 160, y: 300, w: 130, d: 90, h: 24, r: 6 },
   { kind: 'reg', x: 160, y: 2210, w: 130, d: 90, h: 24, r: 6 },
@@ -933,20 +937,21 @@ class Component extends DCLogic {
   state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior', scr: 0 };
   setCat = (e) => this.setState({ prizeCat: e.currentTarget.dataset.cat }, () => this.onScroll()); // the podium height can change, so the bracket boxes are re-measured
   cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef(); potARef = React.createRef(); hackARef = React.createRef(); subARef = React.createRef();
-  // Prize-pot module: when it lights, a timed sequence (not scroll-driven, once per page load) unscrambles the figures from binary: the pot (1.2 s), a pause, the hackathon share (0.9 s), a pause, the sub-events share. Same rule as motion-primitives' TextScramble: every frame the revealed prefix grows with progress and the rest is drawn from the character set ('01'); the rupee sign and commas stay put. Written straight to the DOM through refs; the one setState at the end hands the final text to the render. Reduced motion: the figures appear at once.
-  scramble(el, text, dur) { return new Promise(res => { const t0 = performance.now(); let tick = -1, rnd = ''; const step = now => { const k = Math.min(1, (now - t0) / dur), n = Math.floor(k * text.length), tk = Math.floor((now - t0) / 50); if (tk !== tick) { tick = tk; rnd = ''; for (let i = 0; i < text.length; i++) rnd += Math.random() < 0.5 ? '0' : '1'; } let out = ''; for (let i = 0; i < text.length; i++) { const ch = text[i]; out += i < n || ch === '₹' || ch === ',' ? ch : rnd[i]; } if (el) el.textContent = out; if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); }); }
-  // Phases (state.scr): 0 dormant, 1 pot scrambling, 2 hackathon scrambling, 3 sub-events scrambling, 4 done. Each setState hands the previous figure's final text to the render and lights the next one; the DOM writes in between are manual.
-  startScramble = async () => {
-    if (this.scrRun) return; this.scrRun = true;
-    const total = fmtINR(POT.total), hack = fmtINR(POT.hack), sub = fmtINR(POT.sub), wait = ms => new Promise(r => setTimeout(r, ms));
-    if (REDUCED()) { this.setState({ scr: 4 }); return; }
-    await wait(450); this.setState({ scr: 1 }); await this.scramble(this.potARef.current, total, 1200);
-    await wait(600); this.setState({ scr: 2 }); await this.scramble(this.hackARef.current, hack, 900);
-    await wait(600); this.setState({ scr: 3 }); await this.scramble(this.subARef.current, sub, 900);
-    this.setState({ scr: 4 });
+  // Module sequence (anime.js). When the prize module lights, one timeline of timed calls runs once: a beat, the pot unscrambles from binary (1.2 s), a pause, the hackathon share (0.9 s), a pause, the sub-events share, then the sub-events module lights (phase 5) and the clock (phase 6). state.scr is the phase; each setState hands the previous figure's final text to the render; the scramble frames are written straight to the DOM. Scramble rule as motion-primitives' TextScramble: the revealed prefix grows with progress, the rest is random 0/1 redrawn every 50 ms, the rupee sign and commas stay put. Rewinding past the pot (resetSeq) stops everything and the modules go dark. Reduced motion: everything lit at once.
+  scrambleTo(el, text, dur) { let tick = -1, rnd = ''; const t = anime.createTimer({ duration: dur, onUpdate: self => { const k = self.progress, n = Math.floor(k * text.length), tk = Math.floor(self.currentTime / 50); if (tk !== tick) { tick = tk; rnd = ''; for (let i = 0; i < text.length; i++) rnd += Math.random() < 0.5 ? '0' : '1'; } let out = ''; for (let i = 0; i < text.length; i++) { const ch = text[i]; out += i < n || ch === '₹' || ch === ',' ? ch : rnd[i]; } if (el) el.textContent = out; }, onComplete: () => { if (el) el.textContent = text; } }); this.seqTimers.push(t); }
+  seqRun = false; seq = null; seqTimers = [];
+  startSeq = () => {
+    if (this.seqRun) return; this.seqRun = true;
+    if (REDUCED() || !window.anime) { this.setState({ scr: 6 }); return; }
+    const total = fmtINR(POT.total), hack = fmtINR(POT.hack), sub = fmtINR(POT.sub), S = k => () => this.setState({ scr: k });
+    const tl = anime.createTimeline({ autoplay: false });
+    tl.call(S(1), 450).call(() => this.scrambleTo(this.potARef.current, total, 1200), 450)
+      .call(S(2), 2250).call(() => this.scrambleTo(this.hackARef.current, hack, 900), 2250)
+      .call(S(3), 3750).call(() => this.scrambleTo(this.subARef.current, sub, 900), 3750)
+      .call(S(4), 4650).call(S(5), 5150).call(S(6), 6050);
+    this.seq = tl; tl.play();
   };
-  // Prize pot count-up: once, when 60% of the number is in view, 1.6 s ease-out written straight to the DOM; the single setState at the end lets the render own the final figure.
-  startPot = () => { const el = this.potRef.current; if (!el || this.potRun) return; this.potRun = true; const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T = 1600, t0 = performance.now(); const step = now => { const k = rm ? 1 : Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtINR(POT.total * e); if (k < 1) requestAnimationFrame(step); else this.setState({ potDone: true }); }; requestAnimationFrame(step); };
+  resetSeq = () => { this.seqRun = false; if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; if (this.state.scr) this.setState({ scr: 0 }); };
   toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
   // The scroll button skips the whole hero: an instant jump, so the cable and board do not flash past.
   skipHero = (e) => { e.preventDefault(); this.snap = true; const el = document.getElementById('hook'); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
@@ -1023,8 +1028,27 @@ class Component extends DCLogic {
   }
   heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 14 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
   // The hero's progress (PR, P, q, q2) for a scroll position y inside the hero; only the values that moved (all of them when exact: the follower's last step).
+  // Playhead. The hero's progress comes from a hero-y that is the real scroll position up to the split (ySplit), the autoplay's own clock from there to the logo frame (yLogo), and the real position shifted by the gap after that. So the document distance of the hero is ySplit + the short stretch after the logo frame (heroH), and the autoplayed middle costs no scroll.
+  auto = { state: 'idle', y: 0, tl: null };
+  marks() { const vh = window.innerHeight || 1, g = this.geo(); return { vh, ySplit: g.PRs * SV * vh, yLogo: (SV + 0.6 * AUTO_Q2) * vh }; }
+  ph(y) { const a = this.auto; if (a.state === 'running') return a.y; const m = this.marks(); return y < m.ySplit - 1 || a.state !== 'done' ? y : m.yLogo + Math.max(0, y - m.ySplit); } // 1px tolerance: the clamp lands within rounding of the split
+  startAuto() {
+    const a = this.auto, m = this.marks(), g = this.geo(), cp = g.chipP, yP = P => (PW + P * (1 - PW)) * SV * m.vh;
+    a.state = 'running'; a.y = m.ySplit; this.lock();
+    if (!window.anime) { console.warn('[hero] anime.js missing, skipping the autoplay'); this.finishAuto(); return; }
+    const tl = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' }, onUpdate: () => this.setState(this.heroVals(a.y, true)), onComplete: () => this.finishAuto() });
+    tl.add(a, { y: yP(g.pSplit + 0.06), duration: AUTO.zoom }).add(a, { y: yP((cp - 0.1) * PC), duration: AUTO.dwell }).add(a, { y: yP(PQ0), duration: AUTO.loop }).add(a, { y: yP(1), duration: AUTO.bars }).add(a, { y: m.yLogo, duration: AUTO.logo });
+    a.tl = tl; tl.play();
+  }
+  finishAuto() { const a = this.auto; if (a.tl) { a.tl.pause(); a.tl = null; } a.state = 'done'; this.unlock(); if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; this.seqRun = true; this.setState(Object.assign({ scr: 6 }, this.heroVals(this.yT, true))); }
+  // While the autoplay runs the page does not scroll: wheel, touch and the scroll keys are swallowed, and a scroll that slips through is clamped back in onScroll (a jump of more than 3vh, the skip button or a nav link, ends the autoplay instead).
+  locked = false; blockEv = e => e.preventDefault();
+  blockKey = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key) && !/^(input|textarea|select)$/i.test(e.target.tagName)) e.preventDefault(); };
+  lock() { if (this.locked) return; this.locked = true; window.addEventListener('wheel', this.blockEv, { passive: false }); window.addEventListener('touchmove', this.blockEv, { passive: false }); window.addEventListener('keydown', this.blockKey); }
+  unlock() { if (!this.locked) return; this.locked = false; window.removeEventListener('wheel', this.blockEv); window.removeEventListener('touchmove', this.blockEv); window.removeEventListener('keydown', this.blockKey); }
   heroVals(y, exact) {
     const vh = window.innerHeight || 1;
+    y = this.ph(y);
     const PR = clamp(y / (SV * vh)), Pp = lin(PW, 1, PR), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
     const next = {};
     if (exact || Math.abs(Pp - this.state.P) > 0.0003 || Pp === 0 || Pp === 1) next.P = Pp;
@@ -1049,8 +1073,12 @@ class Component extends DCLogic {
     const el = this.heroRef.current; if (!el) return;
     this.geo();
     const r = el.getBoundingClientRect();
-    const vh = window.innerHeight || 1, y = -r.top;
-    const q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const vh = window.innerHeight || 1, y = -r.top, m = this.marks(), a = this.auto;
+    // Autoplay: starts the first time the real position crosses the split (a restored position past it counts as already played); clamps the page while running; rewinding above the split arms it again.
+    if (a.state === 'idle' && y > m.ySplit + 0.5) { if (this.yS === null || REDUCED()) { a.state = 'running'; this.finishAuto(); } else { this.startAuto(); window.scrollTo({ top: window.scrollY - (y - m.ySplit), left: 0, behavior: 'instant' }); return; } }
+    else if (a.state === 'running') { if (y > m.ySplit + 3 * vh) this.finishAuto(); else if (Math.abs(y - m.ySplit) > 1) { window.scrollTo({ top: window.scrollY - (y - m.ySplit), left: 0, behavior: 'instant' }); return; } }
+    else if (a.state === 'done' && y < m.ySplit - 2) { a.state = 'idle'; this.resetSeq(); }
+    const q2 = clamp((this.ph(y) - SV * vh) / (0.6 * vh));
     const fit = Math.min(window.innerWidth / 1500, window.innerHeight / 960);
     const next = {};
     if (fit !== this.state.fit) next.fit = fit;
@@ -1113,9 +1141,9 @@ class Component extends DCLogic {
   drawBackdrop() { this.paintBackdrop(this.bgFarRef.current, 0, 0, 10000, 10000); this.paintBackdrop(this.bgNearRef.current, 2600, 2700, 4800, 4600); }
   componentDidMount() { this.drawBackdrop(); window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); this.cdTimer = setInterval(this.tick, 1000);
     if (this.potRef.current && 'IntersectionObserver' in window) { this.potIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this.startPot(); this.potIO.disconnect(); } }, { threshold: 0.6 }); this.potIO.observe(this.potRef.current); } else this.startPot(); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); cancelAnimationFrame(this.smRaf); if (this.potIO) this.potIO.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); cancelAnimationFrame(this.smRaf); this.unlock(); if (this.auto.tl) this.auto.tl.pause(); this.resetSeq(); if (this.potIO) this.potIO.disconnect(); }
   componentDidUpdate() {
-    if (this.onA && !this.scrRun) this.startScramble();
+    if (this.onA && !this.seqRun) this.startSeq(); else if (!this.onA && this.seqRun) this.resetSeq();
     const g = this.g;
     if (g && g.hand && !this.state.hand && this.hangRef.current) {
       const hs = Array.from(this.hangRef.current.querySelectorAll('rect')).map(e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
@@ -1125,6 +1153,7 @@ class Component extends DCLogic {
   geo() {
     if (this.G) return this.G;
     const g = build();
+    g.pSplit = (0.02 + (g.main.end.dist + 40) / (g.dMax + 160) * 0.6) * PC; g.PRs = PW + g.pSplit * (1 - PW); // the camera keyframe at the split, as board-story P and raw hero fraction
     const segsAll = [];
     g.lines.forEach(l => { for (let k = 1; k < l.pts.length; k++) segsAll.push({ a: l.pts[k - 1], b: l.pts[k], l, k, pad: l.w / 2 + 10 }); });
     g.OUT.lines.forEach(l => segsAll.push({ a: l.pts[0], b: l.pts[1], l: null, pad: 22 }));
@@ -1153,7 +1182,7 @@ class Component extends DCLogic {
     };
     g.targets.forEach(addPart);
     FIXED.forEach(c => { if (free(c.x, c.y, c.w, c.d, 6) && !near(c.x, c.y, c.w, c.d, 0)) addPart(Object.assign({}, c)); });
-    [INFO.A, INFO.S, INFO.B].forEach(c => { if (near(c.x, c.y, c.w, c.d, 0)) console.warn('[hero] info module overlaps a trace', c); addPart(Object.assign({}, c)); });
+    [INFO.S, INFO.A, INFO.B].forEach(c => { if (near(c.x, c.y, c.w, c.d, 0)) console.warn('[hero] info module overlaps a trace', c); addPart(Object.assign({}, c)); });
     const CYL = CY - 60; // centre of the three main lines (the bundle is laid out from CY - 60 with offsets +60, 0, -60)
     // USB-C power. A receptacle on the board's left edge, a plug + strain relief and a cable to a brick, all drawn in the board plane left of x = 0 (the far grid is 1150px below, so a wall is off screen: the brick's mains cord fades out toward the top left). Lit by the power phase (cu, before the board story), not by D. cabAt = the cu at which a part lights.
     const bez = (p0, p1, p2, p3, m) => { const o = []; for (let k = 1; k <= m; k++) { const t = k / m, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
@@ -1325,6 +1354,8 @@ class Component extends DCLogic {
     g.cabStatic.forEach(cs => { const v = { d: cs.d, w: cs.w, c: cs.c }; cs.tiles.forEach(ti => tiles[ti].lines.unshift(v)); });
     g.holes.forEach(h => h.tiles.forEach(ti => tiles[ti].holes.push(h)));
     const lit = (at) => D >= at;
+    // The prize module lights when the charge passes it; the sub-events and the clock light from the module sequence (state.scr phases 5 and 6), and all three go dark again if the playhead rewinds past the pot.
+    const onA = lit(INFO.A.at), ph = this.state.scr, infoOn = { A: onA, S: onA && ph >= 5, B: onA && ph >= 6 };
     const COL = {
       conn: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
       ind: ['#1a2236', '#2a3550', '#6350a1', '#a497cc'],
@@ -1347,7 +1378,7 @@ class Component extends DCLogic {
       sub: ['#101a2f', '#1f2c47', '#121c38', '#a497cc']
     };
     const parts = g.parts.map(c => {
-      const on = c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
+      const on = c.info ? infoOn[c.info] : c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
       let mk;
       if (c.kind === 'ic' || c.kind === 'mem') mk = { mx: 10, my: 10, mw: 10, mh: 10, mr: 999 };
       else if (c.kind === 'ecap') mk = { mx: c.w * 0.2, my: c.d * 0.2, mw: c.w * 0.6, mh: c.d * 0.6, mr: 999 };
@@ -1377,14 +1408,14 @@ class Component extends DCLogic {
     const lab = (c, on, z) => Object.assign({ x: c.x, y: c.y, w: c.w, h: c.d, zt: z ? 'translateZ(' + z + 'px)' : 'none' }, inkOf(on));
     const i1 = { x: -470, y: CYL - 540, w: 420, h: 410 };
     // Prize-pot figures: dark zeros until the module lights, dim zeros while waiting their turn in the scramble (scr = phase, see startScramble), ink once revealed.
-    const onA = lit(INFO.A.at), ph = this.state.scr, figCol = (k, lit_) => !onA ? '#1f2d47' : ph >= k ? lit_ : '#2b3858';
+    const figCol = (k, lit_) => !onA ? '#1f2d47' : ph >= k ? lit_ : '#2b3858';
     const ia = Object.assign(lab(INFO.A, onA, INFO.A.h + 1), { num: figCol(1, '#c9bfe8'), halo: onA && ph >= 1 ? '0 0 18px rgba(164,151,204,0.45)' : 'none', hackCol: figCol(2, '#f3f1ec'), subCol: figCol(3, '#f3f1ec') });
-    this.onA = onA; // componentDidUpdate starts the pot scramble the first time A is lit
-    const onB = lit(INFO.B.at), ib = Object.assign(lab(INFO.B, onB, INFO.B.h + 1), { glass: '#070b17', ghost: onB ? '#161c33' : '#0d1224', led: onB ? '#8cc6ff' : '#1a2238', led2: onB ? '#a497cc' : '#1a2238', halo: onB ? '0 0 14px rgba(88,171,246,0.6)' : 'none' });
-    const is = lab(INFO.S, lit(INFO.S.at), INFO.S.h + 1);
+    this.onA = onA; // componentDidUpdate starts the module sequence when A lights, and resets it when A goes dark
+    const onB = infoOn.B, ib = Object.assign(lab(INFO.B, onB, INFO.B.h + 1), { glass: '#070b17', ghost: onB ? '#161c33' : '#0d1224', led: onB ? '#8cc6ff' : '#1a2238', led2: onB ? '#a497cc' : '#1a2238', halo: onB ? '0 0 14px rgba(88,171,246,0.6)' : 'none' });
+    const is = lab(INFO.S, infoOn.S, INFO.S.h + 1);
     const pv = this.pageVals();
     const kIn = lin(0, 0.03, PR), introOp = (1 - kIn).toFixed(3), introT = 'translateY(' + (-24 * kIn).toFixed(1) + 'px)';
-    const pSplit = (0.02 + (g.main.end.dist + 40) / DT * 0.6) * PC, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
+    const pSplit = g.pSplit, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
     const rp = (p) => PW + p * (1 - PW); // board-story P -> raw hero fraction
     // Phone caption (CSS shows it under 720px only): the wide view's module text while the modules are lit and in frame, then the chip's date and registration line while the chip frame holds.
     const winOp = (a, b) => Math.min(lin(a, a + 0.015, PR), 1 - lin(b - 0.03, b, PR));
@@ -1393,7 +1424,7 @@ class Component extends DCLogic {
     const K0 = [
       [0.00, 400, CY, 2.2, 56, 0],
       [pSplit, 600, CY, 2.0, 56, 0],
-      [pSplit + 0.2 * PC, 1200, CY + 140, 0.70, 55, 0],
+      [pSplit + 0.06, 1200, CY + 280, 0.68, 55, 0],
       ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
       ...CAM_LANDINGS[CAM_LANDING](cp, PQ0, CX, CCY),
       [0.70, 2480, CY, 1.4, 58, 36],
@@ -1479,7 +1510,7 @@ class Component extends DCLogic {
     Object.assign(fl, L);
     return { ...pv, stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
       tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
-      i1, ia, ib, is, introOp, introT, capOp: cap.op.toFixed(3), capBig: cap.big, capSmall: cap.small,
+      heroH: (100 + 100 * (g.PRs * SV + 0.6 * (1 - AUTO_Q2))).toFixed(2) + 'vh', i1, ia, ib, is, introOp, introT, capOp: cap.op.toFixed(3), capBig: cap.big, capSmall: cap.small,
       potARef: this.potARef, hackARef: this.hackARef, subARef: this.subARef, potScrText: ph >= 2 ? fmtINR(POT.total) : zeros(POT.total), hackScrText: ph >= 3 ? fmtINR(POT.hack) : zeros(POT.hack), subScrText: ph >= 4 ? fmtINR(POT.sub) : zeros(POT.sub),
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',
