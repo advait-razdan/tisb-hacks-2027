@@ -244,8 +244,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="font-family:var(--font-mono);font-size:28px;line-height:34px;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">prize pot · {{ nPrizes }} prizes</div>
 <div style="margin:auto 0;font-family:var(--font-subhead);font-weight:700;font-size:110px;line-height:1;letter-spacing:-.02em;color:{{ ia.num }};text-shadow:{{ ia.halo }};font-variant-numeric:tabular-nums;white-space:nowrap" ref="{{ potARef }}">{{ potScrText }}</div>
 <div style="display:flex;gap:56px;border-top:2px solid {{ ia.line }};padding-top:16px">
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">hackathon</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;min-height:56px;color:{{ ia.ink }};font-variant-numeric:tabular-nums" ref="{{ hackARef }}">{{ hackScrText }}</span></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">sub-events</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;min-height:56px;color:{{ ia.ink }};font-variant-numeric:tabular-nums" ref="{{ subARef }}">{{ subScrText }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">hackathon</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;min-height:56px;color:{{ ia.hackCol }};font-variant-numeric:tabular-nums" ref="{{ hackARef }}">{{ hackScrText }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:26px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">sub-events</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:56px;line-height:1;min-height:56px;color:{{ ia.subCol }};font-variant-numeric:tabular-nums" ref="{{ subARef }}">{{ subScrText }}</span></div>
 </div>
 </div>
 <div style="position:absolute;left:{{ ib.x }}px;top:{{ ib.y }}px;width:{{ ib.w }}px;height:{{ ib.h }}px;box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:8px;transform:{{ ib.zt }};opacity:{{ boardOp }}">
@@ -799,9 +799,9 @@ function build() {
   return { lines, chipAt, dMax, main, OUT, targets: T, B };
 }
 
-// Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see scramble()); S, the three sub-events in the pocket under the top bundle; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub' that light when the charge distance D reaches `at`, chosen so they boot in sequence as the view opens (A 1900, S 2350, B 2750; the chip lights at 3765). The FIXED mem at (1000,960), mem at (1000,1560) and ic at (1440,1720) were removed to make room. The labels' markup is in the template; this is the single source of their geometry.
+// Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see scramble()); S, the three sub-events in the pocket under the top bundle; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub' that light when the charge distance D reaches `at`, chosen so they boot in sequence as the view opens (A 1000, just after the charge passes the bundle above it; S 2350; B 2750; the chip lights at 3765). The FIXED mem at (1000,960), mem at (1000,1560) and ic at (1440,1720) were removed to make room. The labels' markup is in the template; this is the single source of their geometry.
 const INFO = {
-  A: { kind: 'disp', x: 730, y: 1400, w: 680, d: 360, h: 10, r: 8, at: 1900 },
+  A: { kind: 'disp', x: 730, y: 1400, w: 680, d: 360, h: 10, r: 8, at: 1000 },
   S: { kind: 'sub', x: 716, y: 720, w: 450, d: 440, h: 8, r: 8, at: 2350 },
   B: { kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: 2750 }
 };
@@ -883,6 +883,7 @@ const PRIZES = { // Budget.xlsx
 // Indian grouping, no space: ₹1,07,000. The pot is summed from PRIZES so a budget change moves every figure on the page.
 const fmtINR = n => { const s = String(Math.round(n)); if (s.length <= 3) return '₹' + s; return '₹' + s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3); };
 const rupees = s => Number(String(s).replace(/[^\d]/g, ''));
+const zeros = n => fmtINR(n).replace(/\d/g, '0'); // a figure's dormant form on the board (₹0,00,000)
 const POT = { hack: [...PRIZES.senior, ...PRIZES.junior].reduce((a, r) => a + rupees(r[2]), 0), sub: PRIZES.sub.reduce((a, r) => a + r[1] + r[2] + r[3], 0) }; POT.total = POT.hack + POT.sub;
 // Hero information beats (first frame, widest view, chip frame). Figures come from EVENT / PRIZES / POT; only the words are typed here.
 const HERO = {
@@ -929,20 +930,20 @@ const DAY = AGENDA.map(([s, e, title, sub, kind]) => { const min = toMin(e) - to
 const TICKS = []; for (let m = Math.ceil(DAY0 / 60) * 60; m <= DAY1; m += 60) TICKS.push({ left: (m - DAY0) / (DAY1 - DAY0) * 100, label: String(m / 60 > 12 ? m / 60 - 12 : m / 60) });
 
 class Component extends DCLogic {
-  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior', potScr: null, hackScr: null, subScr: null };
+  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior', scr: 0 };
   setCat = (e) => this.setState({ prizeCat: e.currentTarget.dataset.cat }, () => this.onScroll()); // the podium height can change, so the bracket boxes are re-measured
   cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef(); potARef = React.createRef(); hackARef = React.createRef(); subARef = React.createRef();
   // Prize-pot module: when it lights, a timed sequence (not scroll-driven, once per page load) unscrambles the figures from binary: the pot (1.2 s), a pause, the hackathon share (0.9 s), a pause, the sub-events share. Same rule as motion-primitives' TextScramble: every frame the revealed prefix grows with progress and the rest is drawn from the character set ('01'); the rupee sign and commas stay put. Written straight to the DOM through refs; the one setState at the end hands the final text to the render. Reduced motion: the figures appear at once.
-  scramble(el, text, dur) { return new Promise(res => { const t0 = performance.now(), step = now => { const k = Math.min(1, (now - t0) / dur), n = Math.floor(k * text.length); let out = ''; for (let i = 0; i < text.length; i++) { const ch = text[i]; out += i < n || ch === '₹' || ch === ',' ? ch : (Math.random() < 0.5 ? '0' : '1'); } if (el) el.textContent = out; if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); }); }
+  scramble(el, text, dur) { return new Promise(res => { const t0 = performance.now(); let tick = -1, rnd = ''; const step = now => { const k = Math.min(1, (now - t0) / dur), n = Math.floor(k * text.length), tk = Math.floor((now - t0) / 50); if (tk !== tick) { tick = tk; rnd = ''; for (let i = 0; i < text.length; i++) rnd += Math.random() < 0.5 ? '0' : '1'; } let out = ''; for (let i = 0; i < text.length; i++) { const ch = text[i]; out += i < n || ch === '₹' || ch === ',' ? ch : rnd[i]; } if (el) el.textContent = out; if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); }); }
+  // Phases (state.scr): 0 dormant, 1 pot scrambling, 2 hackathon scrambling, 3 sub-events scrambling, 4 done. Each setState hands the previous figure's final text to the render and lights the next one; the DOM writes in between are manual.
   startScramble = async () => {
     if (this.scrRun) return; this.scrRun = true;
     const total = fmtINR(POT.total), hack = fmtINR(POT.hack), sub = fmtINR(POT.sub), wait = ms => new Promise(r => setTimeout(r, ms));
-    if (!REDUCED()) {
-      await this.scramble(this.potARef.current, total, 1200); await wait(600);
-      await this.scramble(this.hackARef.current, hack, 900); await wait(600);
-      await this.scramble(this.subARef.current, sub, 900);
-    }
-    this.setState({ potScr: total, hackScr: hack, subScr: sub });
+    if (REDUCED()) { this.setState({ scr: 4 }); return; }
+    await wait(450); this.setState({ scr: 1 }); await this.scramble(this.potARef.current, total, 1200);
+    await wait(600); this.setState({ scr: 2 }); await this.scramble(this.hackARef.current, hack, 900);
+    await wait(600); this.setState({ scr: 3 }); await this.scramble(this.subARef.current, sub, 900);
+    this.setState({ scr: 4 });
   };
   // Prize pot count-up: once, when 60% of the number is in view, 1.6 s ease-out written straight to the DOM; the single setState at the end lets the render own the final figure.
   startPot = () => { const el = this.potRef.current; if (!el || this.potRun) return; this.potRun = true; const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T = 1600, t0 = performance.now(); const step = now => { const k = rm ? 1 : Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtINR(POT.total * e); if (k < 1) requestAnimationFrame(step); else this.setState({ potDone: true }); }; requestAnimationFrame(step); };
@@ -1375,7 +1376,9 @@ class Component extends DCLogic {
     const CYL = CY - 60, inkOf = (on) => ({ key: on ? '#a497cc' : '#1b2842', ink: on ? '#f3f1ec' : '#1f2d47', line: on ? '#2b3858' : '#1a2540' });
     const lab = (c, on, z) => Object.assign({ x: c.x, y: c.y, w: c.w, h: c.d, zt: z ? 'translateZ(' + z + 'px)' : 'none' }, inkOf(on));
     const i1 = { x: -470, y: CYL - 540, w: 420, h: 410 };
-    const onA = lit(INFO.A.at), ia = Object.assign(lab(INFO.A, onA, INFO.A.h + 1), { num: onA ? '#c9bfe8' : '#1f2d47', halo: onA ? '0 0 18px rgba(164,151,204,0.45)' : 'none' });
+    // Prize-pot figures: dark zeros until the module lights, dim zeros while waiting their turn in the scramble (scr = phase, see startScramble), ink once revealed.
+    const onA = lit(INFO.A.at), ph = this.state.scr, figCol = (k, lit_) => !onA ? '#1f2d47' : ph >= k ? lit_ : '#2b3858';
+    const ia = Object.assign(lab(INFO.A, onA, INFO.A.h + 1), { num: figCol(1, '#c9bfe8'), halo: onA && ph >= 1 ? '0 0 18px rgba(164,151,204,0.45)' : 'none', hackCol: figCol(2, '#f3f1ec'), subCol: figCol(3, '#f3f1ec') });
     this.onA = onA; // componentDidUpdate starts the pot scramble the first time A is lit
     const onB = lit(INFO.B.at), ib = Object.assign(lab(INFO.B, onB, INFO.B.h + 1), { glass: '#070b17', ghost: onB ? '#161c33' : '#0d1224', led: onB ? '#8cc6ff' : '#1a2238', led2: onB ? '#a497cc' : '#1a2238', halo: onB ? '0 0 14px rgba(88,171,246,0.6)' : 'none' });
     const is = lab(INFO.S, lit(INFO.S.at), INFO.S.h + 1);
@@ -1477,7 +1480,7 @@ class Component extends DCLogic {
     return { ...pv, stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
       tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
       i1, ia, ib, is, introOp, introT, capOp: cap.op.toFixed(3), capBig: cap.big, capSmall: cap.small,
-      potARef: this.potARef, hackARef: this.hackARef, subARef: this.subARef, potScrText: this.state.potScr || '', hackScrText: this.state.hackScr || '', subScrText: this.state.subScr || '',
+      potARef: this.potARef, hackARef: this.hackARef, subARef: this.subARef, potScrText: ph >= 2 ? fmtINR(POT.total) : zeros(POT.total), hackScrText: ph >= 3 ? fmtINR(POT.hack) : zeros(POT.hack), subScrText: ph >= 4 ? fmtINR(POT.sub) : zeros(POT.sub),
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',
       neckX: g0.neckX, neckW: g0.neckW, neckH: g0.neckH, neckY0: g0.neckY0, neckY1: g0.neckY1, neckY2: g0.neckY2, pulseX: g0.pulseX, pulseOp: g0.pulseOp,

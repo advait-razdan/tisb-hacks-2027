@@ -55,17 +55,19 @@ scroll pill over PR 0–0.03; plus a printed "open to" spec label (grades / team
 board plane right of the cable at x −470..−50, always ink, nothing powers it. (b) Widest view
 (2.2–3.0 screens): three modules, parts of kind `disp` / `sub` that light when the charge
 distance D reaches their `at` (a part lights at P = PC·(0.02 + at/DT·0.6)): `INFO.A`, a display
-module with the prize pot at x 730..1410, y 1400..1760, lit at D 1900 (≈2.0 screens, as the view
-opens); `INFO.S`, the three sub-events (name, band, start) in the pocket under the top bundle at
+module with the prize pot at x 730..1410, y 1400..1760, lit at D 1000 (≈1.4 screens, right after
+the charge passes the bundle above it, while the module is biggest on screen); `INFO.S`, the three sub-events (name, band, start) in the pocket under the top bundle at
 x 716..1166, y 720..1160, lit at 2350 (≈2.3); `INFO.B`, an LED clock module with the finals date
 and doors time below the chip, lit at 2750 (≈2.5); the chip lights at 3765 (≈3.5). The FIXED mem
 (1000,960), mem (1000,1560) and ic (1440,1720) were removed for them; `geo()` warns in the
 console if a module sits within a trace's clearance and registers them in `boxes` so smd and vias
-keep clear. When A lights, `startScramble` (from componentDidUpdate, once per page load, not
-scroll-driven) unscrambles its figures from binary through refs, TextScramble-style: the pot over
-1.2 s, a 0.6 s pause, the hackathon share 0.9 s, a pause, the sub-events share; one setState at
-the end hands the final text to the render (the hook's count-up uses the same pattern); reduced
-motion shows them at once. Advait may yet prefer a count-up here instead. (c) Chip frame: the
+keep clear. Its figures sit as dark zeros (`zeros()`, ₹0,00,000) until A lights; then `startScramble`
+(from componentDidUpdate, once per page load, not scroll-driven) runs a timed sequence through
+refs, TextScramble-style with random 0/1 glyphs re-drawn every 50 ms so the binary reads: a 0.45 s
+beat with the box lit, the pot unscrambles over 1.2 s, a 0.6 s pause, the hackathon share 0.9 s, a
+pause, the sub-events share. `state.scr` is the phase (0–4); each setState hands the previous
+figure's final text to the render and lights the next one (dim zeros until its turn); the hook's
+count-up uses the same ref-writing pattern. Reduced motion shows the figures at once. Advait may yet prefer a count-up here instead. (c) Chip frame: the
 face's sub-line is the date + a live registration line (`regLine`). Nothing else is printed
 around the chip (a timeline legend there was tried and dropped: no timeline on the board). Labels
 are small flat text planes, dimmed per leaf with `boardOp`, lit by a colour switch (never opacity
