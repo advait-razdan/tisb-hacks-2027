@@ -84,13 +84,13 @@ first time calls `startAuto`: one anime.js `createTimeline` (vendored `landing/a
 UMD global `anime`) tweens `auto.y` through the beats in `AUTO`: one linear segment at `draw`
 (0.06 P/s) from the split until the chip lights, so the traces run at one constant speed while the
 camera pulls out (the wide keyframe is 0.06 P after the split, so that takes a second) and the
-modules boot; then `dive` 1.5 s onto the chip (deliberately faster), `bars` 5 s, `logo` 2.5 s;
+modules boot; then `dive` 1 s onto the chip (deliberately faster), `bars` 5 s, `logo` 2.5 s;
 `onUpdate` feeds `heroVals`; while it runs the page is locked (wheel/touch/scroll keys swallowed, a scroll that slips
 through is clamped back to ySplit in `onScroll`; a jump over 3vh, the skip button or a nav link,
 ends it via `finishAuto`). A restored position past the split and reduced motion count as already
 played. Scrolling back above the split re-arms it (and `resetSeq` darkens the modules), so the next
 crossing replays; the frame jumps from the logo to the split there, by design. The wide keyframe
-right after the split is `WIDE` = `[1200, CY + 280, 0.68, 55, 0]` (pull-out quick, lower modules
+right after the split is `WIDE` = `[1400, CY + 450, 0.5, 55, 0]` (0.5 is the zoom floor in fitT) (pull-out quick, lower modules
 in frame), and `CAM_LOOP` = 'hold' repeats it at `cp·PC`, so the camera stands still until the
 chip lights, then one keyframe sweeps onto the chip and the 'drift' landing finishes ('early' and
 'classic' are still in `CAM_LOOPS`). `cam()` uses monotone (Fritsch–Carlson style) tangents:
