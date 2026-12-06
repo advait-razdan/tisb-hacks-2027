@@ -40,7 +40,9 @@ keyframes for the phase are in PR; the board story's `K0` is remapped through `r
 2. The chip lights (`chipP`, computed from geometry) → camera loop: drift left, lift,
    sweep right and down to a top-down view of the "TISB HACKS" chip (`PQ0`).
 3. P PQ0 → 1: the original page's bar machinery (`geo(q)` with q = lin(PQ0, 1, P)):
-   three bars grow out of the chip's right side (GEND), run to the board edge (EDGE),
+   three bars grow out of the chip's right side at one speed (`RH` px per q to `GENDU`, then a
+   speed-continuous ease-out over the last 66 px to the board edge, EDGE; until 6 Dec 2026 the
+   fill ran to GEND and a 2.5× faster smoothstep "run" followed, which read as a spew),
    hang off it and fall (L, DROP), snap, hand off (QHAND) to a flat overlay.
    Camera rolls to rotateX 90 / rotateZ 90 so the hang is head-on, and tracks the
    falling piece (`lift` uses `g0.anchorX`).
@@ -80,14 +82,23 @@ to `yAuto` (the chip lighting, `g.PRc·SV·vh`, ≈3.25 screens), the autoplay's
 to `yLogo` (the logo frame, q2 = `AUTO_Q2` = 0.8), and `yLogo + (y − yAuto)` after. So the hero
 section is `100vh + yAuto + 0.12vh` tall (`heroH`): the autoplayed dive, bars and logo cost no
 scroll. Crossing yAuto the first time calls `startAuto`: one anime.js `createTimeline` (vendored
-`landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.u` 0→1 over `AUTO.cam` (4.8 s) with
-`AUTO.ease` (inOutSine), then 1→2 over `AUTO.logo` (1.4 s, linear); `onUpdate` derives `auto.y`
-and feeds `heroVals`. u is VISUAL distance, not P: `camTable()` samples the camera from the chip
-lighting to P = 1 and sums screen-pixel motion (focus travel at the current scale, zoom and
-rotation as the drift of the frame's edge, each ≈ vh/2 per unit), and `T.at(L)` inverts it. So the
-perceived camera speed follows one eased profile however unevenly the keyframes are spaced, with
-no jump at the dive/bars boundary (the 6 Dec recordings showed a dip then a jolt there when the
-dive and bars were separate tweens). The dive (to PQ0) is about half the distance, ≈2.4 s; the
+`landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.u` 0→1 over `AUTO.cam` (5.2 s) with
+`trapEase(AUTO.ramp)` (sine² ramps over the first 30% and last 10% of the time, constant speed
+between; inOutSine until 6 Dec evening peaked at the chip and decelerated through the whole bars
+phase), then 1→2 over `AUTO.logo` (1.4 s, linear); `onUpdate` derives `auto.y`
+and feeds `heroVals`. u is VISUAL distance, not P: `camTable()` samples the motion from the chip
+lighting to P = 1 and measures it in screen pixels: the camera (focus travel at the current scale,
+zoom and rotation as the drift of the frame's edge, each ≈ vh/2 per unit, plus the fall-tracking
+lift) and, from PQ0, the bars (head along the board × `AUTO.barW[0]` = 2, hung/fallen length ×
+`AUTO.barW[1]` = 1.1, the flat group's slide), combined per step as a 4-norm (≈ the larger, so the
+pace is set by whatever moves most: with the camera alone in the table the playhead raced wherever
+the camera was calm and the lines spewed out). The per-step rate is Gaussian-smoothed over
+±0.015 P before accumulating, so where one motion ends as another begins (zoom and tilt stop at
+the chip while the pan carries on) the shares swap over ~10 frames instead of one. `T.at(L)`
+inverts it. So the perceived speed follows one profile however unevenly the keyframes are spaced,
+with no jump at the dive/bars boundary (the 6 Dec recordings showed a dip then a jolt there when
+the dive and bars were separate tweens). The dive (to PQ0) is ≈32% of the distance, ≈2.1 s; the
+head then runs ≈11 px/frame at 1500×900 for ≈1.6 s, the fall builds to ≈20 px/frame; the
 camera is at rest at P = 1 (held keyframes), so the logo segment joins cleanly. `AUTO.debug`
 logs the dive's share. The spline itself (`camK()` keyframes, `camEval()` Hermite) is shared with
 renderVals; the scroll-driven stretch still maps scroll to P directly. while it runs the page is locked (wheel/touch/scroll keys
@@ -96,11 +107,13 @@ the skip button or a nav link, ends it via `finishAuto`). A restored position pa
 reduced motion count as already played. Scrolling back above the mark re-arms it, so the next
 crossing replays; the frame jumps from the logo to the chip there, by design. Camera: `WIDE` =
 `[1400, CY + 340, 0.56, 55, 0]` at `pSplit + 0.11` (the bundle under the pot is the last thing in
-frame at the bottom), held by `CAM_LOOP` = 'hold' until the chip lights; `cam()` uses interval-weighted (Bessel) tangents that are zero at an extremum or a hold: two
-equal keyframes are a true standstill and a turn never overshoots, with no slope clamp (the
-Fritsch–Carlson 3× cap of 28 Nov made the speed dip at every keyframe: visible jolts in the dive,
-seen in Advait's 6 Dec recording). The landing is `CAM_LANDING` = 'glide' (focus approaches the
-chip from the left and never passes it; 'drift' swung past and back, two reversals = jolts). Modules light by the charge distance D, i.e. by scroll: the pot at 1580 (≈1.8 screens,
+frame at the bottom), held by `CAM_LOOP` = 'arc' until the chip lights; `cam()` uses interval-weighted (Bessel) tangents that are zero at an extremum or a hold: two
+equal keyframes are a true standstill and a turn never overshoots, capped at 3× the chord
+(Fritsch–Carlson; the cap was dropped on 6 Dec because it made the P-speed dip at keyframes, and
+re-added that evening once the visual-distance pacing made such dips invisible: without it the
+focus overshot the last x step, 2760 → 2800 after 2480 → 2760, and reversed, a jolt in the
+4.47 pm recording). The landing is `CAM_LANDING` = 'arc' (the chip keyframe alone: the arc's last
+sample glides into it; 'glide' approached from the left with 'hold'; 'drift' swung past and back, two reversals = jolts). Modules light by the charge distance D, i.e. by scroll: the pot at 1580 (≈1.8 screens,
 just after the camera reaches the wide view), the sub-events module at 2300 (≈2.3), the clock at
 3000 (≈2.7), the chip at 3765. When the pot lights, `startSeq` runs its scramble on its own clock
 (a 0.3 s beat, 0.8 s of 0/1 glyphs redrawn every 50 ms; `state.scr` 0 dormant, 1 scrambling,
@@ -109,13 +122,16 @@ just after the camera reaches the wide view), the sub-events module at 2300 (≈
 an IC right of it, SB crosses the board at y 2339; the sub-events module is at x 740..1580,
 y 1310..1760 and the pot (one figure, the total) at y 1870..2170.
 
-Camera loop onto the chip is switchable: `CAM_LOOP` = 'hold' (current since 28 Nov 2026: the wide
-view stands still until the chip lights, then a fast left-lift-right loop onto the chip), 'early' (drift + lift
+Camera loop onto the chip is switchable: `CAM_LOOP` = 'arc' (current since the evening of 6 Dec
+2026: the same left-lift-right loop as 'hold', but eight samples every 30° of one ellipse round
+(1400, CY + 110), 390 × 230, whose bottom is WIDE, ending at 300° so the last segment glides into
+the chip at 18°; the focus direction turns ≤ 3°/frame everywhere), 'hold' (28 Nov–6 Dec: three
+hand-placed points; its left apex was a hairpin, 116° in 0.15 s), 'early' (drift + lift
 begin before the chip lights, on an arc; current 25–28 Nov) or 'classic' (the path up to 25 Nov
 2026); all keyframe sets live in `CAM_LOOPS` next to it, so a revert is a one-word change. The landing at PQ0 is switchable
-too: `CAM_LANDING` = 'glide' (current since 6 Dec 2026: approaches the chip from the left, settles
-with rotateX 10 / rotateZ 8, every axis monotone), 'drift' (swings past the chip and back; 28
-Nov–6 Dec) or 'flat' (stop over the chip, straight down). Advait signed off the
+too: `CAM_LANDING` = 'arc' (the chip keyframe alone, rotateX 10 / rotateZ 8, for the 'arc' loop),
+'glide' (6 Dec, with 'hold': approaches the chip from the left, every axis monotone), 'drift'
+(swings past the chip and back; 28 Nov–6 Dec) or 'flat' (stop over the chip, straight down). Advait signed off the
 'early' loop keyframes on 25 Nov 2026: do not change them.
 Camera: one Hermite spline through `K` keyframes `[P, x, y, zoom, rotateX, rotateZ]`
 in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,

@@ -640,14 +640,15 @@ const lin = (a, b, x) => clamp((x - a) / (b - a));
 const seg = (a, b, x) => ease(lin(a, b, x));
 const backOut = x => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 // q = scroll progress over the whole hero. fill (0..QA) | run to the lip (QA..QB) | waterfall (QB..QHAND): the hung length follows u^KACC — slow start, momentum builds, rear snaps when the hung length passes L (QSNAP), the piece keeps falling to L+DROP with no pause | orbit+dim (QORB=QB..QHAND) | flat (QHAND..1)
+// The head's speed is one constant (RH) from the chip to GENDU, then a speed-continuous ease-out over the last EDGE − GENDU (≈ 66) px into the lip. Until 6 Dec 2026 the fill ran at GEND/QA and the run at 2.5× that through a smoothstep, so the lines spewed out mid-way (Advait's complaint, 4.47 pm recording).
+const RH = 2 * EDGE / (QA + QB), GENDU = RH * QA;
 function geo(q, t) {
-  const p = Math.min(1, q / QA) * GEND / 3100;
   // Rubber-band recoil at the lip: the hanging weight stretches the line thin at the edge; on release only the hung length L falls, the rest snaps back ~20px onto the track and settles while a bright pulse runs back along it.
-  const run = EDGE - GEND;
   const over = q < QB ? 0 : TOT * Math.pow(lin(QB, QHAND, q), KACC);
   const broke = over >= L, ten = 0, pull = 0;
   const kr = lin(QSNAP, QSNAP + 0.1, q);
-  const head = q < QA ? p * 3100 : GEND + run * seg(QA, QB, q);
+  const head = q < QA ? RH * q : q < QB ? GENDU + (EDGE - GENDU) * (1 - Math.pow(1 - lin(QA, QB, q), 2)) : EDGE;
+  const p = head / 3100;
   // On snap the rear recoils back ≤50px onto the track and settles flush again while a bright pulse runs back along it.
   const rear = broke ? EDGE - Math.max(0, 50 * Math.sin(kr * 12)) * Math.exp(-3.5 * kr) : head;
   const hangW = Math.min(over, L), hangX = Math.max(0, over - L);
@@ -807,7 +808,9 @@ const INFO = {
   B: { info: 'B', kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: 3000 }
 };
 // Scroll drives the hero (lines, camera pull-out, the modules lighting) until the chip lights; from there the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats, in ms. cam: the camera's whole move from the chip lighting to the hang (the loop and dive onto the chip, then the bars growing, running and falling), driven by visual distance (camTable) under one ease so the perceived speed is one smooth profile; logo: the pinwheel and the wordmark. Scroll takes over again at AUTO_Q2 (the logo frame). (28 Nov–6 Dec 2026 the autoplay began at the split; Advait moved the hand-over to the chip on 6 Dec.)
-const AUTO = { cam: 4800, ease: 'inOutSine', logo: 1400, debug: false }, AUTO_Q2 = 0.8; // cam: the whole camera move from the chip lighting to the hang (dive + bars) at one eased visual speed; logo: the pinwheel
+const AUTO = { cam: 5200, ramp: [0.3, 0.1], barW: [2, 1.1], logo: 1400, debug: false }, AUTO_Q2 = 0.8; // cam: the whole move from the chip lighting to the hang (dive + bars) at one visual speed; ramp: the share of cam spent accelerating out of the still wide view and decelerating into the logo segment (sine² ramps, constant speed between, see trapEase); barW: how many camera pixels one pixel of bar motion is worth in the pacing, [head along the board, hung/fallen length]: the head is the subject (thin, fast to the eye) and runs at about half the camera's pace; the fall counts for less so it keeps accelerating under its cubic and saturates near 28 px/frame; logo: the pinwheel
+// Speed profile of the autoplay: sine² ramps at both ends and a constant speed between, i.e. a trapezoid. inOutSine (28 Nov–6 Dec 2026) peaked at the chip and decelerated through the whole bars phase, so the lines slowed down while coming out of the chip and the fall lost its momentum.
+const trapEase = (a, b) => { const v = 1 / (1 - (a + b) / 2), ramp = (t, f) => v * (t / 2 - f * Math.sin(Math.PI * t / f) / (2 * Math.PI)); return t => t <= 0 ? 0 : t >= 1 ? 1 : t < a ? ramp(t, a) : t > 1 - b ? 1 - ramp(1 - t, b) : v * (t - a / 2); };
 const FIXED = [
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
@@ -829,13 +832,14 @@ const REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: 
 // Camera loop onto the chip (keyframes [P, x, y, zoom, rotateX, rotateZ] between the wide view and the top-down landing at PQ0).
 // Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
 // run bottom-right -> top-left, loop late); 'early' = the drift left and lift begin before the chip lights, on an arc.
-const CAM_LOOP = 'hold';
-// The wide view right after the split; the 'hold' loop keeps exactly this framing until the chip lights (identical keyframes = a still camera, see the monotone tangents in cam()).
+const CAM_LOOP = 'arc'; // 'arc' since 6 Dec 2026 (evening): 'hold' turned at its left extreme in a hairpin (the focus swung 116° in 0.15 s at full speed, the big jolt in Advait's 4.47 pm recording)
+// The wide view right after the split; the 'hold' and 'arc' loops keep exactly this framing until the chip lights (identical keyframes = a still camera, see the monotone tangents in cam()).
 const WIDE = [1400, CY + 340, 0.56, 55, 0];
 // Landing on the chip at PQ0. 'flat' = the camera stops over the chip and looks straight down (the path up to 25 Nov 2026);
 // 'drift' = it keeps the loop's momentum: swings a little past the chip, settles back with some tilt left and the roll already begun.
-const CAM_LANDING = 'glide'; // 'glide' since 6 Dec 2026: 'drift' swung past the chip and back, two reversals that read as jolts in the dive
+const CAM_LANDING = 'arc'; // 'arc' since 6 Dec 2026 (evening), with the 'arc' loop: the ellipse's last sample already heads right and down, so the landing is the chip keyframe alone. 'glide' (6 Dec, with 'hold'): the focus approaches from the left and never passes the chip; 'drift' swung past the chip and back, two reversals that read as jolts.
 const CAM_LANDINGS = {
+  arc: (cp, PQ0, CX, CCY) => [[PQ0, CX + 20, CCY, 1.75, 10, 8]],
   flat: (cp, PQ0, CX, CCY) => [[PQ0, CX, CCY, 1.75, 0, 0]],
   drift: (cp, PQ0, CX, CCY) => [
     [(cp + 0.105) * PC, 1940, CY + 50, 1.5, 16, 3],
@@ -848,6 +852,16 @@ const CAM_LANDINGS = {
   ]
 };
 const CAM_LOOPS = {
+  // 'arc' (6 Dec 2026, evening): the same loop as 'hold' (drift left and lift, over the top, sweep right and down onto the chip) but sampled every 30° from one
+  // ellipse round (1400, CY + 110), 390 wide and 230 tall, whose bottom is WIDE: the Hermite through eight samples follows the ellipse (turn radius ≈ 130 board px
+  // against ≈ 40 for 'hold', whose apex sat between a long lift and a short one, so the focus swung 116° in 0.15 s). The arc ends at 300°, 84 px above the chip's
+  // row and heading right-down at 18°, so the last segment glides into the chip keyframe (CAM_LANDINGS.arc) with the focus flattening to the bars' direction over
+  // the whole segment (ending at 330°, level with the chip, made y stop within one short segment: a 40° turn in five frames). Zoom and tilt ease in along the arc.
+  // P spacing is immaterial here: the autoplay paces by visual distance.
+  arc: (cp, PQ0, CX, CCY) => {
+    const ax = 1400, ay = CY + 110, a = 390, b = 230, zoom = [0.56, 0.56, 0.56, 0.56, 0.58, 0.62, 0.72, 0.95], rx = [55, 55, 54, 52, 49, 45, 40, 32], rz = [0, 0, 0, 0, 0, 0, 1, 3];
+    return zoom.map((z, i) => { const th = (90 + 30 * i) * Math.PI / 180; return [(cp + 0.105 * i / 8) * PC, Math.round(ax + a * Math.cos(th)), Math.round(ay + b * Math.sin(th)), z, rx[i], rz[i]]; });
+  },
   classic: (cp, PQ0, CX, CCY) => [
     [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
     [cp * PC, 1500, CY + 180, 0.72, 55, 0],
@@ -1064,24 +1078,34 @@ class Component extends DCLogic {
     let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
     const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
     const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
-    // Tangents: the interval-weighted mean of the two secants (the parabolic / Bessel tangent, right for unevenly spaced keyframes), zero at an extremum or a hold so the camera never overshoots a turn or drifts between two equal keyframes. No slope clamp: the 3× Fritsch–Carlson cap (28 Nov–6 Dec 2026) made the speed dip at every keyframe, which read as jolts in the dive.
+    // Tangents: the interval-weighted mean of the two secants (the parabolic / Bessel tangent, right for unevenly spaced keyframes), zero at an extremum or a hold so the camera never overshoots a turn or drifts between two equal keyframes, and capped at 3× the segment's chord (Fritsch–Carlson) so a long run into a short step cannot overshoot and come back: without the cap the focus passed the final x (2760 → 2800 after 2480 → 2760) and reversed, a jolt in the 4.47 pm recording of 6 Dec 2026. The cap was dropped on 6 Dec because it made the speed dip at keyframes; since the autoplay paces itself by visual distance (camTable) a dip in P-speed is invisible there, and before the chip lights the cap only bites the x of the first board keyframe, where the focus follows the charge instead.
     const sl = (a, b) => (b[j] - a[j]) / ((b[0] - a[0]) || 1e-9), d1 = sl(k1, k2);
-    const mono = (dA, dB, hA, hB) => dA * dB <= 0 ? 0 : (dA * hB + dB * hA) / ((hA + hB) || 1e-9);
+    const mono = (dA, dB, hA, hB) => dA * dB <= 0 ? 0 : Math.sign(dA) * Math.min(3 * Math.min(Math.abs(dA), Math.abs(dB)), Math.abs((dA * hB + dB * hA) / ((hA + hB) || 1e-9)));
     const m1 = (i > 0 ? mono(sl(k0, k1), d1, k1[0] - k0[0], h) : 0) * h;
     const m2 = (i + 2 < K.length ? mono(d1, sl(k2, k3), h, k3[0] - k2[0]) : 0) * h;
     const t2 = t * t, t3 = t2 * t;
     return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
   }
-  // Visual-speed table for the autoplay (6 Dec 2026): the camera's motion from the chip lighting to P = 1, sampled finely and measured in screen pixels (focus travel at the current scale, zoom as the drift of the frame's edge, rotation as the drift of the frame's edge), accumulated into a distance. The autoplay then drives that distance, not P, so the perceived speed follows one profile (AUTO.ease) however unevenly the keyframes are spaced; velocity is continuous at every keyframe and at the dive/bars boundary.
+  // Visual-speed table for the autoplay (6 Dec 2026): the motion from the chip lighting to P = 1, sampled finely and measured in screen pixels, accumulated into a distance. Camera: focus travel at the current scale, zoom and rotation as the drift of the frame's edge. Bars (from PQ0, weighted AUTO.barW): the head along the board, the hung and fallen length, the camera lift that tracks the fall, and the flat group's slide after the hand-off. The two are combined as a 4-norm, i.e. nearly the larger: the pace is set by whatever moves most, so the camera does not slow because the bars grow, and the bars do not race while the camera rolls (with the camera alone in the table, the playhead ran wherever the camera was calm, and the lines spewed out). The autoplay then drives that distance, not P, so the perceived speed follows one profile (trapEase) however unevenly the keyframes are spaced; velocity is continuous at every keyframe and at the dive/bars boundary.
   camTable() {
     const g = this.geo(), K = this.camK(), vh = window.innerHeight || 800, fit = this.state.fit || 1, rp = (p) => PW + p * (1 - PW);
     const P0 = g.chipP * PC, N = 600, Ps = [], Ls = [0]; let prev = null;
     for (let n = 0; n <= N; n++) {
       const Pn = P0 + (1 - P0) * n / N, PR = rp(Pn), fx = this.camEval(K, PR, 1), fy = this.camEval(K, PR, 2), z = Math.max(0.5, this.camEval(K, PR, 3)), rx = this.camEval(K, PR, 4), rz = this.camEval(K, PR, 5);
+      const gq = geo(lin(PQ0, 1, Pn)), S = fit * z, cur = { fx, fy, z, rx, rz, head: gq.headX, over: gq.hangX + gq.hangW, lift: gq.uo * (vh * 0.17 + gq.anchorX * S), flat: gq.flatK * vh * 0.08 };
       Ps.push(Pn);
-      if (prev) { const sc = fit * (z + prev[2]) / 2; Ls.push(Ls[Ls.length - 1] + Math.hypot(fx - prev[0], fy - prev[1]) * sc + Math.abs(Math.log(z / prev[2])) * vh / 2 + (Math.abs(rx - prev[3]) + Math.abs(rz - prev[4])) * Math.PI / 180 * vh / 2); }
-      prev = [fx, fy, z, rx, rz];
+      if (prev) {
+        const sc = fit * (z + prev.z) / 2;
+        const cam = Math.hypot(fx - prev.fx, fy - prev.fy) * sc + Math.abs(Math.log(z / prev.z)) * vh / 2 + (Math.abs(rx - prev.rx) + Math.abs(rz - prev.rz)) * Math.PI / 180 * vh / 2 + Math.abs(cur.lift - prev.lift);
+        const bar = AUTO.barW[0] * Math.abs(cur.head - prev.head) * sc + AUTO.barW[1] * Math.abs(cur.over - prev.over) * sc + Math.abs(cur.flat - prev.flat);
+        Ls.push(Math.pow(Math.pow(cam, 4) + Math.pow(bar, 4), 0.25));
+      }
+      prev = cur;
     }
+    // Smooth the rate over ±0.015 P (Gaussian, σ = 0.01 P) before accumulating: where one motion ends as another begins (zoom and tilt stop at the chip while the pan carries on; the head stops at the lip as the fall starts) an exact constant total would swap their shares within a frame, which read as a jolt at the landing. The smoothed pace lets each component ease over a few frames; the total speed then varies gently instead of being constant to the pixel.
+    const W = 15, gw = Array.from({ length: 2 * W + 1 }, (_, k) => Math.exp(-0.5 * Math.pow((k - W) / 10, 2)));
+    const d = Ls.slice(1), sm = d.map((_, n) => { let s = 0, w = 0; for (let k = -W; k <= W; k++) { const m = n + k; if (m >= 0 && m < d.length) { s += d[m] * gw[k + W]; w += gw[k + W]; } } return s / w; });
+    for (let n = 1; n <= N; n++) Ls[n] = Ls[n - 1] + sm[n - 1];
     const tot = Ls[Ls.length - 1];
     const at = (L) => { let lo = 0, hi = Ls.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (Ls[mid] <= L) lo = mid; else hi = mid; } const u = (L - Ls[lo]) / ((Ls[hi] - Ls[lo]) || 1); return Ps[lo] + (Ps[hi] - Ps[lo]) * u; };
     const Lof = (Pq) => { let k = 0; while (k < Ps.length - 2 && Ps[k + 1] <= Pq) k++; const u = (Pq - Ps[k]) / ((Ps[k + 1] - Ps[k]) || 1); return Ls[k] + (Ls[k + 1] - Ls[k]) * u; };
@@ -1095,11 +1119,11 @@ class Component extends DCLogic {
     const a = this.auto, m = this.marks(), g = this.geo(), cp = g.chipP, yP = P => (PW + P * (1 - PW)) * SV * m.vh;
     a.state = 'running'; a.y = m.yAuto; this.yS = m.yAuto; this.lock();
     if (!window.anime) { console.warn('[hero] anime.js missing, skipping the autoplay'); this.finishAuto(); return; }
-    // u runs 0..1 over the camera's visual distance (chip lighting -> P = 1, see camTable) with one ease, then 1..2 linearly over the logo segment; a.y is derived from u on every update.
+    // u runs 0..1 over the visual distance (chip lighting -> P = 1, see camTable) under trapEase, then 1..2 linearly over the logo segment; a.y is derived from u on every update.
     const T = this.camTable(), y1 = yP(1), yOf = (u) => u < 1 ? yP(T.at(u * T.tot)) : y1 + (m.yLogo - y1) * Math.min(1, u - 1);
     a.u = 0;
     const tl = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' }, onUpdate: () => { a.y = yOf(a.u); this.setState(this.heroVals(a.y, true)); }, onComplete: () => this.finishAuto() });
-    tl.add(a, { u: 1, duration: AUTO.cam, ease: AUTO.ease }).add(a, { u: 2, duration: AUTO.logo });
+    tl.add(a, { u: 1, duration: AUTO.cam, ease: trapEase(AUTO.ramp[0], AUTO.ramp[1]) }).add(a, { u: 2, duration: AUTO.logo });
     if (AUTO.debug) console.log('[hero] autoplay: dive is ' + (100 * T.Lof(PQ0) / T.tot).toFixed(0) + '% of the camera distance');
     a.tl = tl; tl.play();
   }
