@@ -127,14 +127,14 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 /* Sponsors: logos on one rule, no boxes. Real logos go in as <img height="40"> in place of the placeholder spans. */
 .pg-logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pg-logo{height:40px;display:flex;align-items:center;color:var(--ink-muted);font-family:var(--font-ui);font-size:14px;font-weight:600;letter-spacing:.02em}
-/* Photo marquee: the track slides by half its width (list + gap), so the loop is seamless. */
-.pg-mq{padding:48px 0 32px;border-bottom:0}
-.pg-mq__win{margin-top:20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.pg-mq__track{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
-.pg-mq__win:hover .pg-mq__track{animation-play-state:paused}
-.pg-mq__img{height:270px;width:auto;object-fit:cover;border-radius:var(--radius-md);flex:none;display:block;background:var(--surface)}
-@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
-@media (prefers-reduced-motion: reduce){.pg-mq__track{animation:none}.pg-mq__win{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+/* Photo trail: a dashed box; pointer travel inside it drops photos at the pointer (phDrop). The imgs sit hidden at the box's top-left so they lazy-load as the section nears; each drop positions one with an inline transform and animates opacity + scale. */
+.pg-ph{padding:48px 0 32px;border-bottom:0}
+.pg-ph__box{position:relative;height:clamp(320px,48vh,520px);margin-top:20px;border:2px dashed var(--line-strong);border-radius:var(--radius-lg);overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pg-ph__hint{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;font-family:var(--font-subhead);font-size:22px;line-height:30px;font-weight:600;color:var(--ink-muted);pointer-events:none;transition:opacity 300ms ease}
+.pg-ph__box.is-live .pg-ph__hint{opacity:.35}
+.pg-ph__t{display:none}
+@media (hover:none){.pg-ph__h{display:none}.pg-ph__t{display:inline}}
+.pg-ph__img{--L:200px;position:absolute;left:0;top:0;max-width:var(--L);max-height:var(--L);width:auto;height:auto;opacity:0;border-radius:var(--radius-md);box-shadow:0 12px 32px rgba(0,0,0,.45);pointer-events:none;will-change:transform,opacity}
 .pg-faq{border-top:1px solid var(--line)}
 .pg-faq:last-child{border-bottom:1px solid var(--line)}
 .pg-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-family:var(--font-subhead);font-size:19px;line-height:26px;font-weight:600;color:var(--ink)}
@@ -159,7 +159,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .pg-foot a:hover{color:var(--ink)}
 .pg-foot-links{display:flex;flex-direction:column;gap:6px}
 .pg-foot small{display:block;color:var(--ink-muted);font-size:14px;line-height:22px}
-@media (max-width:720px){.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-cd__units{gap:2px}.pg-cd__l{font-size:10px;letter-spacing:.04em}.pg-steps{grid-template-columns:1fr;gap:32px}.pg-steps li::before{right:0}.pg-steps__n{font-size:40px}.pg-themes__r{grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.pg-themes__n{font-size:28px}.pg-themes__tag{grid-column:2}.pg-day__ticks{display:none}.pg-day__bar{flex-direction:column;height:auto}.pg-day__b{flex:0 0 auto;min-height:calc(var(--m) * 1px);justify-content:center}.pg-day__t{margin-bottom:0}.pg-day__b b,.pg-day__b small{white-space:normal}.pg-seg__x{display:none}.pg-mq__img{height:180px}.pg-logos{justify-content:flex-start;gap:16px 32px;padding:24px 0}.pg-podium{grid-template-columns:1fr;gap:16px}.pg-podium__p--1,.pg-podium__p--2,.pg-podium__p--3{order:0;--h:40px}.pg-podium__p--1{padding-top:24px}}</style></helmet>
+@media (max-width:720px){.pg-sec{padding:64px 0}.pg-wrap{padding:0 var(--space-4)}.pg-band{padding:24px;grid-template-columns:1fr;gap:24px}.pg-g2{gap:32px}.pg-cd__units{gap:2px}.pg-cd__l{font-size:10px;letter-spacing:.04em}.pg-steps{grid-template-columns:1fr;gap:32px}.pg-steps li::before{right:0}.pg-steps__n{font-size:40px}.pg-themes__r{grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.pg-themes__n{font-size:28px}.pg-themes__tag{grid-column:2}.pg-day__ticks{display:none}.pg-day__bar{flex-direction:column;height:auto}.pg-day__b{flex:0 0 auto;min-height:calc(var(--m) * 1px);justify-content:center}.pg-day__t{margin-bottom:0}.pg-day__b b,.pg-day__b small{white-space:normal}.pg-seg__x{display:none}.pg-ph__box{height:300px}.pg-ph__hint{font-size:17px;line-height:24px}.pg-logos{justify-content:flex-start;gap:16px 32px;padding:24px 0}.pg-podium{grid-template-columns:1fr;gap:16px}.pg-podium__p--1,.pg-podium__p--2,.pg-podium__p--3{order:0;--h:40px}.pg-podium__p--1{padding-top:24px}}</style></helmet>
 <div style="position:fixed;inset:0;pointer-events:none;z-index:0">{{ stars }}</div>
 <header class="th-nav pg-nav">
 <a class="th-nav__brand" href="#top" onclick="{{ closeMenu }}"><img src="assets/logo.svg" alt="" width="40" height="40">TISB Hacks <span>2027</span></a>
@@ -332,13 +332,13 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </div>
 </section>
 
-<!-- 3b. Photo strip from the 2026 finals, fed by PHOTOS (hidden while the list is empty). A slow marquee: the track holds the list twice and slides by half its width; pauses on hover, off under reduced motion. Not a bracket target. -->
+<!-- 3b. Photo trail from the 2026 finals, fed by PHOTOS (hidden while the list is empty). A dashed box with a prompt; moving the pointer inside it drops the next photo at the pointer every 80px (phMove/phDrop), the last six stay, the rest fade; a tap or sideways swipe does the same on touch. Not a bracket target. -->
 <sc-if value="{{ hasPhotos }}">
-<section id="photos" class="pg-sec pg-mq" data-screen-label="Photos" aria-label="Photos from the 2026 finals">
-<div class="pg-wrap"><p class="th-eyebrow">finals day 2026 · on campus</p></div>
-<div class="pg-mq__win"><div class="pg-mq__track" style="animation-duration:{{ mqDur }}">
-<sc-for list="{{ photos }}" as="p"><img class="pg-mq__img" src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy"></sc-for>
-<sc-for list="{{ photos }}" as="p"><img class="pg-mq__img" src="{{ p.src }}" alt="" aria-hidden="true" loading="lazy"></sc-for>
+<section id="photos" class="pg-sec pg-ph" data-screen-label="Photos" aria-label="Photos from the 2026 finals">
+<div class="pg-wrap"><p class="th-eyebrow">finals day 2026 · on campus</p>
+<div class="pg-ph__box" ref="{{ phRef }}" onpointermove="{{ phMove }}" onpointerdown="{{ phDown }}" onpointerleave="{{ phLeave }}">
+<p class="pg-ph__hint"><span class="pg-ph__h">Hover around</span><span class="pg-ph__t">Swipe across</span>&nbsp;to see last year's photos</p>
+<sc-for list="{{ photos }}" as="p"><img class="pg-ph__img" src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy" draggable="false"></sc-for>
 </div></div>
 </section>
 </sc-if>
@@ -859,16 +859,29 @@ const rupees = s => Number(String(s).replace(/[^\d]/g, ''));
 const POT = { hack: [...PRIZES.senior, ...PRIZES.junior].reduce((a, r) => a + rupees(r[2]), 0), sub: PRIZES.sub.reduce((a, r) => a + r[1] + r[2] + r[3], 0) }; POT.total = POT.hack + POT.sub;
 // Themes: fill in title + body when announced; an empty title renders as a dimmed "to be announced" row.
 const THEMES = [['', ''], ['', ''], ['', '']]; // PLACEHOLDER
-// Photos from the 2026 finals: drop files in landing/assets/photos/ and list them here as [src, alt]. An empty list hides the strip.
-const PHOTOS = [ // 2026 finals, 7 Feb 2026, TISB auditorium; exported at 540px tall from the organisers' photo set
-  ['assets/photos/finals-2026-01.jpg', 'The opening ceremony: organisers at the podium under a "Welcome to TISB Hacks 2026" slide'],
-  ['assets/photos/finals-2026-02.jpg', 'The guest speaker at the TISB podium during the opening talk'],
-  ['assets/photos/finals-2026-03.jpg', 'A student presenting from the podium'],
-  ['assets/photos/finals-2026-04.jpg', 'Three teammates working through their notes on the auditorium stairs'],
-  ['assets/photos/finals-2026-05.jpg', 'A student at the microphone during the presentations'],
-  ['assets/photos/finals-2026-06.jpg', 'The guest speaker pointing to a slide'],
-  ['assets/photos/finals-2026-07.jpg', 'A participant at a laptop in the lab'],
-  ['assets/photos/finals-2026-08.jpg', 'A presenter on stage under the "Hackathon finals" slide']
+// Photos from the 2026 finals: drop files in landing/assets/photos/ and list them here as [src, alt]. An empty list hides the section.
+// f26-*.jpg: 19 crops (and 4 video stills) curated on 6 Dec 2026 from the organisers' set, 560px on the long side; the order alternates students / speaker and landscape / portrait because the trail cycles through it.
+const PH_STEP = 80, PH_KEEP = 6; // photo trail: px of pointer travel per drop, photos kept on screen
+const PHOTOS = [
+  ['assets/photos/f26-01.jpg', 'Students test their game build on a laptop in the computer lab'],
+  ['assets/photos/f26-02.jpg', 'The guest speaker explains the Apollo 11 landing alarms'],
+  ['assets/photos/f26-03.jpg', 'Student leads deliberate over results on the stairs'],
+  ['assets/photos/f26-04.jpg', 'The student leads open the day under the "Welcome to TISB Hacks 2026" slide'],
+  ['assets/photos/f26-05.jpg', 'The guest speaker steps up to a student presenter at the podium'],
+  ['assets/photos/f26-06.jpg', 'A student presenter in uniform walks through a digital identity case study'],
+  ['assets/photos/f26-07.jpg', 'Students in the auditorium seats during the talks'],
+  ['assets/photos/f26-08.jpg', 'The speaker points to an image on the screen'],
+  ['assets/photos/f26-09.jpg', 'A student delivers his final pitch at the podium'],
+  ['assets/photos/f26-10.jpg', 'A student lead announces room allocations and the day\'s schedule'],
+  ['assets/photos/f26-11.jpg', 'Organisers huddle on the stairs comparing judging score sheets'],
+  ['assets/photos/f26-12.jpg', 'The guest speaker beside a Y2K slide during his talk'],
+  ['assets/photos/f26-13.jpg', 'Two student leads present a slide on Aadhaar at population scale'],
+  ['assets/photos/f26-14.jpg', 'The guest speaker at the podium with two student organisers'],
+  ['assets/photos/f26-15.jpg', 'A student lead smiles while announcing the hackathon finals'],
+  ['assets/photos/f26-16.jpg', 'The speaker presents "Famous Coding Incidents That Changed the World"'],
+  ['assets/photos/f26-17.jpg', 'Two student leads share the lectern during the announcements'],
+  ['assets/photos/f26-18.jpg', 'A student pitches his project to the seminar hall'],
+  ['assets/photos/f26-19.jpg', 'Organisers welcome participants from the podium in the auditorium']
 ];
 // Sub-events, in PRIZES.sub order: [name, grade band, start, blurb]. The name must match the register form's options.
 const SUBEVENTS = [
@@ -931,6 +944,25 @@ class Component extends DCLogic {
       this.setState({ regBusy: false, regErr: { form: "We couldn't send your registration. Try again, or email " + EVENT.email + '.' } });
     }
   };
+  // Photo trail (#photos). Direct DOM writes, no setState: every PH_STEP px of pointer travel inside the box drops the next photo at the pointer; the last PH_KEEP stay, older ones fade; everything fades when the pointer leaves (after a pause on touch, so a tap still shows something). phPick is the one function a "zones" mode (photo chosen by position) would replace.
+  phRef = React.createRef(); phLast = null; phN = 0; phQ = []; phZ = 0; phT = 0;
+  phPick = () => this.phN++;
+  phPt = (e) => { const b = this.phRef.current.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  phAnim = (img, from, to, ms) => { if (img._a) img._a.cancel(); img._a = img.animate([from, to], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }); };
+  phDrop = (x, y) => {
+    const box = this.phRef.current, imgs = box ? box.querySelectorAll('.pg-ph__img') : []; if (!imgs.length) return;
+    const img = imgs[this.phPick() % imgs.length], land = img.naturalWidth >= img.naturalHeight, k = Math.max(0.6, Math.min(1, box.clientWidth / 1000)), L = Math.round(((land ? 190 : 150) + Math.random() * 90) * k), r = (this.phN % 2 ? 1 : -1) * (2 + Math.random() * 5);
+    img.style.setProperty('--L', L + 'px'); img.style.zIndex = ++this.phZ;
+    const w = img.offsetWidth || L, h = img.offsetHeight || L; img.style.transform = `translate(${Math.round(x - w / 2)}px, ${Math.round(y - h / 2)}px) rotate(${r.toFixed(1)}deg)`;
+    this.phAnim(img, { opacity: 0, scale: '0.7' }, { opacity: 1, scale: '1' }, 320);
+    const i = this.phQ.indexOf(img); if (i >= 0) this.phQ.splice(i, 1); this.phQ.push(img);
+    if (this.phQ.length > PH_KEEP) this.phAnim(this.phQ.shift(), { opacity: 1, scale: '1' }, { opacity: 0, scale: '0.92' }, 400);
+    box.classList.add('is-live');
+  };
+  phClear = () => { const box = this.phRef.current; this.phQ.forEach(img => this.phAnim(img, { opacity: 1, scale: '1' }, { opacity: 0, scale: '0.92' }, 600)); this.phQ = []; this.phLast = null; if (box) box.classList.remove('is-live'); };
+  phMove = (e) => { const p = this.phPt(e); if (!this.phLast || Math.hypot(p.x - this.phLast.x, p.y - this.phLast.y) >= PH_STEP) { this.phDrop(p.x, p.y); this.phLast = p; } };
+  phDown = (e) => { clearTimeout(this.phT); if (e.pointerType !== 'mouse') { const p = this.phPt(e); this.phDrop(p.x, p.y); this.phLast = p; } };
+  phLeave = (e) => { clearTimeout(this.phT); this.phT = setTimeout(this.phClear, e.pointerType === 'mouse' ? 0 : 1800); };
   tick = () => { const c = countdown(Date.now()), w = (r, t) => { if (r.current && r.current.textContent !== t) r.current.textContent = t; }; w(this.cdDRef, c.parts.d); w(this.cdHRef, c.parts.h); w(this.cdMRef, c.parts.m); w(this.cdSRef, c.parts.s); w(this.cdLabRef, c.label); w(this.cdWhenRef, c.title); };
   pageVals() {
     const now = Date.now(), P = this.state.P, open = now >= new Date(EVENT.regOpens).getTime() && now < new Date(EVENT.regCloses).getTime();
@@ -962,7 +994,7 @@ class Component extends DCLogic {
       themes: THEMES.map(([title, body], i) => ({ n: pad2(i + 1), title: title || 'To be announced', body: body || 'Announced with registration. Open to Juniors and Seniors.', tag: title ? 'theme ' + pad2(i + 1) : fmtDate(EVENT.regOpens, true), cls: title ? 'pg-themes__r--live' : 'pg-themes__r--tba' })),
       regOpensText: fmtDate(EVENT.regOpens), day: DAY, ticks: TICKS,
       subEvents: SUBEVENTS.map(([name, grade, time, body], i) => ({ name, grade, time, body, cta: "Register for " + name, first: fmtINR(PRIZES.sub[i][1]), second: fmtINR(PRIZES.sub[i][2]), third: fmtINR(PRIZES.sub[i][3]) })),
-      photos: PHOTOS.map(([src, alt]) => ({ src, alt })), hasPhotos: PHOTOS.length > 0, mqDur: PHOTOS.length * 6 + 's',
+      photos: PHOTOS.map(([src, alt]) => ({ src, alt })), hasPhotos: PHOTOS.length > 0, phRef: this.phRef, phMove: this.phMove, phDown: this.phDown, phLeave: this.phLeave,
       regEyebrow: open ? 'registrations close ' + fmtDate(EVENT.regCloses, true) : now < new Date(EVENT.regOpens).getTime() ? 'registration opens ' + fmtDate(EVENT.regOpens, true) : 'registration closed',
       regOpen: open && !done, regDone: done, regClosed: !open,
       regClosedText: now < new Date(EVENT.regOpens).getTime() ? 'Registration opens on ' + fmtWhen(EVENT.regOpens) + '.' : 'Registration closed on ' + fmtDate(EVENT.regCloses) + '. See you on 30 Jan.',

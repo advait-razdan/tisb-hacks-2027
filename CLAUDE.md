@@ -95,9 +95,14 @@ to `potRef` in rAF, `potDone` is the one setState at the end; the total is summe
 never typed) and the countdown (box 1: days : hours : minutes : seconds, milestone label and date,
 updated through refs by `tick`, plus the Register button)
 → About (box 2: one display sentence + the fact strip) → How it works (box 3: the three-step
-stepper) → Photos (`#photos`, a marquee of the 2026 finals fed by `PHOTOS` = [src, alt] pairs
-pointing at `landing/assets/photos/`; hidden while the list is empty; pauses on hover; the
-track holds the list twice and slides by half; not a bracket target) → Themes (box 4: numbered
+stepper) → Photos (`#photos`, the 2026 finals as a hover trail, fed by `PHOTOS` = [src, alt] pairs
+pointing at `landing/assets/photos/f26-*.jpg` (19 crops curated 6 Dec 2026 from Advait's photo set;
+the older `finals-2026-*.jpg` stay for the stage pages); hidden while the list is empty. A dashed
+rounded box with a prompt: every `PH_STEP` px of pointer travel drops the next photo at the pointer
+(`phDrop`, inline transform + WAAPI opacity/scale, sizes 150–280px scaled by box width, ±7° tilt),
+the last `PH_KEEP` stay, older fade, all fade on leave (after 1.8 s on touch; `touch-action:pan-y`
+so vertical swipes scroll). `phPick` is the one function a future "zones" mode (photo chosen by
+position, which Advait wants to see later) replaces. Not a bracket target) → Themes (box 4: numbered
 rows from `THEMES`, dimmed + dated while empty) → Timeline
 (box 5: the five phases; box 6: the finals day as a time bar from `AGENDA`, block width =
 minutes via flex-grow, vertical on phones via `--m`, with a key and the list under it) →
@@ -151,6 +156,20 @@ Separate pages: `Rules.dc.html`, `AIPolicy.dc.html` (same nav/footer, static).
   steppers, podiums, strips on hairlines; cards are for FAQ, team, forms.
 - Render check: `scripts/render.py` needs Playwright (none installed system-wide; a venv in
   the scratchpad works). Countdown/registration states can be tested by overriding `Date`.
+
+## Alternative stage pages (Nov 2026)
+Separate landing pages built on the animejs.com pattern: the copy scrolls in a left column
+past a pinned stage whose performer runs a self-contained loop per section (scroll only picks
+the section, `sec = round(s)`; transitions are one-shot ≤900 ms; reduced motion shows stills;
+nothing per-frame through setState). anime.js v4 is vendored at `landing/vendor/anime.umd.min.js`.
+- `landing/Stage.dc.html`: the board-as-stage trial, the camera keyed to panel centres.
+- `landing/Hero-ThreeLines.dc.html`: the logo's three strokes draw in, then morph into a
+  three-stroke figure per section (ring, proscenium, chain, cards, track, badges, podium) and
+  pinwheel back into the logo.
+- `landing/Hero-LedDie.dc.html`: the TISB HACKS chip top-down, its die a 24×16 LED matrix that
+  runs a different program per section (countdown, facts, steps, scrambling ?, podium, marquee).
+- `landing/Hero-ExplodedMCU.dc.html`: a microcontroller package as seven plates in CSS 3D on a
+  slowly turning tilted rig; each section explodes, lifts or re-stacks a layer and names it.
 
 ## Syncing with claude.ai
 - Landing canvas: https://claude.ai/artifact/6cR6Lx5UX4n9EiishPDoed
