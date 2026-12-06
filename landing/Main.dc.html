@@ -806,8 +806,8 @@ const INFO = {
   A: { info: 'A', kind: 'disp', x: 740, y: 1870, w: 840, d: 300, h: 10, r: 8, at: 1580 },
   B: { info: 'B', kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: 3000 }
 };
-// Scroll drives the hero (lines, camera pull-out, the modules lighting) until the chip lights; from there the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats, in ms. dive: the loop and sweep onto the chip; bars: the three bars grow, run, fall and hand off; logo: the pinwheel and the wordmark. Scroll takes over again at AUTO_Q2 (the logo frame). (28 Nov–6 Dec 2026 the autoplay began at the split; Advait moved the hand-over to the chip on 6 Dec.)
-const AUTO = { dive: 2000, bars: 2800, logo: 1400 }, AUTO_Q2 = 0.8; // dive eased in and out (inOutSine): it starts from the held wide view and settles onto the chip, peak speed about what a 1.2 s linear dive had
+// Scroll drives the hero (lines, camera pull-out, the modules lighting) until the chip lights; from there the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats, in ms. cam: the camera's whole move from the chip lighting to the hang (the loop and dive onto the chip, then the bars growing, running and falling), driven by visual distance (camTable) under one ease so the perceived speed is one smooth profile; logo: the pinwheel and the wordmark. Scroll takes over again at AUTO_Q2 (the logo frame). (28 Nov–6 Dec 2026 the autoplay began at the split; Advait moved the hand-over to the chip on 6 Dec.)
+const AUTO = { cam: 4800, ease: 'inOutSine', logo: 1400, debug: false }, AUTO_Q2 = 0.8; // cam: the whole camera move from the chip lighting to the hang (dive + bars) at one eased visual speed; logo: the pinwheel
 const FIXED = [
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
@@ -1041,6 +1041,52 @@ class Component extends DCLogic {
   }
   heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 14 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
   // The hero's progress (PR, P, q, q2) for a scroll position y inside the hero; only the values that moved (all of them when exact: the follower's last step).
+  // Camera keyframes [PR, x, y, zoom, rotateX, rotateZ]: the power phase in PR, the board story's K0 remapped through rp(). Shared by renderVals (the frame) and startAuto (the visual-speed table).
+  camK() {
+    const g = this.geo(), cp = g.chipP, pSplit = g.pSplit, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2, rp = (p) => PW + p * (1 - PW);
+    const K0 = [
+      [0.00, 400, CY, 2.2, 56, 0],
+      [pSplit, 600, CY, 2.0, 56, 0],
+      [pSplit + 0.11, ...WIDE],
+      ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
+      ...CAM_LANDINGS[CAM_LANDING](cp, PQ0, CX, CCY),
+      [0.70, 2480, CY, 1.4, 58, 36],
+      [0.80, 2760, CY, 1.1, 76, 68],
+      [0.972, 2800, CY, 0.8, 90, 90],
+      [1.00, 2800, CY, 0.8, 90, 90]
+    ];
+    // Power phase (PR 0..PW): open on the brick, cable and plug, then follow the charge to the port; K0[0] is where the board story used to start.
+    const pm = window.innerWidth < 720 ? 1.5 : 1; // phones: fit is width-bound, so the cable scene needs more zoom to read
+    return [[0, g.F0[0], g.F0[1], 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 80, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY - 60, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
+  }
+  // One cubic Hermite spline through K, component j, at raw hero fraction PR.
+  camEval(K, PR, j) {
+    let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
+    const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
+    const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
+    // Tangents: the interval-weighted mean of the two secants (the parabolic / Bessel tangent, right for unevenly spaced keyframes), zero at an extremum or a hold so the camera never overshoots a turn or drifts between two equal keyframes. No slope clamp: the 3× Fritsch–Carlson cap (28 Nov–6 Dec 2026) made the speed dip at every keyframe, which read as jolts in the dive.
+    const sl = (a, b) => (b[j] - a[j]) / ((b[0] - a[0]) || 1e-9), d1 = sl(k1, k2);
+    const mono = (dA, dB, hA, hB) => dA * dB <= 0 ? 0 : (dA * hB + dB * hA) / ((hA + hB) || 1e-9);
+    const m1 = (i > 0 ? mono(sl(k0, k1), d1, k1[0] - k0[0], h) : 0) * h;
+    const m2 = (i + 2 < K.length ? mono(d1, sl(k2, k3), h, k3[0] - k2[0]) : 0) * h;
+    const t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
+  }
+  // Visual-speed table for the autoplay (6 Dec 2026): the camera's motion from the chip lighting to P = 1, sampled finely and measured in screen pixels (focus travel at the current scale, zoom as the drift of the frame's edge, rotation as the drift of the frame's edge), accumulated into a distance. The autoplay then drives that distance, not P, so the perceived speed follows one profile (AUTO.ease) however unevenly the keyframes are spaced; velocity is continuous at every keyframe and at the dive/bars boundary.
+  camTable() {
+    const g = this.geo(), K = this.camK(), vh = window.innerHeight || 800, fit = this.state.fit || 1, rp = (p) => PW + p * (1 - PW);
+    const P0 = g.chipP * PC, N = 600, Ps = [], Ls = [0]; let prev = null;
+    for (let n = 0; n <= N; n++) {
+      const Pn = P0 + (1 - P0) * n / N, PR = rp(Pn), fx = this.camEval(K, PR, 1), fy = this.camEval(K, PR, 2), z = Math.max(0.5, this.camEval(K, PR, 3)), rx = this.camEval(K, PR, 4), rz = this.camEval(K, PR, 5);
+      Ps.push(Pn);
+      if (prev) { const sc = fit * (z + prev[2]) / 2; Ls.push(Ls[Ls.length - 1] + Math.hypot(fx - prev[0], fy - prev[1]) * sc + Math.abs(Math.log(z / prev[2])) * vh / 2 + (Math.abs(rx - prev[3]) + Math.abs(rz - prev[4])) * Math.PI / 180 * vh / 2); }
+      prev = [fx, fy, z, rx, rz];
+    }
+    const tot = Ls[Ls.length - 1];
+    const at = (L) => { let lo = 0, hi = Ls.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (Ls[mid] <= L) lo = mid; else hi = mid; } const u = (L - Ls[lo]) / ((Ls[hi] - Ls[lo]) || 1); return Ps[lo] + (Ps[hi] - Ps[lo]) * u; };
+    const Lof = (Pq) => { let k = 0; while (k < Ps.length - 2 && Ps[k + 1] <= Pq) k++; const u = (Pq - Ps[k]) / ((Ps[k + 1] - Ps[k]) || 1); return Ls[k] + (Ls[k + 1] - Ls[k]) * u; };
+    return { tot, at, Lof };
+  }
   // Playhead. The hero's progress comes from a hero-y that is the real scroll position up to the chip lighting (yAuto), the autoplay's own clock from there to the logo frame (yLogo), and the real position shifted by the gap after that. So the document distance of the hero is yAuto + the short stretch after the logo frame (heroH), and the autoplayed dive, bars and logo cost no scroll.
   auto = { state: 'idle', y: 0, tl: null };
   marks() { const vh = window.innerHeight || 1, g = this.geo(); return { vh, yAuto: g.PRc * SV * vh, yLogo: (SV + 0.6 * AUTO_Q2) * vh }; }
@@ -1049,8 +1095,12 @@ class Component extends DCLogic {
     const a = this.auto, m = this.marks(), g = this.geo(), cp = g.chipP, yP = P => (PW + P * (1 - PW)) * SV * m.vh;
     a.state = 'running'; a.y = m.yAuto; this.yS = m.yAuto; this.lock();
     if (!window.anime) { console.warn('[hero] anime.js missing, skipping the autoplay'); this.finishAuto(); return; }
-    const tl = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' }, onUpdate: () => this.setState(this.heroVals(a.y, true)), onComplete: () => this.finishAuto() });
-    tl.add(a, { y: yP(PQ0), duration: AUTO.dive, ease: 'inOutSine' }).add(a, { y: yP(1), duration: AUTO.bars }).add(a, { y: m.yLogo, duration: AUTO.logo });
+    // u runs 0..1 over the camera's visual distance (chip lighting -> P = 1, see camTable) with one ease, then 1..2 linearly over the logo segment; a.y is derived from u on every update.
+    const T = this.camTable(), y1 = yP(1), yOf = (u) => u < 1 ? yP(T.at(u * T.tot)) : y1 + (m.yLogo - y1) * Math.min(1, u - 1);
+    a.u = 0;
+    const tl = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' }, onUpdate: () => { a.y = yOf(a.u); this.setState(this.heroVals(a.y, true)); }, onComplete: () => this.finishAuto() });
+    tl.add(a, { u: 1, duration: AUTO.cam, ease: AUTO.ease }).add(a, { u: 2, duration: AUTO.logo });
+    if (AUTO.debug) console.log('[hero] autoplay: dive is ' + (100 * T.Lof(PQ0) / T.tot).toFixed(0) + '% of the camera distance');
     a.tl = tl; tl.play();
   }
   finishAuto() { const a = this.auto; if (a.tl) { a.tl.pause(); a.tl = null; } a.state = 'done'; this.unlock(); if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; this.seqRun = true; this.setState(Object.assign({ scr: 2 }, this.heroVals(this.yT, true))); }
@@ -1434,32 +1484,7 @@ class Component extends DCLogic {
     const winOp = (a, b) => Math.min(lin(a, a + 0.015, PR), 1 - lin(b - 0.03, b, PR));
     const w2 = winOp(rp(0.02 + INFO.A.at / DT * 0.6), rp((cp + 0.065) * PC)), w3 = winOp(rp(PQ0), rp(0.70));
     const cap = w3 > 0 ? { op: w3, big: HERO.dateLine.split(' · ')[0], small: regLine(Date.now()) + ' · tisb, bangalore' } : { op: w2, big: fmtINR(POT.total) + ' in prizes', small: 'finals ' + fmtDate(EVENT.finalsStart, true) + ' · doors ' + fmtTime(EVENT.finalsStart) + ' · ' + SUBEVENTS.length + ' sub-events' };
-    const K0 = [
-      [0.00, 400, CY, 2.2, 56, 0],
-      [pSplit, 600, CY, 2.0, 56, 0],
-      [pSplit + 0.11, ...WIDE],
-      ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
-      ...CAM_LANDINGS[CAM_LANDING](cp, PQ0, CX, CCY),
-      [0.70, 2480, CY, 1.4, 58, 36],
-      [0.80, 2760, CY, 1.1, 76, 68],
-      [0.972, 2800, CY, 0.8, 90, 90],
-      [1.00, 2800, CY, 0.8, 90, 90]
-    ];
-    // Power phase (PR 0..PW): open on the brick, cable and plug, then follow the charge to the port; K0[0] is where the board story used to start.
-    const pm = window.innerWidth < 720 ? 1.5 : 1; // phones: fit is width-bound, so the cable scene needs more zoom to read
-    const K = [[0, g.F0[0], g.F0[1], 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 80, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY - 60, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
-    const cam = (j) => {
-      let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
-      const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
-      const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
-      // Tangents: the interval-weighted mean of the two secants (the parabolic / Bessel tangent, right for unevenly spaced keyframes), zero at an extremum or a hold so the camera never overshoots a turn or drifts between two equal keyframes. No slope clamp: the 3× Fritsch–Carlson cap (28 Nov–6 Dec 2026) made the speed dip at every keyframe, which read as jolts in the dive.
-      const sl = (a, b) => (b[j] - a[j]) / ((b[0] - a[0]) || 1e-9), d1 = sl(k1, k2);
-      const mono = (dA, dB, hA, hB) => dA * dB <= 0 ? 0 : (dA * hB + dB * hA) / ((hA + hB) || 1e-9);
-      const m1 = (i > 0 ? mono(sl(k0, k1), d1, k1[0] - k0[0], h) : 0) * h;
-      const m2 = (i + 2 < K.length ? mono(d1, sl(k2, k3), h, k3[0] - k2[0]) : 0) * h;
-      const t2 = t * t, t3 = t2 * t;
-      return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
-    };
+    const K = this.camK(), cam = (j) => this.camEval(K, PR, j);
     const rx = Math.max(0, Math.min(90, cam(4))), rz = Math.max(0, Math.min(90, cam(5)));
     // Focus follows the charge from the brick to the split, so the camera never parks: on the cable a straight glide from the scene centre (F0) to the opening framing, pulled toward the charge mid-way; on the board the head plus a lead that shrinks to meet the pSplit keyframe (600, CY).
     let fx = cam(1), fy = cam(2);

@@ -80,10 +80,17 @@ to `yAuto` (the chip lighting, `g.PRc·SV·vh`, ≈3.25 screens), the autoplay's
 to `yLogo` (the logo frame, q2 = `AUTO_Q2` = 0.8), and `yLogo + (y − yAuto)` after. So the hero
 section is `100vh + yAuto + 0.12vh` tall (`heroH`): the autoplayed dive, bars and logo cost no
 scroll. Crossing yAuto the first time calls `startAuto`: one anime.js `createTimeline` (vendored
-`landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.y` through the beats in `AUTO`
-(`dive` 2 s with ease inOutSine: the 'hold' loop's left-lift-right onto the chip, starting from
-the held wide view and settling on the chip; `bars` 2.8 s; `logo` 1.4 s, both linear), `onUpdate`
-feeds `heroVals`; while it runs the page is locked (wheel/touch/scroll keys
+`landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.u` 0→1 over `AUTO.cam` (4.8 s) with
+`AUTO.ease` (inOutSine), then 1→2 over `AUTO.logo` (1.4 s, linear); `onUpdate` derives `auto.y`
+and feeds `heroVals`. u is VISUAL distance, not P: `camTable()` samples the camera from the chip
+lighting to P = 1 and sums screen-pixel motion (focus travel at the current scale, zoom and
+rotation as the drift of the frame's edge, each ≈ vh/2 per unit), and `T.at(L)` inverts it. So the
+perceived camera speed follows one eased profile however unevenly the keyframes are spaced, with
+no jump at the dive/bars boundary (the 6 Dec recordings showed a dip then a jolt there when the
+dive and bars were separate tweens). The dive (to PQ0) is about half the distance, ≈2.4 s; the
+camera is at rest at P = 1 (held keyframes), so the logo segment joins cleanly. `AUTO.debug`
+logs the dive's share. The spline itself (`camK()` keyframes, `camEval()` Hermite) is shared with
+renderVals; the scroll-driven stretch still maps scroll to P directly. while it runs the page is locked (wheel/touch/scroll keys
 swallowed, a scroll that slips through is clamped back to yAuto in `onScroll`; a jump over 3vh,
 the skip button or a nav link, ends it via `finishAuto`). A restored position past the mark and
 reduced motion count as already played. Scrolling back above the mark re-arms it, so the next
