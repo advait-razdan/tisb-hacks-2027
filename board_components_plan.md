@@ -1,5 +1,9 @@
 # Plan: realistic components on the circuit-board hero
 
+Status, 6 Dec 2026: implemented on this branch, all six phases, with the first lighting rule
+(real materials in two exposures; blue only on pads, leads and the LED lens). The crystal moved
+to (1470, 1400): its old spot sat on the E2 bundle and was never placed.
+
 Scope: `landing/Main.dc.html` only. The board layout, the bundles, the camera and every
 P-keyed timing stay as they are. The blue lit traces are untouched. Everything that sits on
 the board is redrawn so it reads as a real part from a real PCB.

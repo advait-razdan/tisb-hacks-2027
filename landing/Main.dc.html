@@ -194,11 +194,18 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="0">
 <svg width="{{ tile.w }}" height="{{ tile.h }}" viewBox="{{ tile.vb }}" aria-hidden="true" style="position:absolute;left:{{ tile.x }}px;top:{{ tile.y }}px;overflow:hidden;opacity:{{ tile.op }}">
 <rect x="0" y="0" width="2800" height="2600" rx="32" fill="#0f1a30" stroke="#1a2a47" stroke-width="4"></rect>
-<sc-for list="{{ tile.holes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ v.r }}" fill="#0b1526" stroke="#24324d" stroke-width="{{ v.sw }}"></circle></sc-for>
+<path d="{{ tile.shd }}" fill="#050912" opacity="0.55"></path>
+<sc-for list="{{ tile.holes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="{{ v.r }}" fill="#0b1526" stroke="#4a5878" stroke-width="{{ v.sw }}"></circle></sc-for>
+<sc-for list="{{ tile.mholes }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="34" fill="#0b1526" stroke="#3b4868" stroke-width="9"></circle><circle cx="{{ v.x }}" cy="{{ v.y }}" r="27" fill="none" stroke="#5c6a88" stroke-width="2"></circle><circle cx="{{ v.x }}" cy="{{ v.y }}" r="46" fill="none" stroke="#8ea2c4" stroke-width="1.5" opacity="0.3" stroke-dasharray="6 5"></circle></sc-for>
+<sc-for list="{{ tile.fids }}" as="v" hint-placeholder-count="0"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="5" fill="#8ea2c4" opacity="0.7"></circle><circle cx="{{ v.x }}" cy="{{ v.y }}" r="11" fill="none" stroke="#8ea2c4" stroke-width="1.5" opacity="0.38"></circle></sc-for>
+<path d="{{ tile.silk }}" fill="none" stroke="#8ea2c4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"></path>
+<path d="{{ tile.silkF }}" fill="#8ea2c4" opacity="0.4"></path>
 <defs><linearGradient id="cordG" gradientUnits="userSpaceOnUse" x1="-940" y1="680" x2="-1250" y2="420"><stop offset="0" stop-color="#253150"></stop><stop offset="1" stop-color="#253150" stop-opacity="0"></stop></linearGradient></defs>
 <sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="{{ l.c }}" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
 <sc-for list="{{ tile.segs }}" as="s" hint-placeholder-count="0"><line x1="{{ s.x1 }}" y1="{{ s.y1 }}" x2="{{ s.x2 }}" y2="{{ s.y2 }}" stroke="#58abf6" stroke-width="{{ s.w }}" stroke-linecap="round" opacity="{{ s.op }}"></line></sc-for>
-<sc-for list="{{ tile.pins }}" as="pn" hint-placeholder-count="0"><rect x="{{ pn.x }}" y="{{ pn.y }}" width="{{ pn.w }}" height="{{ pn.h }}" rx="1.5" fill="{{ pn.fill }}"></rect></sc-for>
+<path d="{{ tile.padOff }}" fill="#2c3852"></path><path d="{{ tile.padOn }}" fill="#58abf6"></path>
+<path d="{{ tile.leadOff }}" fill="#5a6782"></path><path d="{{ tile.leadOn }}" fill="#9ec4f0"></path>
+<path d="{{ tile.kneeOff }}" fill="#3a455e"></path><path d="{{ tile.kneeOn }}" fill="#6f93c4"></path>
 <sc-for list="{{ tile.pads }}" as="pd" hint-placeholder-count="0"><rect x="{{ pd.x }}" y="{{ pd.y }}" width="{{ pd.w }}" height="{{ pd.h }}" rx="6" fill="{{ pd.fill }}" stroke="{{ pd.stroke }}" stroke-width="2"></rect></sc-for>
 <sc-for list="{{ tile.heads }}" as="hd" hint-placeholder-count="0"><circle cx="{{ hd.x }}" cy="{{ hd.y }}" r="{{ hd.r }}" fill="#ffffff" opacity="{{ hd.o }}"></circle></sc-for>
 </svg>
@@ -206,28 +213,37 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 
 <sc-for list="{{ smd }}" as="s" hint-placeholder-count="0">
 <div style="position:absolute;left:{{ s.x }}px;top:{{ s.y }}px;width:{{ s.w }}px;height:{{ s.h }}px;transform-style:preserve-3d">
-<div style="position:absolute;left:0;top:0;width:{{ s.w }}px;height:{{ s.h }}px;border-radius:2px;background:{{ s.top }};transform:translateZ(7px);backface-visibility:hidden;opacity:{{ s.op }}"></div>
-<div style="position:absolute;left:0;top:{{ s.h }}px;width:{{ s.w }}px;height:7px;background:{{ s.south }};transform-origin:top;transform:translateZ(7px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
-<div style="position:absolute;left:{{ s.w }}px;top:0;width:7px;height:{{ s.h }}px;background:{{ s.east }};transform-origin:left;transform:translateZ(7px) rotateY(90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
+<div style="position:absolute;left:0;top:0;width:{{ s.w }}px;height:{{ s.h }}px;border-radius:1.5px;background:{{ s.top }};box-shadow:{{ s.tsh }};transform:translateZ({{ s.z }}px);backface-visibility:hidden;opacity:{{ s.op }};overflow:hidden"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:{{ s.fs }}px;line-height:1;letter-spacing:.04em;color:{{ s.ink }};writing-mode:{{ s.wm }};-webkit-text-size-adjust:none;pointer-events:none">{{ s.txt }}</div></div>
+<div style="position:absolute;left:0;top:{{ s.h }}px;width:{{ s.w }}px;height:{{ s.z }}px;background:{{ s.south }};transform-origin:top;transform:translateZ({{ s.z }}px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
+<div style="position:absolute;left:{{ s.w }}px;top:0;width:{{ s.z }}px;height:{{ s.h }}px;background:{{ s.east }};transform-origin:left;transform:translateZ({{ s.z }}px) rotateY(90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
 </div>
 </sc-for>
 <sc-for list="{{ parts }}" as="c" hint-placeholder-count="0">
 <div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.d }}px;transform-style:preserve-3d;transform:{{ c.zt }}">
-<div style="position:absolute;left:0;top:0;width:{{ c.w }}px;height:{{ c.d }}px;border-radius:{{ c.r }}px;background:{{ c.top }};box-shadow:inset 0 0 0 2px {{ c.rim }};transform:translateZ({{ c.h }}px);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:0;top:0;width:{{ c.w }}px;height:{{ c.d }}px;border-radius:{{ c.r }}px;background:{{ c.top }};box-shadow:{{ c.tsh }};transform:translateZ({{ c.h }}px);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;left:{{ c.r }}px;top:{{ c.d }}px;width:{{ c.wi }}px;height:{{ c.h }}px;background:{{ c.south }};transform-origin:top;transform:translateZ({{ c.h }}px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:{{ c.r }}px;top:-{{ c.h }}px;width:{{ c.wi }}px;height:{{ c.h }}px;background:{{ c.north }};transform-origin:bottom;transform:translateZ({{ c.h }}px) rotateX(90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;left:{{ c.w }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:left;transform:translateZ({{ c.h }}px) rotateY(90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
-<div style="position:absolute;left:-{{ c.h }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:right;transform:translateZ({{ c.h }}px) rotateY(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
-<div style="position:absolute;left:{{ c.mx }}px;top:{{ c.my }}px;width:{{ c.mw }}px;height:{{ c.mh }}px;border-radius:{{ c.mr }}px;background:{{ c.mark }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }}"></div>
+<div style="position:absolute;left:-{{ c.h }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.west }};transform-origin:right;transform:translateZ({{ c.h }}px) rotateY(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div style="position:absolute;{{ c.mk }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }}"></div>
+<div style="position:absolute;{{ c.mk2 }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }}"></div>
+<div style="position:absolute;{{ c.lb }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }};font-family:'JetBrains Mono',ui-monospace,monospace;white-space:pre;pointer-events:none">{{ c.l1 }}<br>{{ c.l2 }}</div>
+</div>
+</sc-for>
+<sc-for list="{{ cans }}" as="c" hint-placeholder-count="0">
+<div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.w }}px;transform-style:preserve-3d">
+<sc-for list="{{ c.faces }}" as="f" hint-placeholder-count="0"><div style="position:absolute;left:{{ f.l }}px;top:{{ f.t }}px;width:{{ f.w }}px;height:{{ f.h }}px;background:{{ f.bg }};transform:{{ f.tf }};backface-visibility:hidden;opacity:{{ c.op }}"></div></sc-for>
+<div style="position:absolute;left:0;top:0;width:{{ c.w }}px;height:{{ c.w }}px;border-radius:50%;background:{{ c.top }};box-shadow:{{ c.tsh }};transform:translateZ({{ c.h }}px);backface-visibility:hidden;opacity:{{ c.op }}"><svg width="{{ c.w }}" height="{{ c.w }}" viewBox="0 0 84 84" style="display:block" aria-hidden="true"><path d="M42.8 42.8 L42.8 18.8 M42.8 42.8 L21.8 55 M42.8 42.8 L63.8 55" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2" stroke-linecap="round"></path><path d="M42 42 L42 18 M42 42 L21 54.2 M42 42 L63 54.2" fill="none" stroke="{{ c.vent }}" stroke-width="2.4" stroke-linecap="round"></path></svg></div>
 </div>
 </sc-for>
 
 <div style="position:absolute;left:1640px;top:1100px;width:400px;height:400px;transform-style:preserve-3d">
-<div style="position:absolute;left:0;top:0;width:400px;height:400px;border-radius:12px;background:{{ chip.top }};box-shadow:inset 0 0 0 2px {{ chip.rim }};transform:translateZ(34px);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
+<div style="position:absolute;left:0;top:0;width:400px;height:400px;border-radius:12px;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,0) 40%,rgba(0,0,0,.22)),{{ chip.top }};box-shadow:inset 1px 1px 0 rgba(255,255,255,.1),inset -1px -1px 0 rgba(0,0,0,.5),inset 0 0 0 2px {{ chip.rim }};transform:translateZ(34px);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
 <div style="position:absolute;left:12px;top:400px;width:376px;height:34px;background:{{ chip.south }};transform-origin:top;transform:translateZ(34px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
 <div style="position:absolute;left:400px;top:12px;width:34px;height:376px;background:{{ chip.east }};transform-origin:left;transform:translateZ(34px) rotateY(90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
 <div style="position:absolute;left:-34px;top:12px;width:34px;height:376px;background:{{ chip.east }};transform-origin:right;transform:translateZ(34px) rotateY(-90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
 <div style="position:absolute;left:0;top:0;width:400px;height:400px;box-sizing:border-box;padding:40px 38px;display:flex;flex-direction:column;gap:16px;transform:translateZ(35px);opacity:{{ boardOp }}">
-<div style="width:18px;height:18px;border-radius:999px;background:{{ chip.dot }};margin-bottom:auto"></div>
+<div style="width:18px;height:18px;border-radius:999px;background:radial-gradient(circle at 40% 35%,#07090f,#1a1d33 70%,#262a48);box-shadow:inset 0 -1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.05);margin-bottom:auto"></div>
 <div style="font-family:Unbounded, 'Chakra Petch', system-ui, sans-serif;font-weight:700;font-size:66px;line-height:62px;letter-spacing:-0.02em;color:{{ chip.ink }};text-shadow:{{ chip.halo }}">TISB<br>HACKS</div>
 <div style="font-family:'JetBrains Mono', ui-monospace, monospace;font-size:16px;line-height:20px;letter-spacing:0.08em;color:{{ chip.sub }};margin-bottom:auto">th-2027 · bangalore</div>
 </div>
@@ -579,6 +595,18 @@ const NP=90, TRC=RAW.slice(0,3).map(d=>{let p=resample(parsePath(d),NP);if(p[0][
 const TRO=[0,1,2].sort((a,b)=>TRC[a].reduce((s,p)=>s+p[0],0)-TRC[b].reduce((s,p)=>s+p[0],0));
 const toD=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a, b, t) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+// Silkscreen stroke font (4×7 units per glyph, 6 advance): polylines as "x,y x,y|x,y ..." so designators and the title block are path data in the tile SVGs, not text nodes.
+const GLYPH = { '0': '0,0 4,0 4,7 0,7 0,0', '1': '1,1 2,0 2,7', '2': '0,0 4,0 4,3.5 0,3.5 0,7 4,7', '3': '0,0 4,0 4,7 0,7|0,3.5 4,3.5', '4': '0,0 0,3.5 4,3.5|4,0 4,7', '5': '4,0 0,0 0,3.5 4,3.5 4,7 0,7', '6': '4,0 0,0 0,7 4,7 4,3.5 0,3.5', '7': '0,0 4,0 4,7', '8': '0,0 4,0 4,7 0,7 0,0|0,3.5 4,3.5', '9': '0,7 4,7 4,0 0,0 0,3.5 4,3.5',
+  A: '0,7 0,2 2,0 4,2 4,7|0,4 4,4', B: '0,0 0,7 3,7 4,6 4,4.5 3,3.5 0,3.5|0,0 3,0 4,1 4,2.5 3,3.5', C: '4,0 0,0 0,7 4,7', D: '0,0 3,0 4,1 4,6 3,7 0,7 0,0', E: '4,0 0,0 0,7 4,7|0,3.5 3,3.5', F: '4,0 0,0 0,7|0,3.5 3,3.5', G: '4,0 0,0 0,7 4,7 4,3.5 2,3.5', H: '0,0 0,7|4,0 4,7|0,3.5 4,3.5', I: '2,0 2,7', J: '4,0 4,7 1,7 0,6', K: '0,0 0,7|4,0 0,3.5 4,7', L: '0,0 0,7 4,7', M: '0,7 0,0 2,2.5 4,0 4,7', N: '0,7 0,0 4,7 4,0', O: '0,0 4,0 4,7 0,7 0,0', P: '0,7 0,0 4,0 4,3.5 0,3.5', Q: '0,0 4,0 4,7 0,7 0,0|2.5,5 4.5,7.5', R: '0,7 0,0 4,0 4,3.5 0,3.5|2,3.5 4,7', S: '4,0 0,0 0,3.5 4,3.5 4,7 0,7', T: '0,0 4,0|2,0 2,7', U: '0,0 0,7 4,7 4,0', V: '0,0 2,7 4,0', W: '0,0 0,7 2,4.5 4,7 4,0', X: '0,0 4,7|4,0 0,7', Y: '0,0 2,3.5 4,0|2,3.5 2,7', '-': '0.5,3.5 3.5,3.5', '.': '2,6.5 2,7', '/': '4,0 0,7' };
+// Path data for `str` with its baseline at y and cap height hgt; anchor 'start' | 'middle' | 'end'. Returns the d string and its box.
+function silkText(str, x, y, hgt, anchor) {
+  const s = hgt / 7, adv = 6 * s, W = str.length * adv - 2 * s, x0 = anchor === 'end' ? x - W : anchor === 'middle' ? x - W / 2 : x;
+  let d = '';
+  for (let i = 0; i < str.length; i++) { const gl = GLYPH[str[i]]; if (!gl) continue; gl.split('|').forEach(pl => { d += pl.split(' ').map((pt, j) => { const q = pt.split(','); return (j ? 'L' : 'M') + (x0 + i * adv + q[0] * s).toFixed(1) + ' ' + (y - hgt + q[1] * s).toFixed(1); }).join(''); }); }
+  return { d, x0, x1: x0 + W, y0: y - hgt, y1: y + s };
+}
 const clamp = v => Math.min(1, Math.max(0, v));
 
 const GEND = 560, EDGE = 760, L = 520, DROP = 420, TOT = L + DROP, KACC = 3, PULL = 60, QA = 0.42, QB = 0.5, QORB = QB, QHAND = 0.93;
@@ -755,7 +783,7 @@ const FIXED = [
   { kind: 'ecap', x: 230, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'ecap', x: 340, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'ecap', x: 450, y: 1530, w: 84, d: 84, h: 64, r: 42 },
-  { kind: 'xtal', x: 2120, y: 1700, w: 110, d: 60, h: 20, r: 30 },
+  { kind: 'xtal', x: 1470, y: 1400, w: 110, d: 60, h: 20, r: 30 }, // the MCU crystal, below the chip's west feeds (the old spot at 2120,1700 sat on the E2 bundle and was never placed)
   { kind: 'mem', x: 1000, y: 960, w: 150, d: 76, h: 14, r: 6 },
   { kind: 'mem', x: 1000, y: 1560, w: 150, d: 76, h: 14, r: 6 },
   { kind: 'ic', x: 1440, y: 760, w: 120, d: 120, h: 12, r: 6 },
@@ -1044,6 +1072,10 @@ class Component extends DCLogic {
     const parts = [];
     const boxes = [{ x: CHIP.x - 40, y: CHIP.y - 40, w: CHIP.w + 80, h: CHIP.h + 80 }];
     const free = (x, y, w, h, m) => !boxes.some(b => x < b.x + b.w + m && x + w > b.x - m && y < b.y + b.h + m && y + h > b.y - m);
+    // Silkscreen title block (bottom right) and three fiducials claim their space before anything is scattered.
+    const TBK = { x: BW - 760, y: BH - 190, w: 620, h: 90 }; boxes.push(TBK);
+    const FIDS = [[200, 170], [BW - 200, 170], [200, BH - 170]].filter(f => !near(f[0] - 14, f[1] - 14, 28, 28, 0));
+    FIDS.forEach(f => boxes.push({ x: f[0] - 16, y: f[1] - 16, w: 32, h: 32 }));
     const pins = [];
     const addPart = (c) => {
       const h = arrive(c.x + c.w / 2, c.y + c.d / 2, 900);
@@ -1077,17 +1109,17 @@ class Component extends DCLogic {
       const span = side === 'E' || side === 'W' ? [c.y, c.d] : [c.x, c.w];
       for (let v = span[0] + 12; v <= span[0] + span[1] - 12; v += 16) {
         if (ends.some(e => Math.abs(e - v) < 9)) continue;
-        if (side === 'N') pins.push({ x: v - 3, y: c.y - 10, w: 6, h: 10, at: c.at });
-        if (side === 'S') pins.push({ x: v - 3, y: c.y + c.d, w: 6, h: 10, at: c.at });
-        if (side === 'W') pins.push({ x: c.x - 10, y: v - 3, w: 10, h: 6, at: c.at });
-        if (side === 'E') pins.push({ x: c.x + c.w, y: v - 3, w: 10, h: 6, at: c.at });
+        if (side === 'N') pins.push({ x: v - 3, y: c.y - 10, w: 6, h: 10, at: c.at, sd: side });
+        if (side === 'S') pins.push({ x: v - 3, y: c.y + c.d, w: 6, h: 10, at: c.at, sd: side });
+        if (side === 'W') pins.push({ x: c.x - 10, y: v - 3, w: 10, h: 6, at: c.at, sd: side });
+        if (side === 'E') pins.push({ x: c.x + c.w, y: v - 3, w: 10, h: 6, at: c.at, sd: side });
       }
       (lines || []).forEach(l => {
         const e = l.end, at = l.d0 + l.len;
-        if (side === 'W') pins.push({ x: e[0], y: e[1] - 3, w: c.x - e[0], h: 6, at });
-        if (side === 'E') pins.push({ x: c.x + c.w, y: e[1] - 3, w: e[0] - c.x - c.w, h: 6, at });
-        if (side === 'N') pins.push({ x: e[0] - 3, y: e[1], w: 6, h: c.y - e[1], at });
-        if (side === 'S') pins.push({ x: e[0] - 3, y: c.y + c.d, w: 6, h: e[1] - c.y - c.d, at });
+        if (side === 'W') pins.push({ x: e[0], y: e[1] - 3, w: c.x - e[0], h: 6, at, sd: side });
+        if (side === 'E') pins.push({ x: c.x + c.w, y: e[1] - 3, w: e[0] - c.x - c.w, h: 6, at, sd: side });
+        if (side === 'N') pins.push({ x: e[0] - 3, y: e[1], w: 6, h: c.y - e[1], at, sd: side });
+        if (side === 'S') pins.push({ x: e[0] - 3, y: c.y + c.d, w: 6, h: e[1] - c.y - c.d, at, sd: side });
       });
     };
     const opp = { E: 'W', W: 'E', N: 'S', S: 'N' };
@@ -1095,6 +1127,8 @@ class Component extends DCLogic {
       if (c.kind !== 'ic' && c.kind !== 'mem') return;
       ['N', 'S', 'E', 'W'].forEach(sd => { if (c.kind === 'mem' && (sd === 'E' || sd === 'W') && c.side !== opp[sd] && c.side !== sd) return; pinRow(c, sd, c.feed && opp[c.side] === sd ? c.feed.lines : null); });
     });
+    // DPAK regulators: the tin tab is on the top face's north edge, three gull-wing leads leave the south edge.
+    parts.forEach(c => { if (c.kind === 'reg') [0.25, 0.5, 0.75].forEach(t => pins.push({ x: c.x + c.w * t - 4, y: c.y + c.d, w: 8, h: 9, at: c.at, sd: 'S' })); });
     const chipFeeds = { N: [], S: [], W: [], E: [] };
     g.lines.forEach(l => {
       const e = l.end;
@@ -1108,12 +1142,12 @@ class Component extends DCLogic {
       const outY = sd === 'E' ? [CY - 34, CY, CY + 34] : [];
       for (let v = (sd === 'W' || sd === 'E' ? CHIP.y : CHIP.x) + 14; v <= (sd === 'W' || sd === 'E' ? CHIP.y + CHIP.h : CHIP.x + CHIP.w) - 14; v += 16) {
         if (ends.some(e => Math.abs(e - v) < 9) || outY.some(o => Math.abs(o - v) < 18)) continue;
-        if (sd === 'N') pins.push({ x: v - 3, y: CHIP.y - 22, w: 6, h: 22, at: g.chipAt });
-        if (sd === 'S') pins.push({ x: v - 3, y: CHIP.y + CHIP.h, w: 6, h: 22, at: g.chipAt });
-        if (sd === 'W') pins.push({ x: CHIP.x - 22, y: v - 3, w: 22, h: 6, at: g.chipAt });
-        if (sd === 'E') pins.push({ x: CHIP.x + CHIP.w, y: v - 3, w: 22, h: 6, at: g.chipAt });
+        if (sd === 'N') pins.push({ x: v - 3, y: CHIP.y - 22, w: 6, h: 22, at: g.chipAt, sd });
+        if (sd === 'S') pins.push({ x: v - 3, y: CHIP.y + CHIP.h, w: 6, h: 22, at: g.chipAt, sd });
+        if (sd === 'W') pins.push({ x: CHIP.x - 22, y: v - 3, w: 22, h: 6, at: g.chipAt, sd });
+        if (sd === 'E') pins.push({ x: CHIP.x + CHIP.w, y: v - 3, w: 22, h: 6, at: g.chipAt, sd });
       }
-      chipFeeds[sd].forEach(l => { const e = l.end, at = l.d0 + l.len; if (sd === 'N') pins.push({ x: e[0] - 3, y: e[1], w: 6, h: 22, at }); if (sd === 'S') pins.push({ x: e[0] - 3, y: e[1] - 22, w: 6, h: 22, at }); if (sd === 'W') pins.push({ x: e[0], y: e[1] - 3, w: 22, h: 6, at }); });
+      chipFeeds[sd].forEach(l => { const e = l.end, at = l.d0 + l.len; if (sd === 'N') pins.push({ x: e[0] - 3, y: e[1], w: 6, h: 22, at, sd }); if (sd === 'S') pins.push({ x: e[0] - 3, y: e[1] - 22, w: 6, h: 22, at, sd }); if (sd === 'W') pins.push({ x: e[0], y: e[1] - 3, w: 22, h: 6, at, sd }); });
     });
     const smd = [], stubs = [];
     const chipC = [CHIP.x + CHIP.w / 2, CHIP.y + CHIP.h / 2];
@@ -1125,7 +1159,17 @@ class Component extends DCLogic {
       const hit = arrive(x + w / 2, y + h / 2, 160);
       const at = hit ? hit.at + 20 + hit.dist * 0.4 : g.chipAt + 60 + Math.hypot(x - chipC[0], y - chipC[1]) * 0.35;
       boxes.push({ x: x - 3, y: y - 3, w: w + 6, h: h + 6 });
-      smd.push({ x, y, w, h, rot, kind, at });
+      // The footprint stays 30×14 (placement, stubs and timing depend on it); the body drawn inside it varies: 0805/0603 resistors and MLCCs, the odd SOT-23 and SOD-123.
+      const id = smd.length, kk = kind === 'cap' ? 'mlcc' : hash(id * 5.3 + 0.7) < 0.08 ? 'sot' : hash(id * 7.9 + 0.3) < 0.1 ? 'diode' : 'res';
+      const small = kk !== 'sot' && hash(id * 3.1 + 0.9) < 0.35;
+      const RC = ['103', '472', '221', '1R0', '4K7', '10K', '0R0', '333', '100', '2R2'], SC = ['A7W', '1AM', '2F', 'KN'];
+      const code = kk === 'res' && !small ? RC[Math.floor(hash(id * 1.3 + 0.2) * RC.length)] : kk === 'sot' ? SC[Math.floor(hash(id * 1.7 + 0.4) * SC.length)] : '';
+      let bw = w, bh = h;
+      if (small) { bw = rot ? 10 : 22; bh = rot ? 22 : 10; }
+      if (kk === 'sot') { bw = rot ? 9 : 26; bh = rot ? 26 : 9; }
+      if (kk === 'diode') { if (rot) bw = 12; else bh = 12; }
+      const z = kk === 'res' ? (small ? 4 : 5) : kk === 'mlcc' ? (small ? 6 : 8) : kk === 'sot' ? 8 : 7;
+      smd.push({ x, y, w, h, rot, kind: kk, small, code, at, bx: x + (w - bw) / 2, by: y + (h - bh) / 2, bw, bh, z });
       if (hit && hit.dist < (stubR || 70)) {
         const cx = x + w / 2, cy = y + h / 2;
         const p0 = hit.horiz ? [cx, cy > hit.py ? y : y + h] : [cx > hit.px ? x : x + w, cy];
@@ -1171,10 +1215,11 @@ class Component extends DCLogic {
         place(x + (rot ? 22 : 0), y + (rot ? 0 : 22), rot, 'cap', 40);
       }
     }
-    const holes = [[90, 90], [BW - 90, 90], [90, BH - 90], [BW - 90, BH - 90]].map(h => ({ x: h[0], y: h[1], r: 34, sw: 6 }));
+    const mholes = [[90, 90], [BW - 90, 90], [90, BH - 90], [BW - 90, BH - 90]].map(h => ({ x: h[0], y: h[1] }));
+    const holes = [];
     for (let i = 0; i < 140; i++) {
       const x = 80 + hash(i * 3 + 1) * (BW - 160), y = 80 + hash(i * 3 + 2) * (BH - 160);
-      if (free(x - 6, y - 6, 12, 12, 2) && !near(x - 6, y - 6, 12, 12, 0)) { holes.push({ x, y, r: 5, sw: 2 }); boxes.push({ x: x - 8, y: y - 8, w: 16, h: 16 }); }
+      if (free(x - 6, y - 6, 12, 12, 2) && !near(x - 6, y - 6, 12, 12, 0)) { holes.push({ x, y, r: 4.5, sw: 2.2 }); boxes.push({ x: x - 8, y: y - 8, w: 16, h: 16 }); }
     }
     const chipP = 0.02 + g.chipAt / (g.dMax + 160) * 0.6;
     PQ0 = (chipP + 0.14) * PC;
@@ -1189,12 +1234,60 @@ class Component extends DCLogic {
     // Lit traces are drawn per segment (one <line> each, fixed order per tile) so a growing trace only repaints the segment its head is in, never the whole path's bbox.
     const tileSegs = []; for (let i = 0; i < TX * TY + cabKeep.length; i++) tileSegs.push([]);
     allLines.forEach(l => { for (let k = 1; k < l.pts.length; k++) { const a = l.pts[k - 1], b = l.pts[k], pd = l.w / 2 + 2, s = { l, a, b, s0: l.cum[k - 1], s1: l.cum[k], x1: a[0].toFixed(1), y1: a[1].toFixed(1) }; tileIdx(Math.min(a[0], b[0]) - pd, Math.min(a[1], b[1]) - pd, Math.max(a[0], b[0]) + pd, Math.max(a[1], b[1]) + pd).forEach(ti => tileSegs[ti].push(s)); } });
-    pins.forEach(pn => { pn.tiles = tileIdx(pn.x, pn.y, pn.x + pn.w, pn.y + pn.h); });
     holes.forEach(h => { h.tiles = tileIdx(h.x - h.r - 4, h.y - h.r - 4, h.x + h.r + 4, h.y + h.r + 4); });
+    mholes.forEach(h => { h.tiles = tileIdx(h.x - 50, h.y - 50, h.x + 50, h.y + 50); });
+    const fids = FIDS.map(f => ({ x: f[0], y: f[1], tiles: tileIdx(f[0] - 14, f[1] - 14, f[0] + 14, f[1] + 14) }));
+    // Footprints, contact shadows and silkscreen. Static artwork is one path string per tile (same string object every frame, so the diff is a reference check); pads, leads and lead knees are split by lit state per frame from `fp`.
+    const NT = TX * TY + cabKeep.length;
+    const rectD = (x, y, w, h) => 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h' + w.toFixed(1) + 'v' + h.toFixed(1) + 'h' + (-w).toFixed(1) + 'z';
+    const circD = (cx, cy, r) => 'M' + (cx - r).toFixed(1) + ' ' + cy.toFixed(1) + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0z';
+    const fp = [];
+    const addFp = (t, x, y, w, h, at) => fp.push({ t, s: rectD(x, y, w, h), at, tiles: tileIdx(x, y, x + w, y + h) });
+    pins.forEach(pn => {
+      addFp('lead', pn.x, pn.y, pn.w, pn.h, pn.at);
+      if (pn.sd === 'N') { addFp('pad', pn.x - 1.5, pn.y - 4, pn.w + 3, 9, pn.at); addFp('knee', pn.x, pn.y + pn.h - 3, pn.w, 3, pn.at); }
+      if (pn.sd === 'S') { addFp('pad', pn.x - 1.5, pn.y + pn.h - 5, pn.w + 3, 9, pn.at); addFp('knee', pn.x, pn.y, pn.w, 3, pn.at); }
+      if (pn.sd === 'W') { addFp('pad', pn.x - 4, pn.y - 1.5, 9, pn.h + 3, pn.at); addFp('knee', pn.x + pn.w - 3, pn.y, 3, pn.h, pn.at); }
+      if (pn.sd === 'E') { addFp('pad', pn.x + pn.w - 5, pn.y - 1.5, 9, pn.h + 3, pn.at); addFp('knee', pn.x, pn.y, 3, pn.h, pn.at); }
+    });
+    smd.forEach(s => {
+      const { bx, by, bw, bh, rot, at } = s;
+      if (s.kind === 'sot') {
+        if (!rot) { [[bx + 4, by - 4], [bx + bw - 10, by - 4]].forEach(p => { addFp('lead', p[0], p[1], 6, 5, at); addFp('pad', p[0] - 1, p[1] - 3, 8, 6, at); }); addFp('lead', bx + bw / 2 - 3, by + bh - 1, 6, 5, at); addFp('pad', bx + bw / 2 - 4, by + bh + 1, 8, 6, at); }
+        else { [[bx - 4, by + 4], [bx - 4, by + bh - 10]].forEach(p => { addFp('lead', p[0], p[1], 5, 6, at); addFp('pad', p[0] - 3, p[1] - 1, 6, 8, at); }); addFp('lead', bx + bw - 1, by + bh / 2 - 3, 5, 6, at); addFp('pad', bx + bw + 1, by + bh / 2 - 4, 6, 8, at); }
+      } else {
+        const cw = s.small ? 4 : 6;
+        if (!rot) { addFp('pad', bx - 3, by - 1.5, cw + 4, bh + 3, at); addFp('pad', bx + bw - cw - 1, by - 1.5, cw + 4, bh + 3, at); }
+        else { addFp('pad', bx - 1.5, by - 3, bw + 3, cw + 4, at); addFp('pad', bx - 1.5, by + bh - cw - 1, bw + 3, cw + 4, at); }
+      }
+    });
+    const shd = Array(NT).fill(''), silk = Array(NT).fill(''), silkF = Array(NT).fill('');
+    const addS = (arr, d, x0, y0, x1, y1) => tileIdx(x0, y0, x1, y1).forEach(ti => { arr[ti] += d; });
+    const shadow = (x, y, w, h, z) => { const o = 1.5 + z * 0.1; addS(shd, rectD(x + o, y + o, w + 1.5, h + 1.5), x, y, x + w + o + 2, y + h + o + 2); };
+    const outline = (x, y, w, h, m) => addS(silk, rectD(x - m, y - m, w + 2 * m, h + 2 * m), x - m - 2, y - m - 2, x + w + m + 2, y + h + m + 2);
+    const corners = (x, y, w, h, m, L) => { const x0 = x - m, y0 = y - m, x1 = x + w + m, y1 = y + h + m; addS(silk, 'M' + x0 + ' ' + (y0 + L) + 'v' + (-L) + 'h' + L + 'M' + (x1 - L) + ' ' + y0 + 'h' + L + 'v' + L + 'M' + x1 + ' ' + (y1 - L) + 'v' + L + 'h' + (-L) + 'M' + (x0 + L) + ' ' + y1 + 'h' + (-L) + 'v' + (-L), x0 - 2, y0 - 2, x1 + 2, y1 + 2); addS(silkF, 'M' + (x0 - 3) + ' ' + (y0 - 3) + 'h-9v-9z', x0 - 14, y0 - 14, x0, y0); };
+    const cnt = {}, des = p => { cnt[p] = (cnt[p] || 0) + 1; return p + cnt[p]; };
+    const label = (str, x, y, hgt, anchor) => { const t = silkText(str, x, y, hgt, anchor); addS(silk, t.d, t.x0 - 2, t.y0 - 2, t.x1 + 2, t.y1 + 2); };
+    shadow(CHIP.x, CHIP.y, CHIP.w, CHIP.h, 34); corners(CHIP.x, CHIP.y, CHIP.w, CHIP.h, 28, 24); label(des('U'), CHIP.x, CHIP.y - 34, 12);
+    const PFX = { ic: 'U', mem: 'U', reg: 'U', ind: 'L', can: 'SH', xtal: 'Y', led: 'D', hdr: 'J', hdrv: 'J', ecap: 'C' };
+    parts.forEach(c => {
+      if (c.cabAt != null) return;
+      if (c.kind === 'ecap') { const cx = c.x + c.w / 2, cy = c.y + c.d / 2, R = c.w / 2, o = 1.5 + c.h * 0.1; addS(shd, circD(cx + o, cy + o, R + 1), cx - R, cy - R, cx + R + o + 2, cy + R + o + 2); addS(silk, circD(cx, cy, R + 5), cx - R - 7, cy - R - 7, cx + R + 7, cy + R + 7); addS(silkF, 'M' + cx + ' ' + (cy - R - 5) + 'A' + (R + 5) + ' ' + (R + 5) + ' 0 0 1 ' + cx + ' ' + (cy + R + 5) + 'L' + cx + ' ' + (cy + R - 1) + 'A' + (R - 1) + ' ' + (R - 1) + ' 0 0 0 ' + cx + ' ' + (cy - R + 1) + 'z', cx, cy - R - 6, cx + R + 6, cy + R + 6); addS(silk, 'M' + (cx - R - 18) + ' ' + cy + 'h8M' + (cx - R - 14) + ' ' + (cy - 4) + 'v8', cx - R - 20, cy - 6, cx - R - 8, cy + 6); label(des('C'), c.x, c.y - 10, 9); return; }
+      shadow(c.x, c.y, c.w, c.d, c.h);
+      const m = c.kind === 'ic' || c.kind === 'mem' ? 17 : 4;
+      if (c.kind === 'ic' || c.kind === 'mem') corners(c.x, c.y, c.w, c.d, m, 12); else outline(c.x, c.y, c.w, c.d, m);
+      if (c.kind === 'hdr' || c.kind === 'hdrv') addS(silkF, rectD(c.x - 9, c.y - 9, 5, 5), c.x - 10, c.y - 10, c.x - 3, c.y - 3);
+      if (c.kind === 'led') addS(silk, 'M' + (c.x + c.w + 7) + ' ' + (c.y - 4) + 'v' + (c.d + 8), c.x + c.w + 5, c.y - 6, c.x + c.w + 9, c.y + c.d + 6);
+      label(des(PFX[c.kind] || 'U'), c.x - (c.kind === 'ic' || c.kind === 'mem' ? 14 : 0), c.y - m - 5, 9);
+    });
+    smd.forEach(s => { shadow(s.bx, s.by, s.bw, s.bh, s.z); label(des({ res: 'R', mlcc: 'C', sot: 'Q', diode: 'D' }[s.kind]), s.bx, s.by - 2.5, 6); });
+    label('TISB HACKS 2027', TBK.x + TBK.w, TBK.y + 30, 24, 'end'); label('MAIN BOARD  REV A  2L 1.6MM', TBK.x + TBK.w, TBK.y + 58, 11, 'end'); label('BANGALORE  JAN 2027  TH-2027-PCB-01', TBK.x + TBK.w, TBK.y + 80, 11, 'end');
+    addS(silk, 'M' + (TBK.x + TBK.w - 520) + ' ' + (TBK.y + 40) + 'h520', TBK.x, TBK.y + 38, TBK.x + TBK.w, TBK.y + 42);
+    const tileStatic = { shd: shd.map(s => s || 'M0 0'), silk: silk.map(s => s || 'M0 0'), silkF: silkF.map(s => s || 'M0 0') };
     const tileGeo = []; for (let j = 0; j < TY; j++) for (let i = 0; i < TX; i++) tileGeo.push({ x: i * TW_, y: j * TH_, w: TW_, h: TH_, vb: (i * TW_) + ' ' + (j * TH_) + ' ' + TW_ + ' ' + TH_ });
     cabKeep.forEach(t => tileGeo.push({ x: t.x, y: t.y, w: t.w, h: t.h, vb: t.x.toFixed(1) + ' ' + t.y.toFixed(1) + ' ' + t.w.toFixed(1) + ' ' + t.h.toFixed(1) }));
     cabStatic.forEach(cs => { cs.d = 'M' + cs.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; cs.pts.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); cs.tiles = tileIdx(x0 - 16, y0 - 16, x1 + 16, y1 + 16); });
-    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, chipP, allLines, tileGeo, tileSegs, tileIdx, cabStatic, core, Lc, Lh, HK, L0, d0s, F0: [-520, CY - 310] });
+    this.G = Object.assign({}, g, { parts, pins, smd, stubs, holes, mholes, fids, fp, tileStatic, chipP, allLines, tileGeo, tileSegs, tileIdx, cabStatic, core, Lc, Lh, HK, L0, d0s, F0: [-520, CY - 310] });
     return this.G;
   }
   renderVals() {
@@ -1213,7 +1306,7 @@ class Component extends DCLogic {
       const drawn = drawnOf(s.l);
       const e = drawn >= s.s1 ? s.b : drawn > s.s0 ? pointAt(s.l, drawn) : s.a;
       return { x1: s.x1, y1: s.y1, x2: e[0].toFixed(1), y2: e[1].toFixed(1), w: s.l.w, op: drawn > s.s0 ? 1 : 0 };
-    }), pins: [], pads: [], heads: [] }));
+    }), pads: [], heads: [], mholes: [], fids: [], shd: g.tileStatic.shd[ti], silk: g.tileStatic.silk[ti], silkF: g.tileStatic.silkF[ti], padOff: '', padOn: '', leadOff: '', leadOn: '', kneeOff: '', kneeOn: '' }));
     g.allLines.forEach(l => {
       const drawn = drawnOf(l), full = drawn >= l.len - 0.5;
       const v = { d: l.dStr, w: l.w, c: '#1b2944' };
@@ -1222,51 +1315,106 @@ class Component extends DCLogic {
     });
     g.cabStatic.forEach(cs => { const v = { d: cs.d, w: cs.w, c: cs.c }; cs.tiles.forEach(ti => tiles[ti].lines.unshift(v)); });
     g.holes.forEach(h => h.tiles.forEach(ti => tiles[ti].holes.push(h)));
+    g.mholes.forEach(h => h.tiles.forEach(ti => tiles[ti].mholes.push(h)));
+    g.fids.forEach(h => h.tiles.forEach(ti => tiles[ti].fids.push(h)));
     const lit = (at) => D >= at;
-    const COL = {
-      conn: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
-      ind: ['#1a2236', '#2a3550', '#6350a1', '#a497cc'],
-      ecap: ['#18233a', '#26354f', '#6350a1', '#a497cc'],
-      reg: ['#141d30', '#24324d', '#1a2a47', '#58abf6'],
-      ic: ['#121c31', '#22304a', '#1d1a3c', '#a497cc'],
-      mem: ['#111a2e', '#1f2c45', '#1a1f3d', '#58abf6'],
-      can: ['#1a253c', '#2c3a56', '#2e3a55', '#d9d3ee'],
-      hdr: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
-      hdrv: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
-      xtal: ['#1e2a42', '#33435f', '#607090', '#f3f1ec'],
-      led: ['#16213a', '#26354f', '#58abf6', '#e9f4ff'],
-      usb: ['#2b3a58', '#4a5f85', '#2b3a58', '#58abf6'],
-      tongue: ['#8ea2c4', '#b7c6e0', '#8ea2c4', '#b7c6e0'],
-      plug: ['#161f36', '#273452', '#161f36', '#58abf6'],
-      relief: ['#131b30', '#1f2a44', '#131b30', '#1f2a44'],
-      brick: ['#1a2238', '#2b3754', '#1a2238', '#bfe0ff'],
-      plate: ['#141c30', '#2b3754', '#141c30', '#2b3754']
+    g.fp.forEach(f => { const k = f.t + (lit(f.at) ? 'On' : 'Off'); f.tiles.forEach(ti => { tiles[ti][k] += f.s; }); });
+    // Materials. Every part keeps its real material in two exposures: the dark one before the charge reaches it, the lit one after. Only metal (pads, leads, tin) takes the blue, and only the LED lens glows. Style strings are memoised per (kind, size, exposure).
+    const mm = this.mm || (this.mm = {}), M = (k, f) => mm[k] || (mm[k] = f());
+    const TIN = on => on ? '#9ec4f0' : '#6b7993', TINL = on => on ? '#c9e1fb' : '#8e9cb8', SEAM = '#0a0d17', NONE = 'width:0;height:0';
+    const MAT = {
+      ic: { body: ['#151826', '#1d2131'], ink: ['#6f7990', '#b4bdd0'], l: ['TH2027-A1', 'STM32F405 2642'] },
+      mem: { body: ['#13151f', '#1b1e2b'], ink: ['#6f7990', '#b4bdd0'], l: ['W25Q128', 'JVSIQ  2641'] },
+      reg: { body: ['#141722', '#1b1f2d'], ink: ['#6f7990', '#b4bdd0'], l: ['AMS1117', '3.3   2639'] },
+      ind: { body: ['#262a36', '#343948'], ink: ['#8d95a8', '#d5dae6'], l: ['4R7', ''] },
+      can: { body: ['#5a6681', '#7584a3'], ink: ['#2b3246', '#2b3246'], l: ['', ''] },
+      xtal: { body: ['#6a768f', '#8995b0'], ink: ['#1f2636', '#1f2636'], l: ['16.000', ''] },
+      led: { body: ['#b3ada0', '#e7e2d4'], ink: ['#000000', '#000000'], l: ['', ''] },
+      hdr: { body: ['#161a26', '#1d2230'], ink: ['#000000', '#000000'], l: ['', ''] },
+      hdrv: { body: ['#161a26', '#1d2230'], ink: ['#000000', '#000000'], l: ['', ''] }
     };
-    const parts = g.parts.map(c => {
-      const on = c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), col = COL[c.kind], r = Math.min(c.r, c.w / 2, c.d / 2);
-      let mk;
-      if (c.kind === 'ic' || c.kind === 'mem') mk = { mx: 10, my: 10, mw: 10, mh: 10, mr: 999 };
-      else if (c.kind === 'ecap') mk = { mx: c.w * 0.2, my: c.d * 0.2, mw: c.w * 0.6, mh: c.d * 0.6, mr: 999 };
-      else if (c.kind === 'plug') mk = { mx: 104, my: 52, mw: 36, mh: 12, mr: 6 };
-      else if (c.kind === 'brick') mk = { mx: 24, my: 24, mw: 16, mh: 16, mr: 999 };
-      else if (c.kind === 'plate') mk = { mx: 12, my: 19, mw: 56, mh: 6, mr: 3 };
-      else if (c.kind === 'usb' || c.kind === 'tongue' || c.kind === 'relief') mk = { mx: 0, my: 0, mw: 0, mh: 0, mr: 0 };
-      else if (c.kind === 'reg') mk = { mx: 0, my: 0, mw: c.w, mh: 24, mr: 4 };
-      else if (c.kind === 'can') mk = { mx: 16, my: 16, mw: c.w - 32, mh: 6, mr: 3 };
-      else if (c.kind === 'hdr') mk = { mx: 10, my: 14, mw: c.w - 20, mh: 12, mr: 3 };
-      else if (c.kind === 'hdrv') mk = { mx: 14, my: 10, mw: 12, mh: c.d - 20, mr: 3 };
-      else mk = { mx: c.w * 0.25, my: c.d * 0.25, mw: c.w * 0.5, mh: c.d * 0.5, mr: 4 };
-      return Object.assign({ x: c.x, y: c.y, w: c.w, d: c.d, h: c.h, r, wi: Math.max(0, c.w - 2 * r), di: Math.max(0, c.d - 2 * r), top: on ? col[2] : col[0], rim: on && c.kind !== 'brick' ? col[3] : col[1], south: '#0c1424', east: '#0a111f', mark: on ? col[3] : col[1], hm: c.h + 1, op: boardOp, zt: c.z ? 'translateZ(' + c.z + 'px)' : 'none' }, mk);
+    const COL = { usb: ['#2b3a58', '#4a5f85', '#2b3a58', '#58abf6'], tongue: ['#8ea2c4', '#b7c6e0', '#8ea2c4', '#b7c6e0'], plug: ['#161f36', '#273452', '#161f36', '#58abf6'], relief: ['#131b30', '#1f2a44', '#131b30', '#1f2a44'], brick: ['#1a2238', '#2b3754', '#1a2238', '#bfe0ff'], plate: ['#141c30', '#2b3754', '#141c30', '#2b3754'] };
+    const dress = (c, on) => M('p' + c.kind + c.w + 'x' + c.d + (on ? 1 : 0), () => {
+      const m = MAT[c.kind];
+      if (!m) { // the USB-C power group: tin shell and tongue, matte overmoulds with a sheen, ribbed strain relief, a brick with a seam and its LED
+        const col = COL[c.kind], mb = on ? col[3] : col[1], tin = TIN(on), tinL = TINL(on);
+        const matte = 'linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%,rgba(0,0,0,.22)),', bev = 'inset 1px 1px 0 rgba(255,255,255,.08),inset -1px -1px 0 rgba(0,0,0,.5)';
+        const o = { top: matte + col[0], tsh: bev, south: mix(col[0], '#000000', 0.3), north: mix(col[0], '#000000', 0.5), east: mix(col[0], '#000000', 0.42), west: mix(col[0], '#000000', 0.35), mk: NONE, mk2: NONE, lb: 'display:none', l1: '', l2: '' };
+        if (c.kind === 'usb') { const sh = on ? '#7584a3' : '#5a6681'; o.top = 'repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%,rgba(0,0,0,.25)),' + sh; o.tsh = 'inset 0 0 0 3px rgba(0,0,0,.3),inset 0 0 0 4px rgba(255,255,255,.14),inset 1px 1px 0 rgba(255,255,255,.3)'; o.south = mix(sh, '#000000', 0.3); o.north = mix(sh, '#000000', 0.5); o.east = mix(sh, '#000000', 0.4); o.west = mix(sh, '#000000', 0.2); o.mk2 = 'left:6px;top:' + (c.d / 2 - 2) + 'px;width:' + (c.w - 12) + 'px;height:4px;border-radius:2px;background:' + (on ? '#58abf6' : '#2a3854'); }
+        else if (c.kind === 'tongue') { o.top = 'linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 50%,rgba(0,0,0,.2)),' + tinL; o.tsh = 'inset 0 0 0 1px rgba(0,0,0,.25)'; o.south = o.north = o.east = o.west = tin; }
+        else if (c.kind === 'plug') { o.mk = 'left:' + (c.w - 14) + 'px;top:4px;width:14px;height:' + (c.d - 8) + 'px;border-radius:0 6px 6px 0;background:linear-gradient(180deg,' + tinL + ',' + tin + ' 50%,' + mix(tin, '#000000', 0.3) + ')'; o.mk2 = 'left:104px;top:52px;width:36px;height:12px;border-radius:6px;background:' + mb + ';box-shadow:' + (on ? '0 0 10px 2px rgba(88,171,246,.55)' : 'inset 0 1px 0 rgba(0,0,0,.4)'); }
+        else if (c.kind === 'relief') { o.top = 'repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 3px,rgba(255,255,255,.06) 3px 5px,rgba(0,0,0,0) 5px 10px),' + matte + col[0]; }
+        else if (c.kind === 'brick') { o.top = matte + col[0]; o.mk = 'left:0;top:' + (c.d * 0.62) + 'px;width:' + c.w + 'px;height:1px;background:rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,255,255,.06)'; o.mk2 = 'left:24px;top:24px;width:16px;height:16px;border-radius:999px;background:' + (on ? 'radial-gradient(circle at 40% 35%,#ffffff,#bfe0ff 40%,#58abf6)' : 'radial-gradient(circle at 40% 35%,#3a4a6e,#1f2a44)') + ';box-shadow:' + (on ? '0 0 10px 3px rgba(140,200,255,.8)' : 'inset 0 1px 1px rgba(0,0,0,.5)'); }
+        else if (c.kind === 'plate') { o.top = col[0]; o.tsh = 'inset 0 0 0 1px rgba(255,255,255,.06)'; o.mk = 'left:12px;top:19px;width:56px;height:6px;border-radius:3px;background:' + mb; }
+        return o;
+      }
+      const body = m.body[on ? 1 : 0], ink = m.ink[on ? 1 : 0], tin = TIN(on), tinL = TINL(on);
+      const o = { top: 'linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(0,0,0,.2)),' + body, tsh: 'inset 1px 1px 0 rgba(255,255,255,.09),inset -1px -1px 0 rgba(0,0,0,.5)', south: mix(body, '#000000', 0.25), north: mix(body, '#000000', 0.5), east: mix(body, '#000000', 0.4), west: mix(body, '#000000', 0.32), mk: NONE, mk2: NONE, lb: 'display:none', l1: m.l[0], l2: m.l[1] };
+      const lbl = (left, top, width, fs, extra) => 'left:' + left + 'px;top:' + top + 'px;width:' + width + 'px;font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.3) + 'px;letter-spacing:.05em;color:' + ink + ';' + (extra || '');
+      if (c.kind === 'ic' || c.kind === 'mem') {
+        o.mk = 'left:10px;top:10px;width:12px;height:12px;border-radius:999px;background:radial-gradient(circle at 40% 35%,#07090f,#1a1d2c 70%,#262a3c);box-shadow:inset 0 -1px 0 rgba(255,255,255,.16),0 1px 0 rgba(255,255,255,.05)';
+        o.lb = lbl(14, c.d - 36, c.w - 28, 9);
+        if (c.kind === 'mem') o.mk2 = 'left:0;top:0;width:' + c.w + 'px;height:4px;border-radius:' + c.r + 'px ' + c.r + 'px 0 0;background:rgba(255,255,255,.05)';
+      } else if (c.kind === 'reg') {
+        const th = Math.round(c.d * 0.42);
+        o.mk = 'left:0;top:0;width:' + c.w + 'px;height:' + th + 'px;border-radius:' + c.r + 'px ' + c.r + 'px 2px 2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,' + mix(tinL, tin, 0.45) + ',' + mix(tin, '#000000', 0.15) + ');box-shadow:inset 0 -1px 0 rgba(0,0,0,.45)';
+        o.lb = lbl(10, th + 8, c.w - 20, 9);
+      } else if (c.kind === 'ind') {
+        o.top = 'radial-gradient(circle at 42% 38%,rgba(255,255,255,.14),rgba(255,255,255,0) 45%,rgba(0,0,0,.3) 95%),' + body;
+        o.south = 'linear-gradient(180deg,' + o.south + ' 0 calc(100% - 9px),' + tin + ' calc(100% - 9px))';
+        o.north = 'linear-gradient(180deg,' + mix(tin, '#000000', 0.3) + ' 0 9px,' + o.north + ' 9px)';
+        o.lb = lbl(0, c.d / 2 - 10, c.w, 15, 'text-align:center;font-weight:600');
+      } else if (c.kind === 'can') {
+        o.top = 'repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(165deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(0,0,0,.25)),' + body;
+        o.tsh = 'inset 0 0 0 3px rgba(0,0,0,.28),inset 0 0 0 4px rgba(255,255,255,.12),inset 1px 1px 0 rgba(255,255,255,.3)';
+        o.mk = 'left:18px;top:16px;width:60px;height:8px;background:radial-gradient(circle,#121725 0 2.2px,transparent 2.9px) 0 0/10px 8px repeat-x';
+        o.mk2 = 'left:' + (c.w - 74) + 'px;top:' + (c.d - 46) + 'px;width:56px;height:28px;border-radius:2px;background:repeating-linear-gradient(90deg,#20242f 0 1px,transparent 1px 3px,#20242f 3px 5px,transparent 5px 6px) 6px 15px/44px 9px no-repeat,linear-gradient(#20242f,#20242f) 6px 6px/26px 2px no-repeat,#e6e1d4';
+      } else if (c.kind === 'xtal') {
+        o.top = 'linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 30%,rgba(0,0,0,.05) 55%,rgba(0,0,0,.32)),' + body;
+        o.tsh = 'inset 0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)';
+        o.lb = lbl(0, c.d / 2 - 7, c.w, 10, 'text-align:center;letter-spacing:.08em');
+      } else if (c.kind === 'led') {
+        o.top = 'linear-gradient(155deg,rgba(255,255,255,.3),rgba(255,255,255,0) 50%,rgba(0,0,0,.12)),' + body;
+        const lz = 24;
+        o.mk = 'left:' + ((c.w - lz) / 2) + 'px;top:' + ((c.d - lz) / 2) + 'px;width:' + lz + 'px;height:' + lz + 'px;border-radius:999px;background:' + (on ? 'radial-gradient(circle at 40% 35%,#ffffff,#d6ecff 30%,#8cc6ff 60%,#58abf6 100%)' : 'radial-gradient(circle at 40% 35%,#9aa4b8,#5c677e 55%,#3a4357 100%)') + ';box-shadow:' + (on ? '0 0 10px 3px rgba(150,205,255,.9),0 0 36px 12px rgba(88,171,246,.5)' : 'inset 0 0 0 1px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.25)');
+        o.mk2 = 'left:' + (c.w - 9) + 'px;top:3px;width:6px;height:6px;border-radius:1px;background:#1a1f2d';
+      } else if (c.kind === 'hdr' || c.kind === 'hdrv') {
+        o.top = (c.kind === 'hdrv' ? 'linear-gradient(180deg,' + tinL + ' 0 4px,transparent 4px) 50% 6px/4px 16px repeat-y,linear-gradient(180deg,#07090f 0 8px,transparent 8px) 50% 4px/8px 16px repeat-y,' : 'linear-gradient(90deg,' + tinL + ' 0 4px,transparent 4px) 6px 50%/16px 4px repeat-x,linear-gradient(90deg,#07090f 0 8px,transparent 8px) 4px 50%/16px 8px repeat-x,') + body;
+      }
+      return o;
     });
-    g.pins.forEach(pn => { const v = { x: pn.x, y: pn.y, w: pn.w, h: pn.h, fill: lit(pn.at) ? '#a497cc' : '#24324d' }; pn.tiles.forEach(ti => tiles[ti].pins.push(v)); });
-    const smd = g.smd.map(s => {
-      const on = lit(s.at), body = on ? (s.kind === 'cap' ? '#a497cc' : '#58abf6') : (s.kind === 'cap' ? '#1c2840' : '#141d30'), term = on ? '#e9f4ff' : '#2a3854';
-      const top = 'linear-gradient(' + (s.rot ? '180deg' : '90deg') + ',' + term + ' 0 6px,' + body + ' 6px calc(100% - 6px),' + term + ' calc(100% - 6px))';
-      return { x: s.x, y: s.y, w: s.w, h: s.h, top, south: on ? '#0d1626' : '#0a1220', east: on ? '#0a1220' : '#08101c', op: boardOp };
+    // Electrolytic can: aluminium lid with a Y vent score, a 16-face sleeve lit from the lower left, one face carrying the polarity stripe.
+    const canSty = (c, on) => M('can' + c.w + (on ? 1 : 0), () => {
+      const R = c.w / 2, NF = 16, a = R - 1.2, fw = 2 * a * Math.tan(Math.PI / NF) + 0.6, sleeve = on ? '#232d55' : '#1a2242', hi = on ? '#5a68a0' : '#424e7c', lo = on ? '#111730' : '#0c1124', faces = [];
+      for (let k = 0; k < NF; k++) {
+        const th = k * 360 / NF, rad = th * Math.PI / 180, dot = Math.sin(rad) * -0.75 + -Math.cos(rad) * 0.66;
+        const col = dot > 0 ? mix(sleeve, hi, dot) : mix(sleeve, lo, -dot * 0.8);
+        const bg = k === 5 ? 'repeating-linear-gradient(180deg,transparent 0 8px,rgba(20,24,40,.9) 8px 10px,transparent 10px 18px) 50% 0/6px 100% no-repeat,' + mix(col, '#aab3cc', 0.55) : 'linear-gradient(0deg,rgba(255,255,255,.1),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 78%,rgba(0,0,0,.3)),' + col;
+        faces.push({ l: R - fw / 2, t: R - c.h / 2, w: fw, h: c.h, bg, tf: 'translateZ(' + (c.h / 2) + 'px) rotateZ(' + th + 'deg) translateY(' + (-a) + 'px) rotateX(90deg)' });
+      }
+      return { faces, top: on ? 'radial-gradient(circle at 38% 34%,#d9e1f0,#aab4ca 35%,#7d889f 70%,#59647c 100%)' : 'radial-gradient(circle at 38% 34%,#aeb8cc,#8691a8 35%,#5f6a82 70%,#434c62 100%)', tsh: 'inset 0 0 0 6px ' + sleeve + ',inset 0 0 0 7px rgba(255,255,255,.18),inset 0 0 12px rgba(0,0,0,.25)', vent: on ? '#4b5670' : '#333b50' };
     });
+    const parts = [], cans = [];
+    g.parts.forEach(c => {
+      const on = c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), r = Math.min(c.r, c.w / 2, c.d / 2);
+      if (c.kind === 'ecap') { cans.push(Object.assign({ x: c.x, y: c.y, w: c.w, h: c.h, op: boardOp }, canSty(c, on))); return; }
+      parts.push(Object.assign({ x: c.x, y: c.y, w: c.w, d: c.d, h: c.h, r, wi: Math.max(0, c.w - 2 * r), di: Math.max(0, c.d - 2 * r), hm: c.h + 1, op: boardOp, zt: c.z ? 'translateZ(' + c.z + 'px)' : 'none' }, dress(c, on)));
+    });
+    // Passives: tin end caps with a seam, then a black resistor body with a laser code, a tan ceramic MLCC, a SOT-23 or a diode with its cathode band.
+    const SMDB = { res: ['#1a1f2c', '#272d3d'], mlcc: ['#7a776e', '#a49f93'], sot: ['#15181f', '#20242e'], diode: ['#262a34', '#363b47'] };
+    const smdSty = (s, on) => M('s' + s.kind + (s.small ? 1 : 0) + (s.rot ? 1 : 0) + (on ? 1 : 0), () => {
+      const body = SMDB[s.kind][on ? 1 : 0], tin = TIN(on), tinD = mix(tin, '#000000', 0.35), bodyD = mix(body, '#000000', 0.3), bodyE = mix(body, '#000000', 0.45);
+      const cw = s.small ? 4 : 6, along = s.rot ? '180deg' : '90deg', across = s.rot ? '90deg' : '180deg', sot = s.kind === 'sot';
+      const caps = (t, b) => sot ? b : 'linear-gradient(' + along + ',' + t + ' 0 ' + cw + 'px,' + SEAM + ' ' + cw + 'px ' + (cw + 1) + 'px,' + b + ' ' + (cw + 1) + 'px calc(100% - ' + (cw + 1) + 'px),' + SEAM + ' calc(100% - ' + (cw + 1) + 'px) calc(100% - ' + cw + 'px),' + t + ' calc(100% - ' + cw + 'px))';
+      const sheen = 'linear-gradient(' + across + ',rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.22))';
+      const band = s.kind === 'diode' ? 'linear-gradient(' + along + ',transparent 0 ' + (cw + 2) + 'px,#e4e6ee ' + (cw + 2) + 'px ' + (cw + 6) + 'px,transparent ' + (cw + 6) + 'px),' : sot ? 'radial-gradient(circle at 18% 22%,rgba(255,255,255,.14),transparent 30%),' : '';
+      const endF = sot ? bodyD : tinD;
+      return { top: sheen + ',' + band + caps(tin, body), tsh: 'inset 0 0 0 .5px rgba(0,0,0,.35)', south: s.rot ? endF : caps(tinD, bodyD), east: s.rot ? caps(tinD, bodyE) : endF, ink: s.kind === 'res' ? '#e6e8ef' : '#d8dbe3' };
+    });
+    const smd = g.smd.map(s => Object.assign({ x: s.bx, y: s.by, w: s.bw, h: s.bh, z: s.z, txt: s.code, fs: s.kind === 'sot' ? 4 : 5, wm: s.rot ? 'vertical-rl' : 'horizontal-tb', op: boardOp }, smdSty(s, lit(s.at))));
     g.main.lines.forEach(l => { const on = D >= l.d0 + l.len, v = { x: l.end[0] - 6, y: l.end[1] - 58, w: 26, h: 116, fill: on ? '#1a2a47' : '#121d33', stroke: on ? '#58abf6' : '#24324d' }; g.tileIdx(v.x, v.y, v.x + v.w, v.y + v.h).forEach(ti => tiles[ti].pads.push(v)); });
     const chipOn = D >= g.chipAt;
-    const chip = { top: chipOn ? '#191c3a' : '#111a2e', rim: chipOn ? '#a497cc' : '#22304a', south: '#0c1424', east: '#0a111f', dot: chipOn ? '#58abf6' : '#1d2b47', ink: chipOn ? '#f3f1ec' : '#1f2d47', halo: chipOn ? '0 0 ' + (6 + 16 * done).toFixed(1) + 'px rgba(88,171,246,' + (0.3 + 0.35 * done).toFixed(2) + ')' : 'none', sub: chipOn ? '#a497cc' : '#1b2842' };
+    const chip = { top: chipOn ? '#191c3a' : '#111a2e', rim: chipOn ? 'rgba(164,151,204,.4)' : '#22304a', south: '#0c1424', east: '#0a111f', ink: chipOn ? '#f3f1ec' : '#1f2d47', halo: chipOn ? '0 0 ' + (6 + 16 * done).toFixed(1) + 'px rgba(88,171,246,' + (0.3 + 0.35 * done).toFixed(2) + ')' : 'none', sub: chipOn ? '#a497cc' : '#1b2842' };
     const pSplit = (0.02 + (g.main.end.dist + 40) / DT * 0.6) * PC, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
     const rp = (p) => PW + p * (1 - PW); // board-story P -> raw hero fraction
     const K0 = [
@@ -1357,7 +1505,7 @@ class Component extends DCLogic {
     }
     Object.assign(fl, L);
     return { ...this.pageVals(), stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
-      tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
+      tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, cans, smd, chip, camT, fitT, boardOp, matOp, glowOp,
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',
       neckX: g0.neckX, neckW: g0.neckW, neckH: g0.neckH, neckY0: g0.neckY0, neckY1: g0.neckY1, neckY2: g0.neckY2, pulseX: g0.pulseX, pulseOp: g0.pulseOp,

@@ -72,6 +72,16 @@ in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
 - Never put `opacity` on an element whose children need `transform-style: preserve-3d`
   — it flattens them. Dim leaves individually (`boardOp`, `matOp`).
 - No per-frame `setState`. Stars twinkle/drift with CSS animations.
+- Components (6 Dec 2026, `board_components_plan.md` on branch `worktree-board-components-plan`):
+  every part keeps a real material in two exposures (`MAT`, `SMDB` in `renderVals`, style strings
+  memoised per kind/size/exposure in `this.mm`); only metal (pads, leads, tin) takes the blue, and
+  only the LED lens, the plug indicator and the brick LED glow. Pads, leads and lead knees are `fp`
+  entries (geo) drawn as path strings per tile split by lit state; silkscreen (outlines, pin-1
+  marks, designators, title block), vias and contact shadows are static path strings per tile
+  (`tileStatic`), text in the stroke font `GLYPH`/`silkText`, never `<text>` nodes. Passive
+  footprints stay 30×14; the drawn body (`bx, by, bw, bh`) varies by kind (res/mlcc/sot/diode,
+  0805/0603). Electrolytics are 16-face prisms (`cans`). Keep part `x, y, w, d` fixed: placement,
+  stubs and `chipP` depend on them. Cost: +9% tile memory at the widest view, frame time unchanged.
 - Light: text 4.5:1. Brand colours and fonts come from `design-system/tokens.json`
   (Unbounded display, Chakra Petch subhead, Figtree body, JetBrains Mono eyebrows).
 - Advait wants: no sparks on the falling lines; the loop to start the instant the chip
