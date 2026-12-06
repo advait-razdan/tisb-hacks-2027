@@ -81,16 +81,19 @@ to `yLogo` (the logo frame, q2 = `AUTO_Q2` = 0.8), and `yLogo + (y − yAuto)` a
 section is `100vh + yAuto + 0.12vh` tall (`heroH`): the autoplayed dive, bars and logo cost no
 scroll. Crossing yAuto the first time calls `startAuto`: one anime.js `createTimeline` (vendored
 `landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.y` through the beats in `AUTO`
-(`dive` 1.2 s: the 'hold' loop's left-lift-right onto the chip; `bars` 3.2 s; `logo` 1.6 s;
-linear), `onUpdate` feeds `heroVals`; while it runs the page is locked (wheel/touch/scroll keys
+(`dive` 2 s with ease inOutSine: the 'hold' loop's left-lift-right onto the chip, starting from
+the held wide view and settling on the chip; `bars` 2.8 s; `logo` 1.4 s, both linear), `onUpdate`
+feeds `heroVals`; while it runs the page is locked (wheel/touch/scroll keys
 swallowed, a scroll that slips through is clamped back to yAuto in `onScroll`; a jump over 3vh,
 the skip button or a nav link, ends it via `finishAuto`). A restored position past the mark and
 reduced motion count as already played. Scrolling back above the mark re-arms it, so the next
 crossing replays; the frame jumps from the logo to the chip there, by design. Camera: `WIDE` =
 `[1400, CY + 340, 0.56, 55, 0]` at `pSplit + 0.11` (the bundle under the pot is the last thing in
-frame at the bottom), held by `CAM_LOOP` = 'hold' until the chip lights; `cam()` uses monotone
-(Fritsch–Carlson style) tangents, so no overshoot between keyframes and two equal keyframes are a
-true hold. Modules light by the charge distance D, i.e. by scroll: the pot at 1580 (≈1.8 screens,
+frame at the bottom), held by `CAM_LOOP` = 'hold' until the chip lights; `cam()` uses interval-weighted (Bessel) tangents that are zero at an extremum or a hold: two
+equal keyframes are a true standstill and a turn never overshoots, with no slope clamp (the
+Fritsch–Carlson 3× cap of 28 Nov made the speed dip at every keyframe: visible jolts in the dive,
+seen in Advait's 6 Dec recording). The landing is `CAM_LANDING` = 'glide' (focus approaches the
+chip from the left and never passes it; 'drift' swung past and back, two reversals = jolts). Modules light by the charge distance D, i.e. by scroll: the pot at 1580 (≈1.8 screens,
 just after the camera reaches the wide view), the sub-events module at 2300 (≈2.3), the clock at
 3000 (≈2.7), the chip at 3765. When the pot lights, `startSeq` runs its scramble on its own clock
 (a 0.3 s beat, 0.8 s of 0/1 glyphs redrawn every 50 ms; `state.scr` 0 dormant, 1 scrambling,
@@ -103,8 +106,9 @@ Camera loop onto the chip is switchable: `CAM_LOOP` = 'hold' (current since 28 N
 view stands still until the chip lights, then a fast left-lift-right loop onto the chip), 'early' (drift + lift
 begin before the chip lights, on an arc; current 25–28 Nov) or 'classic' (the path up to 25 Nov
 2026); all keyframe sets live in `CAM_LOOPS` next to it, so a revert is a one-word change. The landing at PQ0 is switchable
-too: `CAM_LANDING` = 'drift' (current: keeps the loop's momentum, swings past the chip, settles
-with rotateX 10 / rotateZ 8) or 'flat' (stop over the chip, straight down). Advait signed off the
+too: `CAM_LANDING` = 'glide' (current since 6 Dec 2026: approaches the chip from the left, settles
+with rotateX 10 / rotateZ 8, every axis monotone), 'drift' (swings past the chip and back; 28
+Nov–6 Dec) or 'flat' (stop over the chip, straight down). Advait signed off the
 'early' loop keyframes on 25 Nov 2026: do not change them.
 Camera: one Hermite spline through `K` keyframes `[P, x, y, zoom, rotateX, rotateZ]`
 in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,

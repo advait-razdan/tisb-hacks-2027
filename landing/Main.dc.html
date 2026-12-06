@@ -807,7 +807,7 @@ const INFO = {
   B: { info: 'B', kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: 3000 }
 };
 // Scroll drives the hero (lines, camera pull-out, the modules lighting) until the chip lights; from there the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats, in ms. dive: the loop and sweep onto the chip; bars: the three bars grow, run, fall and hand off; logo: the pinwheel and the wordmark. Scroll takes over again at AUTO_Q2 (the logo frame). (28 Nov–6 Dec 2026 the autoplay began at the split; Advait moved the hand-over to the chip on 6 Dec.)
-const AUTO = { dive: 1200, bars: 3200, logo: 1600 }, AUTO_Q2 = 0.8;
+const AUTO = { dive: 2000, bars: 2800, logo: 1400 }, AUTO_Q2 = 0.8; // dive eased in and out (inOutSine): it starts from the held wide view and settles onto the chip, peak speed about what a 1.2 s linear dive had
 const FIXED = [
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
@@ -834,11 +834,16 @@ const CAM_LOOP = 'hold';
 const WIDE = [1400, CY + 340, 0.56, 55, 0];
 // Landing on the chip at PQ0. 'flat' = the camera stops over the chip and looks straight down (the path up to 25 Nov 2026);
 // 'drift' = it keeps the loop's momentum: swings a little past the chip, settles back with some tilt left and the roll already begun.
-const CAM_LANDING = 'drift';
+const CAM_LANDING = 'glide'; // 'glide' since 6 Dec 2026: 'drift' swung past the chip and back, two reversals that read as jolts in the dive
 const CAM_LANDINGS = {
   flat: (cp, PQ0, CX, CCY) => [[PQ0, CX, CCY, 1.75, 0, 0]],
   drift: (cp, PQ0, CX, CCY) => [
     [(cp + 0.105) * PC, 1940, CY + 50, 1.5, 16, 3],
+    [PQ0, CX + 20, CCY, 1.75, 10, 8]
+  ],
+  // 'glide': the same tilt and roll as 'drift' but the focus approaches the chip from the left and never passes it, so x, y and zoom are all monotone through the landing.
+  glide: (cp, PQ0, CX, CCY) => [
+    [(cp + 0.105) * PC, 1760, CY, 1.45, 18, 3],
     [PQ0, CX + 20, CCY, 1.75, 10, 8]
   ]
 };
@@ -1045,7 +1050,7 @@ class Component extends DCLogic {
     a.state = 'running'; a.y = m.yAuto; this.yS = m.yAuto; this.lock();
     if (!window.anime) { console.warn('[hero] anime.js missing, skipping the autoplay'); this.finishAuto(); return; }
     const tl = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' }, onUpdate: () => this.setState(this.heroVals(a.y, true)), onComplete: () => this.finishAuto() });
-    tl.add(a, { y: yP(PQ0), duration: AUTO.dive }).add(a, { y: yP(1), duration: AUTO.bars }).add(a, { y: m.yLogo, duration: AUTO.logo });
+    tl.add(a, { y: yP(PQ0), duration: AUTO.dive, ease: 'inOutSine' }).add(a, { y: yP(1), duration: AUTO.bars }).add(a, { y: m.yLogo, duration: AUTO.logo });
     a.tl = tl; tl.play();
   }
   finishAuto() { const a = this.auto; if (a.tl) { a.tl.pause(); a.tl = null; } a.state = 'done'; this.unlock(); if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; this.seqRun = true; this.setState(Object.assign({ scr: 2 }, this.heroVals(this.yT, true))); }
@@ -1447,11 +1452,11 @@ class Component extends DCLogic {
       let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
       const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
       const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
-      // Monotone tangents (Fritsch–Carlson style): the mean of the two secants, zero at an extremum or a hold, never more than 3× the smaller secant, so the camera neither overshoots a keyframe nor drifts between two equal ones.
+      // Tangents: the interval-weighted mean of the two secants (the parabolic / Bessel tangent, right for unevenly spaced keyframes), zero at an extremum or a hold so the camera never overshoots a turn or drifts between two equal keyframes. No slope clamp: the 3× Fritsch–Carlson cap (28 Nov–6 Dec 2026) made the speed dip at every keyframe, which read as jolts in the dive.
       const sl = (a, b) => (b[j] - a[j]) / ((b[0] - a[0]) || 1e-9), d1 = sl(k1, k2);
-      const mono = (dA, dB) => dA * dB <= 0 ? 0 : Math.sign(dA) * Math.min(Math.abs(dA + dB) / 2, 3 * Math.min(Math.abs(dA), Math.abs(dB)));
-      const m1 = (i > 0 ? mono(sl(k0, k1), d1) : 0) * h;
-      const m2 = (i + 2 < K.length ? mono(d1, sl(k2, k3)) : 0) * h;
+      const mono = (dA, dB, hA, hB) => dA * dB <= 0 ? 0 : (dA * hB + dB * hA) / ((hA + hB) || 1e-9);
+      const m1 = (i > 0 ? mono(sl(k0, k1), d1, k1[0] - k0[0], h) : 0) * h;
+      const m2 = (i + 2 < K.length ? mono(d1, sl(k2, k3), h, k3[0] - k2[0]) : 0) * h;
       const t2 = t * t, t3 = t2 * t;
       return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
     };
