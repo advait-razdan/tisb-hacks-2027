@@ -171,6 +171,13 @@ nothing per-frame through setState). anime.js v4 is vendored at `landing/vendor/
 - `landing/Hero-ExplodedMCU.dc.html`: a microcontroller package as seven plates in CSS 3D on a
   slowly turning tilted rig; each section explodes, lifts or re-stacks a layer and names it.
 
+## Live site
+https://advait-razdan.github.io/tisb-hacks-2027/ — GitHub Pages, deployed by
+`.github/workflows/pages.yml` on every push to `main` (the repo went public for this on
+6 Dec 2026; the free plan has no Pages on private repos). The site root is `landing/`, with
+`Main.dc.html` copied to `index.html`, so links on the live site are relative to `landing/`
+(`/Rules.dc.html`, `/assets/...`). Pushing `main` is publishing.
+
 ## Syncing with claude.ai
 - Landing canvas: https://claude.ai/artifact/6cR6Lx5UX4n9EiishPDoed
   (files live under `project/` there: `project/Main.dc.html` etc.)
