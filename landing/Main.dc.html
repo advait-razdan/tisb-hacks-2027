@@ -783,7 +783,7 @@ const FIXED = [
   { kind: 'ecap', x: 230, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'ecap', x: 340, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'ecap', x: 450, y: 1530, w: 84, d: 84, h: 64, r: 42 },
-  { kind: 'xtal', x: 1470, y: 1400, w: 110, d: 60, h: 20, r: 30 }, // the MCU crystal, below the chip's west feeds (the old spot at 2120,1700 sat on the E2 bundle and was never placed)
+  { kind: 'xtal', x: 1470, y: 1400, w: 110, d: 60, h: 20, r: 30, alts: [[1470, 1160], [1470, 1250]] }, // the MCU crystal, off the chip's west feeds; `alts` are tried when the first spot is taken (the old spot at 2120,1700 sat on the E2 bundle and was never placed)
   { kind: 'mem', x: 1000, y: 960, w: 150, d: 76, h: 14, r: 6 },
   { kind: 'mem', x: 1000, y: 1560, w: 150, d: 76, h: 14, r: 6 },
   { kind: 'ic', x: 1440, y: 760, w: 120, d: 120, h: 12, r: 6 },
@@ -1083,7 +1083,7 @@ class Component extends DCLogic {
       parts.push(c); boxes.push({ x: c.x - 12, y: c.y - 12, w: c.w + 24, h: c.d + 24 });
     };
     g.targets.forEach(addPart);
-    FIXED.forEach(c => { if (free(c.x, c.y, c.w, c.d, 6) && !near(c.x, c.y, c.w, c.d, 0)) addPart(Object.assign({}, c)); });
+    FIXED.forEach(c => { const cand = [[c.x, c.y]].concat(c.alts || []).find(p => free(p[0], p[1], c.w, c.d, 6) && !near(p[0], p[1], c.w, c.d, 0)); if (cand) addPart(Object.assign({}, c, { x: cand[0], y: cand[1] })); });
     const CYL = CY - 60; // centre of the three main lines (the bundle is laid out from CY - 60 with offsets +60, 0, -60)
     // USB-C power. A receptacle on the board's left edge, a plug + strain relief and a cable to a brick, all drawn in the board plane left of x = 0 (the far grid is 1150px below, so a wall is off screen: the brick's mains cord fades out toward the top left). Lit by the power phase (cu, before the board story), not by D. cabAt = the cu at which a part lights.
     const bez = (p0, p1, p2, p3, m) => { const o = []; for (let k = 1; k <= m; k++) { const t = k / m, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; o.push([a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]); } return o; };
