@@ -800,14 +800,14 @@ function build() {
   return { lines, chipAt, dMax, main, OUT, targets: T, B };
 }
 
-// Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see startSeq); S, the three sub-events above it; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub'. A lights when the charge distance D reaches its `at` (1580: the charge is halfway along the bundle on its top edge, and on the autoplay's clock that is the moment the camera reaches the wide view, pSplit + 0.11 at 0.06 P/s); S and B light from the module sequence (state.scr phases 5 and 6), so their `at` is Infinity. The FIXED mem at (1000,1560) and ic at (1440,1720) were removed to make room; the middle bundle M1 runs straight, BA turns along the pot's top edge and SB crosses lower for the same reason. The labels' markup is in the template; this is the single source of their geometry.
+// Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see startSeq); S, the three sub-events above it; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub'. A lights when the charge distance D reaches its `at` (1580: the charge is halfway along the bundle on its top edge, just after the camera reaches the wide view at pSplit + 0.11); S and B light by the charge too (2300 and 3000: three scroll points about 0.45 screens apart, the chip at 3765 being the fourth, where the autoplay takes over). The FIXED mem at (1000,1560) and ic at (1440,1720) were removed to make room; the middle bundle M1 runs straight, BA turns along the pot's top edge and SB crosses lower for the same reason. The labels' markup is in the template; this is the single source of their geometry.
 const INFO = {
-  S: { info: 'S', kind: 'sub', x: 740, y: 1310, w: 840, d: 450, h: 8, r: 8, at: Infinity },
+  S: { info: 'S', kind: 'sub', x: 740, y: 1310, w: 840, d: 450, h: 8, r: 8, at: 2300 },
   A: { info: 'A', kind: 'disp', x: 740, y: 1870, w: 840, d: 300, h: 10, r: 8, at: 1580 },
-  B: { info: 'B', kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: Infinity }
+  B: { info: 'B', kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: 3000 }
 };
-// After the three lines split, the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats. draw: the playhead rate (board-story P per second) from the split until the chip lights, one constant speed for the traces while the camera pulls out (the wide keyframe is 0.11 P after the split, so that takes 1.8 s) and the modules boot; dive (ms): the sweep onto the chip, deliberately faster; bars (ms): the three bars grow, run, fall and hand off; logo (ms): the pinwheel and the wordmark. Scroll takes over at AUTO_Q2 (the logo frame).
-const AUTO = { draw: 0.06, dive: 1200, bars: 5000, logo: 2500 }, AUTO_Q2 = 0.8;
+// Scroll drives the hero (lines, camera pull-out, the modules lighting) until the chip lights; from there the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats, in ms. dive: the loop and sweep onto the chip; bars: the three bars grow, run, fall and hand off; logo: the pinwheel and the wordmark. Scroll takes over again at AUTO_Q2 (the logo frame). (28 Nov–6 Dec 2026 the autoplay began at the split; Advait moved the hand-over to the chip on 6 Dec.)
+const AUTO = { dive: 1200, bars: 3200, logo: 1600 }, AUTO_Q2 = 0.8;
 const FIXED = [
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
@@ -945,16 +945,18 @@ class Component extends DCLogic {
   state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior', scr: 0 };
   setCat = (e) => this.setState({ prizeCat: e.currentTarget.dataset.cat }, () => this.onScroll()); // the podium height can change, so the bracket boxes are re-measured
   cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef(); potARef = React.createRef();
-  // Module sequence (anime.js). When the prize module lights, one timeline of timed calls runs once: a 0.3 s beat, the pot unscrambles from binary (0.8 s), then the sub-events module lights (phase 3, at 1.5 s) and the clock (phase 4, at 2.1 s). state.scr is the phase (0 dormant, 1 scrambling, 2 pot done, 3, 4); the setState after the scramble hands the final text to the render; the scramble frames are written straight to the DOM. Scramble rule as motion-primitives' TextScramble: the revealed prefix grows with progress, the rest is random 0/1 redrawn every 50 ms, the rupee sign and commas stay put. Rewinding past the pot (resetSeq) stops everything and the modules go dark. Reduced motion: everything lit at once.
+  // Prize pot count-up: once, when 60% of the number is in view, 1.6 s ease-out written straight to the DOM; the single setState at the end lets the render own the final figure.
+  startPot = () => { const el = this.potRef.current; if (!el || this.potRun) return; this.potRun = true; const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T = 1600, t0 = performance.now(); const step = now => { const k = rm ? 1 : Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtINR(POT.total * e); if (k < 1) requestAnimationFrame(step); else this.setState({ potDone: true }); }; requestAnimationFrame(step); };
+  // Pot scramble (anime.js). When the prize module lights, one timeline of timed calls runs once: a 0.3 s beat, then the figure unscrambles from binary (0.8 s). state.scr is the phase (0 dormant, 1 scrambling, 2 done); the setState after the scramble hands the final text to the render; the scramble frames are written straight to the DOM. Scramble rule as motion-primitives' TextScramble: the revealed prefix grows with progress, the rest is random 0/1 redrawn every 50 ms, the rupee sign and commas stay put. Scrolling back above the pot (resetSeq) stops it and the figure goes back to dark zeros. Reduced motion: the figure at once.
   scrambleTo(el, text, dur) { let tick = -1, rnd = ''; const t = anime.createTimer({ duration: dur, onUpdate: self => { const k = self.progress, n = Math.floor(k * text.length), tk = Math.floor(self.currentTime / 50); if (tk !== tick) { tick = tk; rnd = ''; for (let i = 0; i < text.length; i++) rnd += Math.random() < 0.5 ? '0' : '1'; } let out = ''; for (let i = 0; i < text.length; i++) { const ch = text[i]; out += i < n || ch === '₹' || ch === ',' ? ch : rnd[i]; } if (el) el.textContent = out; }, onComplete: () => { if (el) el.textContent = text; } }); this.seqTimers.push(t); }
   seqRun = false; seq = null; seqTimers = [];
   startSeq = () => {
     if (this.seqRun) return; this.seqRun = true;
-    if (REDUCED() || !window.anime) { this.setState({ scr: 4 }); return; }
+    if (REDUCED() || !window.anime) { this.setState({ scr: 2 }); return; }
     const total = fmtINR(POT.total), S = k => () => this.setState({ scr: k });
     const tl = anime.createTimeline({ autoplay: false });
     tl.call(S(1), 300).call(() => this.scrambleTo(this.potARef.current, total, 800), 300)
-      .call(S(2), 1100).call(S(3), 1500).call(S(4), 2100);
+      .call(S(2), 1100);
     this.seq = tl; tl.play();
   };
   resetSeq = () => { this.seqRun = false; if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; if (this.state.scr) this.setState({ scr: 0 }); };
@@ -1034,19 +1036,19 @@ class Component extends DCLogic {
   }
   heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 14 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
   // The hero's progress (PR, P, q, q2) for a scroll position y inside the hero; only the values that moved (all of them when exact: the follower's last step).
-  // Playhead. The hero's progress comes from a hero-y that is the real scroll position up to the split (ySplit), the autoplay's own clock from there to the logo frame (yLogo), and the real position shifted by the gap after that. So the document distance of the hero is ySplit + the short stretch after the logo frame (heroH), and the autoplayed middle costs no scroll.
+  // Playhead. The hero's progress comes from a hero-y that is the real scroll position up to the chip lighting (yAuto), the autoplay's own clock from there to the logo frame (yLogo), and the real position shifted by the gap after that. So the document distance of the hero is yAuto + the short stretch after the logo frame (heroH), and the autoplayed dive, bars and logo cost no scroll.
   auto = { state: 'idle', y: 0, tl: null };
-  marks() { const vh = window.innerHeight || 1, g = this.geo(); return { vh, ySplit: g.PRs * SV * vh, yLogo: (SV + 0.6 * AUTO_Q2) * vh }; }
-  ph(y) { const a = this.auto; if (a.state === 'running') return a.y; const m = this.marks(); return y < m.ySplit - 1 || a.state !== 'done' ? y : m.yLogo + Math.max(0, y - m.ySplit); } // 1px tolerance: the clamp lands within rounding of the split
+  marks() { const vh = window.innerHeight || 1, g = this.geo(); return { vh, yAuto: g.PRc * SV * vh, yLogo: (SV + 0.6 * AUTO_Q2) * vh }; }
+  ph(y) { const a = this.auto; if (a.state === 'running') return a.y; const m = this.marks(); return y < m.yAuto - 1 || a.state !== 'done' ? y : m.yLogo + Math.max(0, y - m.yAuto); } // 1px tolerance: the clamp lands within rounding of the mark
   startAuto() {
     const a = this.auto, m = this.marks(), g = this.geo(), cp = g.chipP, yP = P => (PW + P * (1 - PW)) * SV * m.vh;
-    a.state = 'running'; a.y = m.ySplit; this.lock();
+    a.state = 'running'; a.y = m.yAuto; this.yS = m.yAuto; this.lock();
     if (!window.anime) { console.warn('[hero] anime.js missing, skipping the autoplay'); this.finishAuto(); return; }
     const tl = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' }, onUpdate: () => this.setState(this.heroVals(a.y, true)), onComplete: () => this.finishAuto() });
-    tl.add(a, { y: yP(cp * PC), duration: (cp * PC - g.pSplit) / AUTO.draw * 1000 }).add(a, { y: yP(PQ0), duration: AUTO.dive }).add(a, { y: yP(1), duration: AUTO.bars }).add(a, { y: m.yLogo, duration: AUTO.logo });
+    tl.add(a, { y: yP(PQ0), duration: AUTO.dive }).add(a, { y: yP(1), duration: AUTO.bars }).add(a, { y: m.yLogo, duration: AUTO.logo });
     a.tl = tl; tl.play();
   }
-  finishAuto() { const a = this.auto; if (a.tl) { a.tl.pause(); a.tl = null; } a.state = 'done'; this.unlock(); if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; this.seqRun = true; this.setState(Object.assign({ scr: 4 }, this.heroVals(this.yT, true))); }
+  finishAuto() { const a = this.auto; if (a.tl) { a.tl.pause(); a.tl = null; } a.state = 'done'; this.unlock(); if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; this.seqRun = true; this.setState(Object.assign({ scr: 2 }, this.heroVals(this.yT, true))); }
   // While the autoplay runs the page does not scroll: wheel, touch and the scroll keys are swallowed, and a scroll that slips through is clamped back in onScroll (a jump of more than 3vh, the skip button or a nav link, ends the autoplay instead).
   locked = false; blockEv = e => e.preventDefault();
   blockKey = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key) && !/^(input|textarea|select)$/i.test(e.target.tagName)) e.preventDefault(); };
@@ -1080,10 +1082,10 @@ class Component extends DCLogic {
     this.geo();
     const r = el.getBoundingClientRect();
     const vh = window.innerHeight || 1, y = -r.top, m = this.marks(), a = this.auto;
-    // Autoplay: starts the first time the real position crosses the split (a restored position past it counts as already played); clamps the page while running; rewinding above the split arms it again.
-    if (a.state === 'idle' && y > m.ySplit + 0.5) { if (this.yS === null || REDUCED()) { a.state = 'running'; this.finishAuto(); } else { this.startAuto(); window.scrollTo({ top: window.scrollY - (y - m.ySplit), left: 0, behavior: 'instant' }); return; } }
-    else if (a.state === 'running') { if (y > m.ySplit + 3 * vh) this.finishAuto(); else if (Math.abs(y - m.ySplit) > 1) { window.scrollTo({ top: window.scrollY - (y - m.ySplit), left: 0, behavior: 'instant' }); return; } }
-    else if (a.state === 'done' && y < m.ySplit - 2) { a.state = 'idle'; this.resetSeq(); }
+    // Autoplay: starts the first time the real position crosses the chip-lighting mark (a restored position past it counts as already played); clamps the page while running; rewinding above the mark arms it again.
+    if (a.state === 'idle' && y > m.yAuto + 0.5) { if (this.yS === null || REDUCED()) { a.state = 'running'; this.finishAuto(); } else { this.startAuto(); window.scrollTo({ top: window.scrollY - (y - m.yAuto), left: 0, behavior: 'instant' }); return; } }
+    else if (a.state === 'running') { if (y > m.yAuto + 3 * vh) this.finishAuto(); else if (Math.abs(y - m.yAuto) > 1) { window.scrollTo({ top: window.scrollY - (y - m.yAuto), left: 0, behavior: 'instant' }); return; } }
+    else if (a.state === 'done' && y < m.yAuto - 2) a.state = 'idle';
     const q2 = clamp((this.ph(y) - SV * vh) / (0.6 * vh));
     const fit = Math.min(window.innerWidth / 1500, window.innerHeight / 960);
     const next = {};
@@ -1159,7 +1161,7 @@ class Component extends DCLogic {
   geo() {
     if (this.G) return this.G;
     const g = build();
-    g.pSplit = (0.02 + (g.main.end.dist + 40) / (g.dMax + 160) * 0.6) * PC; g.PRs = PW + g.pSplit * (1 - PW); // the camera keyframe at the split, as board-story P and raw hero fraction
+    g.pSplit = (0.02 + (g.main.end.dist + 40) / (g.dMax + 160) * 0.6) * PC; g.PRs = PW + g.pSplit * (1 - PW); // the split keyframe as a raw hero fraction (g.PRc, the chip lighting, is set once chipP is known below)
     const segsAll = [];
     g.lines.forEach(l => { for (let k = 1; k < l.pts.length; k++) segsAll.push({ a: l.pts[k - 1], b: l.pts[k], l, k, pad: l.w / 2 + 10 }); });
     g.OUT.lines.forEach(l => segsAll.push({ a: l.pts[0], b: l.pts[1], l: null, pad: 22 }));
@@ -1314,6 +1316,7 @@ class Component extends DCLogic {
       if (free(x - 6, y - 6, 12, 12, 2) && !near(x - 6, y - 6, 12, 12, 0)) { holes.push({ x, y, r: 5, sw: 2 }); boxes.push({ x: x - 8, y: y - 8, w: 16, h: 16 }); }
     }
     const chipP = 0.02 + g.chipAt / (g.dMax + 160) * 0.6;
+    g.PRc = PW + chipP * PC * (1 - PW); // the chip lighting as a raw hero fraction: where scroll hands over to the autoplay
     PQ0 = (chipP + 0.14) * PC;
     const TX = 6, TY = 6, TW_ = BW / TX, TH_ = BH / TY;
     // Cable tiles: the off-board region left of the port, cut like the board (small planes), keeping only the tiles the cable or cord passes through.
@@ -1360,8 +1363,8 @@ class Component extends DCLogic {
     g.cabStatic.forEach(cs => { const v = { d: cs.d, w: cs.w, c: cs.c }; cs.tiles.forEach(ti => tiles[ti].lines.unshift(v)); });
     g.holes.forEach(h => h.tiles.forEach(ti => tiles[ti].holes.push(h)));
     const lit = (at) => D >= at;
-    // The prize module lights when the charge passes it; the sub-events and the clock light from the module sequence (state.scr phases 5 and 6), and all three go dark again if the playhead rewinds past the pot.
-    const onA = lit(INFO.A.at), ph = this.state.scr, infoOn = { A: onA, S: onA && ph >= 3, B: onA && ph >= 4 };
+    // The three info modules light when the charge passes their `at` (scroll-driven, so they go dark again on the way back up); the pot's figure then scrambles in on its own clock (state.scr).
+    const onA = lit(INFO.A.at), ph = this.state.scr, infoOn = { A: onA, S: lit(INFO.S.at), B: lit(INFO.B.at) };
     const COL = {
       conn: ['#141f36', '#22304a', '#1a2a47', '#58abf6'],
       ind: ['#1a2236', '#2a3550', '#6350a1', '#a497cc'],
@@ -1518,7 +1521,7 @@ class Component extends DCLogic {
     Object.assign(fl, L);
     return { ...pv, stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
       tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, smd, chip, camT, fitT, boardOp, matOp, glowOp,
-      heroH: (100 + 100 * (g.PRs * SV + 0.6 * (1 - AUTO_Q2))).toFixed(2) + 'vh', i1, ia, ib, is, introOp, introT, capOp: cap.op.toFixed(3), capBig: cap.big, capSmall: cap.small,
+      heroH: (100 + 100 * (g.PRc * SV + 0.6 * (1 - AUTO_Q2))).toFixed(2) + 'vh', i1, ia, ib, is, introOp, introT, capOp: cap.op.toFixed(3), capBig: cap.big, capSmall: cap.small,
       potARef: this.potARef, potScrText: ph >= 2 ? fmtINR(POT.total) : zeros(POT.total),
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',

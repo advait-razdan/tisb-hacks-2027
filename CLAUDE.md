@@ -56,7 +56,7 @@ scroll pill over PR 0–0.03; plus a printed "open to" spec label (grades / team
 board plane right of the cable at x −470..−50, always ink, nothing powers it. (b) Widest view
 (2.2–3.0 screens): three modules, parts of kind `disp` / `sub` that light when the charge
 distance D reaches their `at` (a part lights at P = PC·(0.02 + at/DT·0.6)): `INFO.A`, a display
-module with the prize pot (geometry: see Playhead below), lit at D 1580 (as the charge
+module with the prize pot (geometry: see Playhead below), lit at D 1580 by scroll (as the charge
 runs along the bundle on its top edge); `INFO.S`, the three sub-events (name, band, start) in the pocket under the top bundle at
 x 716..1166, y 720..1160, lit at 2350 (≈2.3); `INFO.B`, an LED clock module with the finals date
 and doors time below the chip, lit at 2750 (≈2.5); the chip lights at 3765 (≈3.5). The FIXED mem
@@ -73,35 +73,31 @@ are small flat text planes, dimmed per leaf with `boardOp`, lit by a colour swit
 on a 3D parent). Phones (<720px): the facts join the flat block, and `.pg-cap` shows the module
 text / the chip's lines as a caption while each is on screen.
 
-Playhead (28 Nov 2026, Advait's call: after the three lines split, the hero runs itself). `ph(y)` maps
-the real position to the hero-y every state read goes through: real y up to `ySplit` (the split
-keyframe, `g.PRs·SV·vh`), the autoplay's own value from there to `yLogo` (the logo frame, q2 =
-`AUTO_Q2` = 0.8), and `yLogo + (y − ySplit)` after. So the hero section is only
-`100vh + ySplit + 0.12vh` tall (`heroH`): the autoplayed middle costs no scroll. Crossing ySplit the
-first time calls `startAuto`: one anime.js `createTimeline` (vendored `landing/anime.umd.min.js`,
-UMD global `anime`) tweens `auto.y` through the beats in `AUTO`: one linear segment at `draw`
-(0.06 P/s) from the split until the chip lights, so the traces run at one constant speed while the
-camera pulls out (the wide keyframe is 0.11 P after the split, so the pull-out takes 1.8 s, and the pot lights, D 1580, the moment the camera arrives) and the
-modules boot; then `dive` 1.2 s onto the chip (deliberately faster), `bars` 5 s, `logo` 2.5 s;
-`onUpdate` feeds `heroVals`; while it runs the page is locked (wheel/touch/scroll keys swallowed, a scroll that slips
-through is clamped back to ySplit in `onScroll`; a jump over 3vh, the skip button or a nav link,
-ends it via `finishAuto`). A restored position past the split and reduced motion count as already
-played. Scrolling back above the split re-arms it (and `resetSeq` darkens the modules), so the next
-crossing replays; the frame jumps from the logo to the split there, by design. The wide keyframe
-right after the split is `WIDE` = `[1400, CY + 340, 0.56, 55, 0]` (the bundle under the pot is the last thing in frame at the bottom; 0.5 is the zoom floor in fitT) (pull-out quick, lower modules
-in frame), and `CAM_LOOP` = 'hold' repeats it at `cp·PC`, so the camera stands still until the
-chip lights, then the loop runs inside the dive (left + lift, right + down) and the 'drift' landing finishes ('early' and
-'classic' are still in `CAM_LOOPS`). `cam()` uses monotone (Fritsch–Carlson style) tangents:
-no overshoot between unevenly spaced keyframes, and two equal keyframes are a true hold. The module sequence (`startSeq`, phases in `state.scr`) is an
-anime.js timeline of `.call`s started when the pot lights (D 1300, on the autoplay's clock):
-0.3 s beat, pot scramble 0.8 s on a `createTimer` (the module shows one figure, the total; the
-hackathon / sub-event split was dropped on 28 Nov 2026 for pace), then phase 3 lights the
-sub-events module (1.5 s after the pot lit) and phase 4 the clock (2.1 s). When an info module
-lights, its face's `data-flash` flips to 1 and the `pgflash` keyframes flare the rim thick and
-white with an outer glow, easing back to the 2px rim (`--rim`) in 1.1 s, so each light-up reads
-against everything else coming on (Advait's ask); reduced motion skips it. Layout for this: the
-middle bundle M1 is straight, BA runs along the pot's top edge to an IC right of it, SB crosses the
-board at y 2339; the sub-events module is at x 740..1580, y 1310..1760 and the pot at y 1870..2170.
+Playhead (28 Nov 2026, revised 6 Dec 2026, Advait's calls). Scroll drives the hero, lines, camera
+pull-out and the three modules lighting, until the chip lights; from there it runs itself to the
+logo frame. `ph(y)` maps the real position to the hero-y every state read goes through: real y up
+to `yAuto` (the chip lighting, `g.PRc·SV·vh`, ≈3.25 screens), the autoplay's own value from there
+to `yLogo` (the logo frame, q2 = `AUTO_Q2` = 0.8), and `yLogo + (y − yAuto)` after. So the hero
+section is `100vh + yAuto + 0.12vh` tall (`heroH`): the autoplayed dive, bars and logo cost no
+scroll. Crossing yAuto the first time calls `startAuto`: one anime.js `createTimeline` (vendored
+`landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.y` through the beats in `AUTO`
+(`dive` 1.2 s: the 'hold' loop's left-lift-right onto the chip; `bars` 3.2 s; `logo` 1.6 s;
+linear), `onUpdate` feeds `heroVals`; while it runs the page is locked (wheel/touch/scroll keys
+swallowed, a scroll that slips through is clamped back to yAuto in `onScroll`; a jump over 3vh,
+the skip button or a nav link, ends it via `finishAuto`). A restored position past the mark and
+reduced motion count as already played. Scrolling back above the mark re-arms it, so the next
+crossing replays; the frame jumps from the logo to the chip there, by design. Camera: `WIDE` =
+`[1400, CY + 340, 0.56, 55, 0]` at `pSplit + 0.11` (the bundle under the pot is the last thing in
+frame at the bottom), held by `CAM_LOOP` = 'hold' until the chip lights; `cam()` uses monotone
+(Fritsch–Carlson style) tangents, so no overshoot between keyframes and two equal keyframes are a
+true hold. Modules light by the charge distance D, i.e. by scroll: the pot at 1580 (≈1.8 screens,
+just after the camera reaches the wide view), the sub-events module at 2300 (≈2.3), the clock at
+3000 (≈2.7), the chip at 3765. When the pot lights, `startSeq` runs its scramble on its own clock
+(a 0.3 s beat, 0.8 s of 0/1 glyphs redrawn every 50 ms; `state.scr` 0 dormant, 1 scrambling,
+2 done; `resetSeq` on the way back up). Each module's face flares its rim when it lights
+(`pgflash`). Layout for this: the middle bundle M1 is straight, BA runs along the pot's top edge to
+an IC right of it, SB crosses the board at y 2339; the sub-events module is at x 740..1580,
+y 1310..1760 and the pot (one figure, the total) at y 1870..2170.
 
 Camera loop onto the chip is switchable: `CAM_LOOP` = 'hold' (current since 28 Nov 2026: the wide
 view stands still until the chip lights, then a fast left-lift-right loop onto the chip), 'early' (drift + lift
