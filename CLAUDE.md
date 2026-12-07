@@ -217,6 +217,29 @@ milestone) → Themes → Timeline (5 phases + finals-day agenda) → Sub-events
 Sponsors → FAQ (`<details>`) → Team → Register (in-page form) → footer.
 Separate pages: `Rules.dc.html`, `AIPolicy.dc.html` (same nav/footer, static).
 
+## Sponsors.dc.html (the sponsorship prospectus, 27 Nov 2026)
+The page Advait sends to a prospective sponsor. Plan and rationale: `docs/sponsors-plan.md`.
+Order: hero (headline, pitch, CTAs, slots-open pill, the `tisb-hack init --sponsor` terminal)
+→ 2026 in numbers (count-ups) → photo marquee → why (four numbered statements) → your brand
+on our stage (name input + logo file → six mockups: stage screen on the 2026 photo, banner,
+lanyard, T-shirt, website strip, certificate) → before/during/after stepper → tiers (Platinum
+₹75,000 ×1, Gold ₹40,000 ×2, Silver ₹20,000 ×4, GST on top, school invoices; `Compare
+everything` matrix) → line items from Budget.xlsx → where the money goes (2026 stacked bar)
+→ sponsor FAQ → interest form → footer.
+- Data lives in `SPONSOR` / `EVENT` at the top of the script; the total across slots and the
+  slots open are summed, never typed. 2026 sponsor names and logos do not appear (Advait).
+- `?for=Brand&tier=gold` pre-fills the brand everywhere and pre-selects the tier: send each
+  prospect their own link. The logo is an object URL in state and never leaves the browser
+  (a `src="{{ logo }}"` hole makes the runtime fetch it, so it is a background-image div).
+- The form opens a pre-filled mailto to `EVENT.email` (and POSTs `kind:'sponsor'` to
+  `EVENT.registerEndpoint` when set); the sent state offers "copy the message" as the fallback.
+- Motion: anime.js v4 (UMD from jsdelivr, global `anime`; falls back to the final state if it
+  fails to load or under reduced motion). Hero timeline on load, `.rv` blocks reveal once via
+  one IntersectionObserver, count-ups 1.6 s, bar segments grow 1.2 s. No per-frame setState.
+- Print: `beforeprint` switches `data-theme` to light; nav, marquee, form and buttons hidden.
+- Check with `scripts/render.py landing/Sponsors.dc.html --sheet …` and a 390px run: no
+  horizontal overflow, every `.rv` visible after a sweep, the mailto body filled.
+
 - All event data lives in the `EVENT` / `PRIZES` constants at the top of the script; lines
   marked PLACEHOLDER are unconfirmed. Prize amounts come from Advait's Budget.xlsx, the
   finals-day agenda from Day Structure.docx (doors 7:30, prizes 3:45 pm, 30 Jan 2027).
