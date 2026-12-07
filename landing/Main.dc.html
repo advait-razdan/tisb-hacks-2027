@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TISB Hacks 2027 — landing</title>
 <script src="./support.js"></script>
+<script src="./anime.umd.min.js"></script>
 <link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/tokens.css">
 <link rel="stylesheet" href="ds/tisbhacks2027website_f901a2/components.css">
 </head>
@@ -17,6 +18,22 @@
 .st{animation:tw 3s ease-in-out infinite alternate}
 .sky{animation:drift 90s linear infinite;transform-origin:50% 50%}
 @media (prefers-reduced-motion: reduce){.st,.sky{animation:none}}
+/* Information modules: the moment one lights (data-flash flips to 1) its rim flares thick and white with an outer glow, then eases back to the normal 2px rim (--rim) in about a second, so the light-up reads against everything else coming on. One CSS animation per light-up on a small face layer; fill-mode both keeps the end state equal to the inline rim. */
+@keyframes pgflash{0%{box-shadow:inset 0 0 0 8px #ffffff,0 0 0 3px #ffffff,0 0 56px 16px #8cc6ffd9}30%{box-shadow:inset 0 0 0 6px #e6f2ff,0 0 0 2px #e6f2ff,0 0 40px 10px #8cc6ff99}100%{box-shadow:inset 0 0 0 2px var(--rim),0 0 0 0 transparent,0 0 0 0 transparent}}
+[data-flash="1"]{animation:pgflash 1100ms cubic-bezier(.16,.8,.3,1) both}
+@media (prefers-reduced-motion: reduce){[data-flash="1"]{animation:none}}
+/* Hero information beats. .pg-intro: the first frame's flat block (the page's H1), bottom-left on the nav's left edge, upright over the 3D scene; it fades with the scroll pill. On phones it also carries the three facts that are printed in the board plane on desktop. .pg-cap: the phone-only caption strip that stands in for the in-plane modules (unreadable at phone zoom) during the wide view and the chip frame. */
+.pg-intro{position:absolute;left:max(28px,calc(50% - 548px));right:16px;bottom:104px;max-width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;z-index:2}
+.pg-intro h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(34px,3.6vw,54px);line-height:1.04;letter-spacing:-.02em;color:#f3f1ec}
+.pg-intro h1 span{color:#58abf6}
+.pg-intro__claim{margin:0;font-family:var(--font-subhead);font-weight:500;font-size:clamp(17px,1.5vw,21px);line-height:1.4;color:#dbe9ff;max-width:26ch}
+.pg-intro__facts{display:none;margin:0;font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:#a497cc}
+.pg-intro .th-btn{margin-top:6px}
+@media (max-width:720px){.pg-intro{left:16px;bottom:96px;gap:10px}.pg-intro__facts{display:block}}
+.pg-cap{display:none;position:absolute;left:16px;right:16px;bottom:24px;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 16px;border-radius:14px;background:#0b1526c0;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none}
+.pg-cap b{font-family:var(--font-subhead);font-weight:700;font-size:26px;line-height:1.1;color:#f3f1ec;font-variant-numeric:tabular-nums}
+.pg-cap span{font-family:var(--font-mono);font-size:11px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:#a497cc}
+@media (max-width:720px){.pg-cap{display:flex}}
 /* Page sections after the hero (design-system tokens; hero keeps its own inline styles) */
 html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 /* Floating glass pill. Three layers: the pill itself (light blur + a tint that is thin in the middle and thicker at the rim, so what glows behind it shows through the centre and dissipates toward the edges), ::before (a heavier blur masked to the rim only) and ::after (specular highlight along the top). Small fixed element, so the backdrop-filter and mask are cheap. */
@@ -179,7 +196,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <a href="#about" onclick="{{ closeMenu }}">About</a><a href="#themes" onclick="{{ closeMenu }}">Themes</a><a href="#timeline" onclick="{{ closeMenu }}">Timeline</a><a href="#sub-events" onclick="{{ closeMenu }}">Sub-events</a><a href="#prizes" onclick="{{ closeMenu }}">Prizes</a><a href="#sponsors" onclick="{{ closeMenu }}">Sponsors</a><a href="#faq" onclick="{{ closeMenu }}">FAQ</a><a href="#register" onclick="{{ closeMenu }}">{{ ctaLabel }}</a>
 </nav>
 </sc-if>
-<section ref="{{ heroRef }}" id="top" data-screen-label="Hero" style="position:relative;height:864vh;z-index:1">
+<section ref="{{ heroRef }}" id="top" data-screen-label="Hero" style="position:relative;height:{{ heroH }};z-index:1">
 <div style="position:sticky;top:0;height:100vh;overflow:hidden">
 <div style="position:absolute;inset:0;perspective:2000px;perspective-origin:50% 30%">
 <div style="position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d;transform:{{ fitT }}">
@@ -220,7 +237,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </sc-for>
 <sc-for list="{{ parts }}" as="c" hint-placeholder-count="0">
 <div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.d }}px;transform-style:preserve-3d;transform:{{ c.zt }}">
-<div style="position:absolute;left:0;top:0;width:{{ c.w }}px;height:{{ c.d }}px;border-radius:{{ c.r }}px;background:{{ c.top }};box-shadow:{{ c.tsh }};transform:translateZ({{ c.h }}px);backface-visibility:hidden;opacity:{{ c.op }}"></div>
+<div data-flash="{{ c.flash }}" style="position:absolute;left:0;top:0;width:{{ c.w }}px;height:{{ c.d }}px;border-radius:{{ c.r }}px;background:{{ c.top }};--rim:{{ c.rim }};box-shadow:{{ c.tsh }};transform:translateZ({{ c.h }}px);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;left:{{ c.r }}px;top:{{ c.d }}px;width:{{ c.wi }}px;height:{{ c.h }}px;background:{{ c.south }};transform-origin:top;transform:translateZ({{ c.h }}px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;left:{{ c.r }}px;top:-{{ c.h }}px;width:{{ c.wi }}px;height:{{ c.h }}px;background:{{ c.north }};transform-origin:bottom;transform:translateZ({{ c.h }}px) rotateX(90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;left:{{ c.w }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:left;transform:translateZ({{ c.h }}px) rotateY(90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
@@ -237,6 +254,32 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </div>
 </sc-for>
 
+<!-- Information printed on the board (see INFO / HERO in the script). Each label is one small flat text plane: no 3D children, so opacity is safe; the lit state is a colour switch like the chip's ink. -->
+<div style="position:absolute;left:{{ i1.x }}px;top:{{ i1.y }}px;width:{{ i1.w }}px;height:{{ i1.h }}px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;opacity:{{ boardOp }}">
+<div style="font-family:var(--font-mono);font-size:22px;line-height:28px;letter-spacing:.12em;text-transform:uppercase;color:#8e9bb3;padding-bottom:8px">open to</div>
+<sc-for list="{{ heroFacts }}" as="f" hint-placeholder-count="0">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:14px 0;border-top:2px solid #2b3858"><span style="font-family:var(--font-mono);font-size:24px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:#8e9bb3">{{ f.k }}</span><span style="font-family:var(--font-subhead);font-weight:700;font-size:60px;line-height:1;color:#e9f4ff;font-variant-numeric:tabular-nums">{{ f.v }}</span></div>
+</sc-for>
+</div>
+<div style="position:absolute;left:{{ ia.x }}px;top:{{ ia.y }}px;width:{{ ia.w }}px;height:{{ ia.h }}px;box-sizing:border-box;padding:30px 44px 30px;display:flex;flex-direction:column;transform:{{ ia.zt }};opacity:{{ boardOp }}">
+<div style="font-family:var(--font-mono);font-size:30px;line-height:36px;letter-spacing:.1em;text-transform:uppercase;color:{{ ia.key }}">prize pot · {{ nPrizes }} prizes</div>
+<div style="margin:auto 0;font-family:var(--font-subhead);font-weight:700;font-size:150px;line-height:1;letter-spacing:-.02em;color:{{ ia.num }};text-shadow:{{ ia.halo }};font-variant-numeric:tabular-nums;white-space:nowrap" ref="{{ potARef }}">{{ potScrText }}</div>
+</div>
+<div style="position:absolute;left:{{ ib.x }}px;top:{{ ib.y }}px;width:{{ ib.w }}px;height:{{ ib.h }}px;box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:8px;transform:{{ ib.zt }};opacity:{{ boardOp }}">
+<div style="font-family:var(--font-mono);font-size:18px;line-height:22px;letter-spacing:.12em;text-transform:uppercase;color:{{ ib.key }}">finals day</div>
+<div style="position:relative;flex:1;border-radius:8px;background:{{ ib.glass }};box-shadow:inset 0 0 0 2px {{ ib.line }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+<div style="position:relative;font-family:var(--font-subhead);font-weight:700;font-size:92px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums"><span style="position:absolute;left:0;top:0;color:{{ ib.ghost }}">88</span><span style="position:relative;color:{{ ib.led }};text-shadow:{{ ib.halo }}">{{ finDay }}</span></div>
+<div style="font-family:var(--font-mono);font-size:24px;line-height:28px;letter-spacing:.14em;text-transform:uppercase;color:{{ ib.led2 }}">{{ finMonth }}</div>
+<div style="font-family:var(--font-mono);font-size:17px;line-height:22px;letter-spacing:.1em;text-transform:uppercase;color:{{ ib.key }}">doors {{ finDoors }}</div>
+</div>
+</div>
+<div style="position:absolute;left:{{ is.x }}px;top:{{ is.y }}px;width:{{ is.w }}px;height:{{ is.h }}px;box-sizing:border-box;padding:26px 40px 22px;display:flex;flex-direction:column;transform:{{ is.zt }};opacity:{{ boardOp }}">
+<div style="font-family:var(--font-mono);font-size:26px;line-height:32px;letter-spacing:.1em;text-transform:uppercase;color:{{ is.key }};white-space:nowrap">on the day · {{ nSub }} sub-events</div>
+<sc-for list="{{ subRows }}" as="sr" hint-placeholder-count="0">
+<div style="display:flex;flex-direction:column;gap:8px;padding:20px 0 18px;border-top:2px solid {{ is.line }};margin-top:auto"><span style="font-family:var(--font-subhead);font-weight:600;font-size:46px;line-height:1.05;color:{{ is.ink }};white-space:nowrap">{{ sr.name }}</span><span style="font-family:var(--font-mono);font-size:28px;line-height:32px;letter-spacing:.08em;text-transform:uppercase;color:{{ is.key }}">{{ sr.meta }}</span></div>
+</sc-for>
+</div>
+
 <div style="position:absolute;left:1640px;top:1100px;width:400px;height:400px;transform-style:preserve-3d">
 <div style="position:absolute;left:0;top:0;width:400px;height:400px;border-radius:12px;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,0) 40%,rgba(0,0,0,.22)),{{ chip.top }};box-shadow:inset 1px 1px 0 rgba(255,255,255,.1),inset -1px -1px 0 rgba(0,0,0,.5),inset 0 0 0 2px {{ chip.rim }};transform:translateZ(34px);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
 <div style="position:absolute;left:12px;top:400px;width:376px;height:34px;background:{{ chip.south }};transform-origin:top;transform:translateZ(34px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ boardOp }}"></div>
@@ -245,7 +288,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="position:absolute;left:0;top:0;width:400px;height:400px;box-sizing:border-box;padding:40px 38px;display:flex;flex-direction:column;gap:16px;transform:translateZ(35px);opacity:{{ boardOp }}">
 <div style="width:18px;height:18px;border-radius:999px;background:radial-gradient(circle at 40% 35%,#07090f,#1a1d33 70%,#262a48);box-shadow:inset 0 -1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.05);margin-bottom:auto"></div>
 <div style="font-family:Unbounded, 'Chakra Petch', system-ui, sans-serif;font-weight:700;font-size:66px;line-height:62px;letter-spacing:-0.02em;color:{{ chip.ink }};text-shadow:{{ chip.halo }}">TISB<br>HACKS</div>
-<div style="font-family:'JetBrains Mono', ui-monospace, monospace;font-size:16px;line-height:20px;letter-spacing:0.08em;color:{{ chip.sub }};margin-bottom:auto">th-2027 · bangalore</div>
+<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:auto;font-family:'JetBrains Mono', ui-monospace, monospace;font-size:16px;line-height:22px;letter-spacing:0.04em"><div style="color:{{ chip.sub }}">{{ chipDate }}</div><div style="color:{{ chip.live }}">{{ chipLive }}</div></div>
 </div>
 </div>
 
@@ -276,6 +319,14 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="position:absolute;left:5%;bottom:575px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.85;pointer-events:none"></div>
 <div style="position:absolute;left:10%;bottom:545px;width:3px;height:3px;border-radius:50%;background:#c9bfe8;opacity:.75;pointer-events:none"></div>
 <div style="position:absolute;left:15.5%;bottom:590px;width:2px;height:2px;border-radius:50%;background:#dbe9ff;opacity:.9;pointer-events:none"></div>
+<div class="pg-intro" style="opacity:{{ introOp }};transform:{{ introT }};pointer-events:{{ hintPE }}">
+<p class="th-eyebrow" style="margin:0">{{ heroEyebrow }}</p>
+<h1>TISB Hacks<br><span>2027</span></h1>
+<p class="pg-intro__claim">{{ heroClaim }}</p>
+<p class="pg-intro__facts">{{ heroFactsLine }}</p>
+<a class="th-btn th-btn--primary" href="#register">{{ ctaLabel }}</a>
+</div>
+<div class="pg-cap" style="opacity:{{ capOp }}"><b>{{ capBig }}</b><span>{{ capSmall }}</span></div>
 <a href="#hook" onclick="{{ skipHero }}" aria-label="Skip the hero" style="position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 22px;border-radius:999px;background:#6350a1;color:#ffffff;text-decoration:none;cursor:pointer;font-family:var(--font-subhead,'Chakra Petch',sans-serif);font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 8px 24px #0b152680;opacity:{{ hintOp }};pointer-events:{{ hintPE }}">scroll<svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3l6 6 6-6"></path><path d="M2 9l6 6 6-6"></path></svg></a>
 
 </div>
@@ -617,14 +668,15 @@ const lin = (a, b, x) => clamp((x - a) / (b - a));
 const seg = (a, b, x) => ease(lin(a, b, x));
 const backOut = x => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 // q = scroll progress over the whole hero. fill (0..QA) | run to the lip (QA..QB) | waterfall (QB..QHAND): the hung length follows u^KACC — slow start, momentum builds, rear snaps when the hung length passes L (QSNAP), the piece keeps falling to L+DROP with no pause | orbit+dim (QORB=QB..QHAND) | flat (QHAND..1)
+// The head's speed is one constant (RH) from the chip to GENDU, then a speed-continuous ease-out over the last EDGE − GENDU (≈ 66) px into the lip. Until 6 Dec 2026 the fill ran at GEND/QA and the run at 2.5× that through a smoothstep, so the lines spewed out mid-way (Advait's complaint, 4.47 pm recording).
+const RH = 2 * EDGE / (QA + QB), GENDU = RH * QA;
 function geo(q, t) {
-  const p = Math.min(1, q / QA) * GEND / 3100;
   // Rubber-band recoil at the lip: the hanging weight stretches the line thin at the edge; on release only the hung length L falls, the rest snaps back ~20px onto the track and settles while a bright pulse runs back along it.
-  const run = EDGE - GEND;
   const over = q < QB ? 0 : TOT * Math.pow(lin(QB, QHAND, q), KACC);
   const broke = over >= L, ten = 0, pull = 0;
   const kr = lin(QSNAP, QSNAP + 0.1, q);
-  const head = q < QA ? p * 3100 : GEND + run * seg(QA, QB, q);
+  const head = q < QA ? RH * q : q < QB ? GENDU + (EDGE - GENDU) * (1 - Math.pow(1 - lin(QA, QB, q), 2)) : EDGE;
+  const p = head / 3100;
   // On snap the rear recoils back ≤50px onto the track and settles flush again while a bright pulse runs back along it.
   const rear = broke ? EDGE - Math.max(0, 50 * Math.sin(kr * 12)) * Math.exp(-3.5 * kr) : head;
   const hangW = Math.min(over, L), hangX = Math.max(0, over - L);
@@ -727,7 +779,7 @@ function build() {
   const tTX = target(TX, 'mem', 120, 70, 14), tTA = target(TA, 'ic', 150, 110, 16);
   T.push(tTX, tTA);
 
-  const M1 = sp(1, [120, 'S', 100, 'E', 220, 'N', 100, 'E', 200]);
+  const M1 = sp(1, [540]); // straight: the sub-events module sits right under it
   const MA = child(M1, [0, 1], [50, 'N', 130, 'E', 150]);
   const MB = child(M1, [2, 3, 4, 5], [{ to: CWX }]);
   B.push(M1, MA, MB);
@@ -736,14 +788,14 @@ function build() {
   const B1 = sp(2, [36, 'S', 300]);
   const BX = child(B1, [4, 5], [70, 'W', 250, 'S', 150]);
   const B2 = child(B1, [0, 1, 2, 3], [210, 'E', 400]);
-  const BA = child(B2, [2, 3], [40, 'S', 170, 'E', 260]);
+  const BA = child(B2, [2, 3], [{ to: 1700 }, 'S', 130]); // runs along the prize module's top edge, then down to its IC right of the module
   const BB = child(B2, [0, 1], [{ to: 1930 }, 'N', { to: CSY }]);
   B.push(B1, BX, B2, BA, BB);
   const tBX = target(BX, 'mem', 120, 70, 14), tBA = target(BA, 'ic', 150, 110, 16);
   T.push(tBX, tBA);
 
   const NB = fromPart(tTX, 'N', 4, [170, 'E', { to: 1840 }, 'S', { to: CNY }]);
-  const SB = fromPart(tBX, 'E', 4, [{ to: 560 }, 'S', 270, 'E', { to: 1990 }, 'N', { to: CSY }]);
+  const SB = fromPart(tBX, 'E', 4, [{ to: 560 }, 'S', 470, 'E', { to: 1990 }, 'N', { to: CSY }]); // crosses the board below the prize module
   const TH = fromPart(tTA, 'N', 6, [{ to: 124 }]);
   const BH2 = fromPart(tBX, 'S', 6, [{ to: BH - 124 }]);
   const TM = fromPart(tTA, 'E', 6, [{ to: 2150 }, 'S', 150]);
@@ -777,6 +829,16 @@ function build() {
   return { lines, chipAt, dMax, main, OUT, targets: T, B };
 }
 
+// Information modules on the board (the hero's second beat): A, a display module with the prize pot (its figures are scrambled in from binary when it lights, see startSeq); S, the three sub-events above it; B, an LED clock module with the finals date below the chip. Parts of kind 'disp' / 'sub'. A lights when the charge distance D reaches its `at` (1580: the charge is halfway along the bundle on its top edge, just after the camera reaches the wide view at pSplit + 0.11); S and B light by the charge too (2300 and 3000: three scroll points about 0.45 screens apart, the chip at 3765 being the fourth, where the autoplay takes over). The FIXED mem at (1000,1560) and ic at (1440,1720) were removed to make room; the middle bundle M1 runs straight, BA turns along the pot's top edge and SB crosses lower for the same reason. The labels' markup is in the template; this is the single source of their geometry.
+const INFO = {
+  S: { info: 'S', kind: 'sub', x: 740, y: 1310, w: 840, d: 450, h: 8, r: 8, at: 2300 },
+  A: { info: 'A', kind: 'disp', x: 740, y: 1870, w: 840, d: 300, h: 10, r: 8, at: 1580 },
+  B: { info: 'B', kind: 'disp', x: 1660, y: 1544, w: 220, d: 220, h: 8, r: 10, at: 3000 }
+};
+// Scroll drives the hero (lines, camera pull-out, the modules lighting) until the chip lights; from there the hero runs itself (see startAuto): one anime.js timeline moves the playhead through these beats, in ms. cam: the camera's whole move from the chip lighting to the hang (the loop and dive onto the chip, then the bars growing, running and falling), driven by visual distance (camTable) under one ease so the perceived speed is one smooth profile; logo: the pinwheel and the wordmark. Scroll takes over again at AUTO_Q2 (the logo frame). (28 Nov–6 Dec 2026 the autoplay began at the split; Advait moved the hand-over to the chip on 6 Dec.)
+const AUTO = { cam: 5200, ramp: [0.3, 0.1], barW: [2, 1.1], logo: 1400, debug: false }, AUTO_Q2 = 0.8; // cam: the whole move from the chip lighting to the hang (dive + bars) at one visual speed; ramp: the share of cam spent accelerating out of the still wide view and decelerating into the logo segment (sine² ramps, constant speed between, see trapEase); barW: how many camera pixels one pixel of bar motion is worth in the pacing, [head along the board, hung/fallen length]: the head is the subject (thin, fast to the eye) and runs at about half the camera's pace; the fall counts for less so it keeps accelerating under its cubic and saturates near 28 px/frame; logo: the pinwheel
+// Speed profile of the autoplay: sine² ramps at both ends and a constant speed between, i.e. a trapezoid. inOutSine (28 Nov–6 Dec 2026) peaked at the chip and decelerated through the whole bars phase, so the lines slowed down while coming out of the chip and the fall lost its momentum.
+const trapEase = (a, b) => { const v = 1 / (1 - (a + b) / 2), ramp = (t, f) => v * (t / 2 - f * Math.sin(Math.PI * t / f) / (2 * Math.PI)); return t => t <= 0 ? 0 : t >= 1 ? 1 : t < a ? ramp(t, a) : t > 1 - b ? 1 - ramp(1 - t, b) : v * (t - a / 2); };
 const FIXED = [
   { kind: 'ind', x: 230, y: 960, w: 110, d: 110, h: 40, r: 16 },
   { kind: 'reg', x: 370, y: 970, w: 130, d: 90, h: 24, r: 6 },
@@ -785,31 +847,49 @@ const FIXED = [
   { kind: 'ecap', x: 450, y: 1530, w: 84, d: 84, h: 64, r: 42 },
   { kind: 'xtal', x: 1470, y: 1400, w: 110, d: 60, h: 20, r: 30, alts: [[1470, 1160], [1470, 1250]] }, // the MCU crystal, off the chip's west feeds; `alts` are tried when the first spot is taken (the old spot at 2120,1700 sat on the E2 bundle and was never placed)
   { kind: 'mem', x: 1000, y: 960, w: 150, d: 76, h: 14, r: 6 },
-  { kind: 'mem', x: 1000, y: 1560, w: 150, d: 76, h: 14, r: 6 },
   { kind: 'ic', x: 1440, y: 760, w: 120, d: 120, h: 12, r: 6 },
-  { kind: 'ic', x: 1440, y: 1720, w: 120, d: 120, h: 12, r: 6 },
   { kind: 'reg', x: 160, y: 300, w: 130, d: 90, h: 24, r: 6 },
   { kind: 'reg', x: 160, y: 2210, w: 130, d: 90, h: 24, r: 6 },
   { kind: 'ind', x: 2540, y: 1180, w: 110, d: 110, h: 40, r: 16 }
 ];
 
 
-const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes
+const PC = 0.902, SV0 = 6.4, PWV = 0.64, SV = SV0 + PWV, PW = PWV / SV, FLOW_MS = 1200, SMOOTH_SYNC = 0.9; // SV0: scroll (vh) of the board story; PWV: scroll of the USB-C power phase in front of it (PR = raw hero fraction, P = board-story fraction); FLOW_MS: bracket travel time between boxes; SMOOTH_SYNC: the hero's scroll follower on the same scale as anime.js onScroll({ sync }) and at the value animejs.com uses: each frame the scene closes lerp(0.01, 0.2, SMOOTH_SYNC) of the gap to the scroll position (0.9 = 18% a frame, about 85 ms at 60 Hz, 40 ms at 120 Hz), so wheel steps become short glides; 1 = raw
+const SMOOTH_K = SMOOTH_SYNC >= 1 ? 1 : 0.01 + 0.19 * SMOOTH_SYNC;
+const REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Camera loop onto the chip (keyframes [P, x, y, zoom, rotateX, rotateZ] between the wide view and the top-down landing at PQ0).
 // Switch CAM_LOOP to compare: 'classic' = the path up to 25 Nov 2026 (wide view held until the chip lights, then a straight
 // run bottom-right -> top-left, loop late); 'early' = the drift left and lift begin before the chip lights, on an arc.
-const CAM_LOOP = 'early';
+const CAM_LOOP = 'arc'; // 'arc' since 6 Dec 2026 (evening): 'hold' turned at its left extreme in a hairpin (the focus swung 116° in 0.15 s at full speed, the big jolt in Advait's 4.47 pm recording)
+// The wide view right after the split; the 'hold' and 'arc' loops keep exactly this framing until the chip lights (identical keyframes = a still camera, see the monotone tangents in cam()).
+const WIDE = [1400, CY + 340, 0.56, 55, 0];
 // Landing on the chip at PQ0. 'flat' = the camera stops over the chip and looks straight down (the path up to 25 Nov 2026);
 // 'drift' = it keeps the loop's momentum: swings a little past the chip, settles back with some tilt left and the roll already begun.
-const CAM_LANDING = 'drift';
+const CAM_LANDING = 'arc'; // 'arc' since 6 Dec 2026 (evening), with the 'arc' loop: the ellipse's last sample already heads right and down, so the landing is the chip keyframe alone. 'glide' (6 Dec, with 'hold'): the focus approaches from the left and never passes the chip; 'drift' swung past the chip and back, two reversals that read as jolts.
 const CAM_LANDINGS = {
+  arc: (cp, PQ0, CX, CCY) => [[PQ0, CX + 20, CCY, 1.75, 10, 8]],
   flat: (cp, PQ0, CX, CCY) => [[PQ0, CX, CCY, 1.75, 0, 0]],
   drift: (cp, PQ0, CX, CCY) => [
     [(cp + 0.105) * PC, 1940, CY + 50, 1.5, 16, 3],
     [PQ0, CX + 20, CCY, 1.75, 10, 8]
+  ],
+  // 'glide': the same tilt and roll as 'drift' but the focus approaches the chip from the left and never passes it, so x, y and zoom are all monotone through the landing.
+  glide: (cp, PQ0, CX, CCY) => [
+    [(cp + 0.105) * PC, 1760, CY, 1.45, 18, 3],
+    [PQ0, CX + 20, CCY, 1.75, 10, 8]
   ]
 };
 const CAM_LOOPS = {
+  // 'arc' (6 Dec 2026, evening): the same loop as 'hold' (drift left and lift, over the top, sweep right and down onto the chip) but sampled every 30° from one
+  // ellipse round (1400, CY + 110), 390 wide and 230 tall, whose bottom is WIDE: the Hermite through eight samples follows the ellipse (turn radius ≈ 130 board px
+  // against ≈ 40 for 'hold', whose apex sat between a long lift and a short one, so the focus swung 116° in 0.15 s). The arc ends at 300°, 84 px above the chip's
+  // row and heading right-down at 18°, so the last segment glides into the chip keyframe (CAM_LANDINGS.arc) with the focus flattening to the bars' direction over
+  // the whole segment (ending at 330°, level with the chip, made y stop within one short segment: a 40° turn in five frames). Zoom and tilt ease in along the arc.
+  // P spacing is immaterial here: the autoplay paces by visual distance.
+  arc: (cp, PQ0, CX, CCY) => {
+    const ax = 1400, ay = CY + 110, a = 390, b = 230, zoom = [0.56, 0.56, 0.56, 0.56, 0.58, 0.62, 0.72, 0.95], rx = [55, 55, 54, 52, 49, 45, 40, 32], rz = [0, 0, 0, 0, 0, 0, 1, 3];
+    return zoom.map((z, i) => { const th = (90 + 30 * i) * Math.PI / 180; return [(cp + 0.105 * i / 8) * PC, Math.round(ax + a * Math.cos(th)), Math.round(ay + b * Math.sin(th)), z, rx[i], rz[i]]; });
+  },
   classic: (cp, PQ0, CX, CCY) => [
     [(cp - 0.1) * PC, 1380, CY + 220, 0.72, 55, 0],
     [cp * PC, 1500, CY + 180, 0.72, 55, 0],
@@ -818,6 +898,12 @@ const CAM_LOOPS = {
   ],
   // 'early': the drift left and the lift happen while the view is still wide (before the chip lights); from the chip
   // lighting on, the focus closes in on the chip while the tilt drops, so the chip stays fully in frame the whole way.
+  // 'hold' (28 Nov 2026, Advait: no zooming in before the dive, but keep the loop): the wide view is held until the chip lights, then the loop runs inside the dive: drift left and lift, sweep right and down onto the chip (the 'drift' landing finishes it).
+  hold: (cp, PQ0, CX, CCY) => [
+    [cp * PC, ...WIDE],
+    [(cp + 0.04) * PC, 1010, CY - 120, 0.56, 52, 0],
+    [(cp + 0.075) * PC, 1400, CY - 220, 0.75, 44, 0]
+  ],
   early: (cp, PQ0, CX, CCY) => [
     [(cp - 0.1) * PC, 1380, CY + 220, 0.64, 55, 0],
     [(cp - 0.07) * PC, 1180, CY + 160, 0.60, 56, 0],
@@ -856,7 +942,16 @@ const PRIZES = { // Budget.xlsx
 // Indian grouping, no space: ₹1,07,000. The pot is summed from PRIZES so a budget change moves every figure on the page.
 const fmtINR = n => { const s = String(Math.round(n)); if (s.length <= 3) return '₹' + s; return '₹' + s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3); };
 const rupees = s => Number(String(s).replace(/[^\d]/g, ''));
+const zeros = n => fmtINR(n).replace(/\d/g, '0'); // a figure's dormant form on the board (₹0,00,000)
 const POT = { hack: [...PRIZES.senior, ...PRIZES.junior].reduce((a, r) => a + rupees(r[2]), 0), sub: PRIZES.sub.reduce((a, r) => a + r[1] + r[2] + r[3], 0) }; POT.total = POT.hack + POT.sub;
+// Hero information beats (first frame, widest view, chip frame). Figures come from EVENT / PRIZES / POT; only the words are typed here.
+const HERO = {
+  eyebrow: 'inter-school hackathon · bangalore',
+  claim: 'A week to build online, then a day on stage at TISB. ' + fmtDate(EVENT.finalsStart) + '.',
+  facts: [['grades', '6–12'], ['teams of', '1–4'], ['entry', 'free']],
+  dateLine: fmtDate(EVENT.finalsStart, true) + ' ' + new Date(EVENT.finalsStart).getFullYear() + ' · tisb, bangalore'
+};
+const regLine = now => now < new Date(EVENT.regOpens).getTime() ? 'registration opens ' + fmtDate(EVENT.regOpens, true) : now < new Date(EVENT.regCloses).getTime() ? 'registration open · closes ' + fmtDate(EVENT.regCloses, true) : 'registration closed';
 // Themes: fill in title + body when announced; an empty title renders as a dimmed "to be announced" row.
 const THEMES = [['', ''], ['', ''], ['', '']]; // PLACEHOLDER
 // Photos from the 2026 finals: drop files in landing/assets/photos/ and list them here as [src, alt]. An empty list hides the section.
@@ -907,14 +1002,27 @@ const DAY = AGENDA.map(([s, e, title, sub, kind]) => { const min = toMin(e) - to
 const TICKS = []; for (let m = Math.ceil(DAY0 / 60) * 60; m <= DAY1; m += 60) TICKS.push({ left: (m - DAY0) / (DAY1 - DAY0) * 100, label: String(m / 60 > 12 ? m / 60 - 12 : m / 60) });
 
 class Component extends DCLogic {
-  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior' };
+  state = { P: 0, PR: 0, q: 0, q2: 0, t: 0, fit: 1, hand: null, menuOpen: false, regKind: 'team', regErr: {}, regDone: null, regBusy: false, prizeCat: 'senior', scr: 0 };
   setCat = (e) => this.setState({ prizeCat: e.currentTarget.dataset.cat }, () => this.onScroll()); // the podium height can change, so the bracket boxes are re-measured
-  cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef();
+  cdDRef = React.createRef(); cdHRef = React.createRef(); cdMRef = React.createRef(); cdSRef = React.createRef(); cdLabRef = React.createRef(); cdWhenRef = React.createRef(); subRef = React.createRef(); potRef = React.createRef(); potARef = React.createRef();
   // Prize pot count-up: once, when 60% of the number is in view, 1.6 s ease-out written straight to the DOM; the single setState at the end lets the render own the final figure.
   startPot = () => { const el = this.potRef.current; if (!el || this.potRun) return; this.potRun = true; const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T = 1600, t0 = performance.now(); const step = now => { const k = rm ? 1 : Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtINR(POT.total * e); if (k < 1) requestAnimationFrame(step); else this.setState({ potDone: true }); }; requestAnimationFrame(step); };
+  // Pot scramble (anime.js). When the prize module lights, one timeline of timed calls runs once: a 0.3 s beat, then the figure unscrambles from binary (0.8 s). state.scr is the phase (0 dormant, 1 scrambling, 2 done); the setState after the scramble hands the final text to the render; the scramble frames are written straight to the DOM. Scramble rule as motion-primitives' TextScramble: the revealed prefix grows with progress, the rest is random 0/1 redrawn every 50 ms, the rupee sign and commas stay put. Scrolling back above the pot (resetSeq) stops it and the figure goes back to dark zeros. Reduced motion: the figure at once.
+  scrambleTo(el, text, dur) { let tick = -1, rnd = ''; const t = anime.createTimer({ duration: dur, onUpdate: self => { const k = self.progress, n = Math.floor(k * text.length), tk = Math.floor(self.currentTime / 50); if (tk !== tick) { tick = tk; rnd = ''; for (let i = 0; i < text.length; i++) rnd += Math.random() < 0.5 ? '0' : '1'; } let out = ''; for (let i = 0; i < text.length; i++) { const ch = text[i]; out += i < n || ch === '₹' || ch === ',' ? ch : rnd[i]; } if (el) el.textContent = out; }, onComplete: () => { if (el) el.textContent = text; } }); this.seqTimers.push(t); }
+  seqRun = false; seq = null; seqTimers = [];
+  startSeq = () => {
+    if (this.seqRun) return; this.seqRun = true;
+    if (REDUCED() || !window.anime) { this.setState({ scr: 2 }); return; }
+    const total = fmtINR(POT.total), S = k => () => this.setState({ scr: k });
+    const tl = anime.createTimeline({ autoplay: false });
+    tl.call(S(1), 300).call(() => this.scrambleTo(this.potARef.current, total, 800), 300)
+      .call(S(2), 1100);
+    this.seq = tl; tl.play();
+  };
+  resetSeq = () => { this.seqRun = false; if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; if (this.state.scr) this.setState({ scr: 0 }); };
   toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
   // The scroll button skips the whole hero: an instant jump, so the cable and board do not flash past.
-  skipHero = (e) => { e.preventDefault(); const el = document.getElementById('hook'); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  skipHero = (e) => { e.preventDefault(); this.snap = true; const el = document.getElementById('hook'); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
   closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
   setKind = (e) => this.setState({ regKind: e.currentTarget.dataset.kind, regErr: {}, regDone: null });
   pickSub = (e) => { const name = e.currentTarget.textContent.replace('Register for ', '').trim(); this.setState({ regKind: 'sub', regErr: {}, regDone: null }, () => { const s = this.subRef.current; if (s) { const o = Array.from(s.options).find(o => o.text.startsWith(name)); if (o) s.value = o.text; } }); };
@@ -993,6 +1101,9 @@ class Component extends DCLogic {
       subPrizes: PRIZES.sub.map(([name, a, b, c]) => ({ name, first: fmtINR(a), second: fmtINR(b), third: fmtINR(c) })),
       themes: THEMES.map(([title, body], i) => ({ n: pad2(i + 1), title: title || 'To be announced', body: body || 'Announced with registration. Open to Juniors and Seniors.', tag: title ? 'theme ' + pad2(i + 1) : fmtDate(EVENT.regOpens, true), cls: title ? 'pg-themes__r--live' : 'pg-themes__r--tba' })),
       regOpensText: fmtDate(EVENT.regOpens), day: DAY, ticks: TICKS,
+      heroEyebrow: HERO.eyebrow, heroClaim: HERO.claim, heroFacts: HERO.facts.map(([k, v]) => ({ k, v })), heroFactsLine: HERO.facts.map(([k, v]) => k + ' ' + v).join(' · '),
+      nPrizes: PRIZES.senior.length + PRIZES.junior.length + PRIZES.sub.length * 3, finDay: String(new Date(EVENT.finalsStart).getDate()), finMonth: fmtDate(EVENT.finalsStart, true).split(' ')[1] + ' ' + new Date(EVENT.finalsStart).getFullYear(),
+      subRows: SUBEVENTS.map(s => ({ name: s[0], meta: s[1].split(' (')[0] + ' · ' + s[2] })), nSub: SUBEVENTS.length, finDoors: fmtTime(EVENT.finalsStart), chipDate: HERO.dateLine, chipLive: regLine(now),
       subEvents: SUBEVENTS.map(([name, grade, time, body], i) => ({ name, grade, time, body, cta: "Register for " + name, first: fmtINR(PRIZES.sub[i][1]), second: fmtINR(PRIZES.sub[i][2]), third: fmtINR(PRIZES.sub[i][3]) })),
       photos: PHOTOS.map(([src, alt]) => ({ src, alt })), hasPhotos: PHOTOS.length > 0, phRef: this.phRef, phMove: this.phMove, phDown: this.phDown, phLeave: this.phLeave,
       regEyebrow: open ? 'registrations close ' + fmtDate(EVENT.regCloses, true) : now < new Date(EVENT.regOpens).getTime() ? 'registration opens ' + fmtDate(EVENT.regOpens, true) : 'registration closed',
@@ -1003,24 +1114,128 @@ class Component extends DCLogic {
     };
   }
   heroRef = React.createRef(); hangRef = React.createRef(); glowRef = React.createRef(); boxRefs = Array.from({ length: 14 }, () => React.createRef()); stageRef = React.createRef(); camRef = React.createRef(); markRef = React.createRef(); edgeRef = React.createRef(); fitRef = React.createRef();
+  // The hero's progress (PR, P, q, q2) for a scroll position y inside the hero; only the values that moved (all of them when exact: the follower's last step).
+  // Camera keyframes [PR, x, y, zoom, rotateX, rotateZ]: the power phase in PR, the board story's K0 remapped through rp(). Shared by renderVals (the frame) and startAuto (the visual-speed table).
+  camK() {
+    const g = this.geo(), cp = g.chipP, pSplit = g.pSplit, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2, rp = (p) => PW + p * (1 - PW);
+    const K0 = [
+      [0.00, 400, CY, 2.2, 56, 0],
+      [pSplit, 600, CY, 2.0, 56, 0],
+      [pSplit + 0.11, ...WIDE],
+      ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
+      ...CAM_LANDINGS[CAM_LANDING](cp, PQ0, CX, CCY),
+      [0.70, 2480, CY, 1.4, 58, 36],
+      [0.80, 2760, CY, 1.1, 76, 68],
+      [0.972, 2800, CY, 0.8, 90, 90],
+      [1.00, 2800, CY, 0.8, 90, 90]
+    ];
+    // Power phase (PR 0..PW): open on the brick, cable and plug, then follow the charge to the port; K0[0] is where the board story used to start.
+    const pm = window.innerWidth < 720 ? 1.5 : 1; // phones: fit is width-bound, so the cable scene needs more zoom to read
+    return [[0, g.F0[0], g.F0[1], 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 80, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY - 60, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
+  }
+  // One cubic Hermite spline through K, component j, at raw hero fraction PR.
+  camEval(K, PR, j) {
+    let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
+    const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
+    const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
+    // Tangents: the interval-weighted mean of the two secants (the parabolic / Bessel tangent, right for unevenly spaced keyframes), zero at an extremum or a hold so the camera never overshoots a turn or drifts between two equal keyframes, and capped at 3× the segment's chord (Fritsch–Carlson) so a long run into a short step cannot overshoot and come back: without the cap the focus passed the final x (2760 → 2800 after 2480 → 2760) and reversed, a jolt in the 4.47 pm recording of 6 Dec 2026. The cap was dropped on 6 Dec because it made the speed dip at keyframes; since the autoplay paces itself by visual distance (camTable) a dip in P-speed is invisible there, and before the chip lights the cap only bites the x of the first board keyframe, where the focus follows the charge instead.
+    const sl = (a, b) => (b[j] - a[j]) / ((b[0] - a[0]) || 1e-9), d1 = sl(k1, k2);
+    const mono = (dA, dB, hA, hB) => dA * dB <= 0 ? 0 : Math.sign(dA) * Math.min(3 * Math.min(Math.abs(dA), Math.abs(dB)), Math.abs((dA * hB + dB * hA) / ((hA + hB) || 1e-9)));
+    const m1 = (i > 0 ? mono(sl(k0, k1), d1, k1[0] - k0[0], h) : 0) * h;
+    const m2 = (i + 2 < K.length ? mono(d1, sl(k2, k3), h, k3[0] - k2[0]) : 0) * h;
+    const t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
+  }
+  // Visual-speed table for the autoplay (6 Dec 2026): the motion from the chip lighting to P = 1, sampled finely and measured in screen pixels, accumulated into a distance. Camera: focus travel at the current scale, zoom and rotation as the drift of the frame's edge. Bars (from PQ0, weighted AUTO.barW): the head along the board, the hung and fallen length, the camera lift that tracks the fall, and the flat group's slide after the hand-off. The two are combined as a 4-norm, i.e. nearly the larger: the pace is set by whatever moves most, so the camera does not slow because the bars grow, and the bars do not race while the camera rolls (with the camera alone in the table, the playhead ran wherever the camera was calm, and the lines spewed out). The autoplay then drives that distance, not P, so the perceived speed follows one profile (trapEase) however unevenly the keyframes are spaced; velocity is continuous at every keyframe and at the dive/bars boundary.
+  camTable() {
+    const g = this.geo(), K = this.camK(), vh = window.innerHeight || 800, fit = this.state.fit || 1, rp = (p) => PW + p * (1 - PW);
+    const P0 = g.chipP * PC, N = 600, Ps = [], Ls = [0]; let prev = null;
+    for (let n = 0; n <= N; n++) {
+      const Pn = P0 + (1 - P0) * n / N, PR = rp(Pn), fx = this.camEval(K, PR, 1), fy = this.camEval(K, PR, 2), z = Math.max(0.5, this.camEval(K, PR, 3)), rx = this.camEval(K, PR, 4), rz = this.camEval(K, PR, 5);
+      const gq = geo(lin(PQ0, 1, Pn)), S = fit * z, cur = { fx, fy, z, rx, rz, head: gq.headX, over: gq.hangX + gq.hangW, lift: gq.uo * (vh * 0.17 + gq.anchorX * S), flat: gq.flatK * vh * 0.08 };
+      Ps.push(Pn);
+      if (prev) {
+        const sc = fit * (z + prev.z) / 2;
+        const cam = Math.hypot(fx - prev.fx, fy - prev.fy) * sc + Math.abs(Math.log(z / prev.z)) * vh / 2 + (Math.abs(rx - prev.rx) + Math.abs(rz - prev.rz)) * Math.PI / 180 * vh / 2 + Math.abs(cur.lift - prev.lift);
+        const bar = AUTO.barW[0] * Math.abs(cur.head - prev.head) * sc + AUTO.barW[1] * Math.abs(cur.over - prev.over) * sc + Math.abs(cur.flat - prev.flat);
+        Ls.push(Math.pow(Math.pow(cam, 4) + Math.pow(bar, 4), 0.25));
+      }
+      prev = cur;
+    }
+    // Smooth the rate over ±0.015 P (Gaussian, σ = 0.01 P) before accumulating: where one motion ends as another begins (zoom and tilt stop at the chip while the pan carries on; the head stops at the lip as the fall starts) an exact constant total would swap their shares within a frame, which read as a jolt at the landing. The smoothed pace lets each component ease over a few frames; the total speed then varies gently instead of being constant to the pixel.
+    const W = 15, gw = Array.from({ length: 2 * W + 1 }, (_, k) => Math.exp(-0.5 * Math.pow((k - W) / 10, 2)));
+    const d = Ls.slice(1), sm = d.map((_, n) => { let s = 0, w = 0; for (let k = -W; k <= W; k++) { const m = n + k; if (m >= 0 && m < d.length) { s += d[m] * gw[k + W]; w += gw[k + W]; } } return s / w; });
+    for (let n = 1; n <= N; n++) Ls[n] = Ls[n - 1] + sm[n - 1];
+    const tot = Ls[Ls.length - 1];
+    const at = (L) => { let lo = 0, hi = Ls.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (Ls[mid] <= L) lo = mid; else hi = mid; } const u = (L - Ls[lo]) / ((Ls[hi] - Ls[lo]) || 1); return Ps[lo] + (Ps[hi] - Ps[lo]) * u; };
+    const Lof = (Pq) => { let k = 0; while (k < Ps.length - 2 && Ps[k + 1] <= Pq) k++; const u = (Pq - Ps[k]) / ((Ps[k + 1] - Ps[k]) || 1); return Ls[k] + (Ls[k + 1] - Ls[k]) * u; };
+    return { tot, at, Lof };
+  }
+  // Playhead. The hero's progress comes from a hero-y that is the real scroll position up to the chip lighting (yAuto), the autoplay's own clock from there to the logo frame (yLogo), and the real position shifted by the gap after that. So the document distance of the hero is yAuto + the short stretch after the logo frame (heroH), and the autoplayed dive, bars and logo cost no scroll.
+  auto = { state: 'idle', y: 0, tl: null };
+  marks() { const vh = window.innerHeight || 1, g = this.geo(); return { vh, yAuto: g.PRc * SV * vh, yLogo: (SV + 0.6 * AUTO_Q2) * vh }; }
+  ph(y) { const a = this.auto; if (a.state === 'running') return a.y; const m = this.marks(); return y < m.yAuto - 1 || a.state !== 'done' ? y : m.yLogo + Math.max(0, y - m.yAuto); } // 1px tolerance: the clamp lands within rounding of the mark
+  startAuto() {
+    const a = this.auto, m = this.marks(), g = this.geo(), cp = g.chipP, yP = P => (PW + P * (1 - PW)) * SV * m.vh;
+    a.state = 'running'; a.y = m.yAuto; this.yS = m.yAuto; this.lock();
+    if (!window.anime) { console.warn('[hero] anime.js missing, skipping the autoplay'); this.finishAuto(); return; }
+    // u runs 0..1 over the visual distance (chip lighting -> P = 1, see camTable) under trapEase, then 1..2 linearly over the logo segment; a.y is derived from u on every update.
+    const T = this.camTable(), y1 = yP(1), yOf = (u) => u < 1 ? yP(T.at(u * T.tot)) : y1 + (m.yLogo - y1) * Math.min(1, u - 1);
+    a.u = 0;
+    const tl = anime.createTimeline({ autoplay: false, defaults: { ease: 'linear' }, onUpdate: () => { a.y = yOf(a.u); this.setState(this.heroVals(a.y, true)); }, onComplete: () => this.finishAuto() });
+    tl.add(a, { u: 1, duration: AUTO.cam, ease: trapEase(AUTO.ramp[0], AUTO.ramp[1]) }).add(a, { u: 2, duration: AUTO.logo });
+    if (AUTO.debug) console.log('[hero] autoplay: dive is ' + (100 * T.Lof(PQ0) / T.tot).toFixed(0) + '% of the camera distance');
+    a.tl = tl; tl.play();
+  }
+  finishAuto() { const a = this.auto; if (a.tl) { a.tl.pause(); a.tl = null; } a.state = 'done'; this.unlock(); if (this.seq) { this.seq.pause(); this.seq = null; } this.seqTimers.forEach(t => t.pause()); this.seqTimers = []; this.seqRun = true; this.setState(Object.assign({ scr: 2 }, this.heroVals(this.yT, true))); }
+  // While the autoplay runs the page does not scroll: wheel, touch and the scroll keys are swallowed, and a scroll that slips through is clamped back in onScroll (a jump of more than 3vh, the skip button or a nav link, ends the autoplay instead).
+  locked = false; blockEv = e => e.preventDefault();
+  blockKey = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key) && !/^(input|textarea|select)$/i.test(e.target.tagName)) e.preventDefault(); };
+  lock() { if (this.locked) return; this.locked = true; window.addEventListener('wheel', this.blockEv, { passive: false }); window.addEventListener('touchmove', this.blockEv, { passive: false }); window.addEventListener('keydown', this.blockKey); }
+  unlock() { if (!this.locked) return; this.locked = false; window.removeEventListener('wheel', this.blockEv); window.removeEventListener('touchmove', this.blockEv); window.removeEventListener('keydown', this.blockKey); }
+  heroVals(y, exact) {
+    const vh = window.innerHeight || 1;
+    y = this.ph(y);
+    const PR = clamp(y / (SV * vh)), Pp = lin(PW, 1, PR), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const next = {};
+    if (exact || Math.abs(Pp - this.state.P) > 0.0003 || Pp === 0 || Pp === 1) next.P = Pp;
+    if (exact || Math.abs(PR - this.state.PR) > 0.0003 || PR === 0 || PR === 1) next.PR = PR;
+    if (q !== this.state.q) next.q = q;
+    if (q2 !== this.state.q2) next.q2 = q2;
+    if (q < QHAND && this.state.hand) next.hand = null;
+    return next;
+  }
+  // Scroll follower: the scene chases the real scroll position (yT), closing SMOOTH_K of the gap every frame (anime.js's smooth sync rule),
+  // and stops once it is within a third of a pixel. Discontinuous jumps (the scroll button, a restored position, anything over 3vh in one event)
+  // and reduced-motion snap instead. Only the hero's progress is smoothed; the bracket boxes are measured from the real position in onScroll.
+  yS = null; yT = 0; smRaf = 0; snap = false;
+  kickSmooth = () => { if (!this.smRaf) this.smRaf = requestAnimationFrame(this.smoothStep); };
+  smoothStep = () => {
+    const d = this.yT - this.yS, done = Math.abs(d) < 0.3;
+    if (done) { this.yS = this.yT; this.smRaf = 0; } else { this.yS += d * SMOOTH_K; this.smRaf = requestAnimationFrame(this.smoothStep); }
+    const next = this.heroVals(this.yS, done);
+    if (Object.keys(next).length) this.setState(next);
+  };
   onScroll = () => {
     const el = this.heroRef.current; if (!el) return;
     this.geo();
     const r = el.getBoundingClientRect();
-    const vh = window.innerHeight || 1, y = -r.top;
-    const PR = clamp(y / (SV * vh)), Pp = lin(PW, 1, PR), q = lin(PQ0, 1, Pp), q2 = clamp((y - SV * vh) / (0.6 * vh));
+    const vh = window.innerHeight || 1, y = -r.top, m = this.marks(), a = this.auto;
+    // Autoplay: starts the first time the real position crosses the chip-lighting mark (a restored position past it counts as already played); clamps the page while running; rewinding above the mark arms it again.
+    if (a.state === 'idle' && y > m.yAuto + 0.5) { if (this.yS === null || REDUCED()) { a.state = 'running'; this.finishAuto(); } else { this.startAuto(); window.scrollTo({ top: window.scrollY - (y - m.yAuto), left: 0, behavior: 'instant' }); return; } }
+    else if (a.state === 'running') { if (y > m.yAuto + 3 * vh) this.finishAuto(); else if (Math.abs(y - m.yAuto) > 1) { window.scrollTo({ top: window.scrollY - (y - m.yAuto), left: 0, behavior: 'instant' }); return; } }
+    else if (a.state === 'done' && y < m.yAuto - 2) a.state = 'idle';
+    const q2 = clamp((this.ph(y) - SV * vh) / (0.6 * vh));
     const fit = Math.min(window.innerWidth / 1500, window.innerHeight / 960);
     const next = {};
-    if (Math.abs(Pp - this.state.P) > 0.0003 || Pp === 0 || Pp === 1) next.P = Pp;
-    if (Math.abs(PR - this.state.PR) > 0.0003 || PR === 0 || PR === 1) next.PR = PR;
-    if (q !== this.state.q) next.q = q;
-    if (q2 !== this.state.q2) next.q2 = q2;
     if (fit !== this.state.fit) next.fit = fit;
+    this.yT = y;
+    if (this.yS === null || this.snap || SMOOTH_K >= 1 || REDUCED() || Math.abs(y - this.yS) > 3 * vh) { this.yS = y; this.snap = false; Object.assign(next, this.heroVals(y)); }
+    else this.kickSmooth();
     if (q2 >= 1) { const R = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, top: e.hasAttribute('data-brk-top') ? 1 : 0 }; }, bx = []; this.boxRefs.forEach((rf, i) => { const e = rf.current; if (!e) { bx.push(null); return; } const b = R(e), sp = b.h > vh * 0.7 ? (e.hasAttribute('data-split') ? e : e.querySelector('[data-split]')) : null, kids = sp ? Array.from(sp.children).filter(c => c.offsetHeight > 0) : []; const last = bx[bx.length - 1]; if (last && b.y < last.y + last.h * 0.5) return; if (kids.length >= 2) kids.forEach(c => bx.push(R(c))); else bx.push(b); }); if (JSON.stringify(bx) !== JSON.stringify(this.state.bx)) next.bx = bx;
       // Bracket handoff: scroll decides WHEN (next box top above 40% of the viewport, or current box bottom above 20%, with hysteresis); the travel itself runs on a clock (FLOW_MS) so it is the same speed however fast the page scrolls.
       const tg = []; for (let j = 1; j < bx.length; j++) { const bj = bx[j], pj = bx[j - 1]; if (!bj || !pj) break; const prev = (this.flowTarget && this.flowTarget[j]) || 0, pb = pj.top ? pj.y / vh + 0.08 : (pj.y + pj.h) / vh, on = bj.y / vh < 0.40 || pb < 0.20, off = bj.y / vh > 0.60 && pb > 0.40; tg[j] = on ? 1 : off ? 0 : prev; }
       if (JSON.stringify(tg) !== JSON.stringify(this.flowTarget)) { this.flowTarget = tg; this.kick(); } }
-    if (q < QHAND && this.state.hand) next.hand = null;
     if (Object.keys(next).length) this.setState(next);
   };
   onResize = () => { this.flow = []; this.flowTarget = null; if (this.state.hand) this.setState({ hand: null }); this.onScroll(); };
@@ -1073,8 +1288,9 @@ class Component extends DCLogic {
   drawBackdrop() { this.paintBackdrop(this.bgFarRef.current, 0, 0, 10000, 10000); this.paintBackdrop(this.bgNearRef.current, 2600, 2700, 4800, 4600); }
   componentDidMount() { this.drawBackdrop(); window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onResize); this.onScroll(); this.cdTimer = setInterval(this.tick, 1000);
     if (this.potRef.current && 'IntersectionObserver' in window) { this.potIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this.startPot(); this.potIO.disconnect(); } }, { threshold: 0.6 }); this.potIO.observe(this.potRef.current); } else this.startPot(); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); if (this.potIO) this.potIO.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this.cdTimer); cancelAnimationFrame(this.flowRaf); cancelAnimationFrame(this.smRaf); this.unlock(); if (this.auto.tl) this.auto.tl.pause(); this.resetSeq(); if (this.potIO) this.potIO.disconnect(); }
   componentDidUpdate() {
+    if (this.onA && !this.seqRun) this.startSeq(); else if (!this.onA && this.seqRun) this.resetSeq();
     const g = this.g;
     if (g && g.hand && !this.state.hand && this.hangRef.current) {
       const hs = Array.from(this.hangRef.current.querySelectorAll('rect')).map(e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
@@ -1084,6 +1300,7 @@ class Component extends DCLogic {
   geo() {
     if (this.G) return this.G;
     const g = build();
+    g.pSplit = (0.02 + (g.main.end.dist + 40) / (g.dMax + 160) * 0.6) * PC; g.PRs = PW + g.pSplit * (1 - PW); // the split keyframe as a raw hero fraction (g.PRc, the chip lighting, is set once chipP is known below)
     const segsAll = [];
     g.lines.forEach(l => { for (let k = 1; k < l.pts.length; k++) segsAll.push({ a: l.pts[k - 1], b: l.pts[k], l, k, pad: l.w / 2 + 10 }); });
     g.OUT.lines.forEach(l => segsAll.push({ a: l.pts[0], b: l.pts[1], l: null, pad: 22 }));
@@ -1115,6 +1332,7 @@ class Component extends DCLogic {
       parts.push(c); boxes.push({ x: c.x - 12, y: c.y - 12, w: c.w + 24, h: c.d + 24 });
     };
     g.targets.forEach(addPart);
+    [INFO.S, INFO.A, INFO.B].forEach(c => { if (near(c.x, c.y, c.w, c.d, 0)) console.warn('[hero] info module overlaps a trace', c); addPart(Object.assign({}, c)); });
     FIXED.forEach(c => { const cand = [[c.x, c.y]].concat(c.alts || []).find(p => free(p[0], p[1], c.w, c.d, 6) && !near(p[0], p[1], c.w, c.d, 0)); if (cand) addPart(Object.assign({}, c, { x: cand[0], y: cand[1] })); });
     const CYL = CY - 60; // centre of the three main lines (the bundle is laid out from CY - 60 with offsets +60, 0, -60)
     // USB-C power. A receptacle on the board's left edge, a plug + strain relief and a cable to a brick, all drawn in the board plane left of x = 0 (the far grid is 1150px below, so a wall is off screen: the brick's mains cord fades out toward the top left). Lit by the power phase (cu, before the board story), not by D. cabAt = the cu at which a part lights.
@@ -1254,6 +1472,7 @@ class Component extends DCLogic {
       if (free(x - 6, y - 6, 12, 12, 2) && !near(x - 6, y - 6, 12, 12, 0)) { holes.push({ x, y, r: 4.5, sw: 2.2 }); boxes.push({ x: x - 8, y: y - 8, w: 16, h: 16 }); }
     }
     const chipP = 0.02 + g.chipAt / (g.dMax + 160) * 0.6;
+    g.PRc = PW + chipP * PC * (1 - PW); // the chip lighting as a raw hero fraction: where scroll hands over to the autoplay
     PQ0 = (chipP + 0.14) * PC;
     const TX = 6, TY = 6, TW_ = BW / TX, TH_ = BH / TY;
     // Cable tiles: the off-board region left of the port, cut like the board (small planes), keeping only the tiles the cable or cord passes through.
@@ -1304,6 +1523,7 @@ class Component extends DCLogic {
     const PFX = { ic: 'U', mem: 'U', reg: 'U', ind: 'L', can: 'SH', xtal: 'Y', led: 'D', hdr: 'J', hdrv: 'J', ecap: 'C' };
     parts.forEach(c => {
       if (c.cabAt != null) return;
+      if (c.info) { shadow(c.x, c.y, c.w, c.d, c.h); return; } // information modules: a contact shadow only, no designator or outline
       if (c.kind === 'ecap') { const cx = c.x + c.w / 2, cy = c.y + c.d / 2, R = c.w / 2, o = 1.5 + c.h * 0.1; addS(shd, circD(cx + o, cy + o, R + 1), cx - R, cy - R, cx + R + o + 2, cy + R + o + 2); addS(silk, circD(cx, cy, R + 5), cx - R - 7, cy - R - 7, cx + R + 7, cy + R + 7); addS(silkF, 'M' + cx + ' ' + (cy - R - 5) + 'A' + (R + 5) + ' ' + (R + 5) + ' 0 0 1 ' + cx + ' ' + (cy + R + 5) + 'L' + cx + ' ' + (cy + R - 1) + 'A' + (R - 1) + ' ' + (R - 1) + ' 0 0 0 ' + cx + ' ' + (cy - R + 1) + 'z', cx, cy - R - 6, cx + R + 6, cy + R + 6); addS(silk, 'M' + (cx - R - 18) + ' ' + cy + 'h8M' + (cx - R - 14) + ' ' + (cy - 4) + 'v8', cx - R - 20, cy - 6, cx - R - 8, cy + 6); label(des('C'), c.x, c.y - 10, 9); return; }
       shadow(c.x, c.y, c.w, c.d, c.h);
       const m = c.kind === 'ic' || c.kind === 'mem' ? 17 : 4;
@@ -1350,6 +1570,8 @@ class Component extends DCLogic {
     g.mholes.forEach(h => h.tiles.forEach(ti => tiles[ti].mholes.push(h)));
     g.fids.forEach(h => h.tiles.forEach(ti => tiles[ti].fids.push(h)));
     const lit = (at) => D >= at;
+    // The three info modules light when the charge passes their `at` (scroll-driven, so they go dark again on the way back up); the pot's figure then scrambles in on its own clock (state.scr).
+    const onA = lit(INFO.A.at), ph = this.state.scr, infoOn = { A: onA, S: lit(INFO.S.at), B: lit(INFO.B.at) };
     g.fp.forEach(f => { const k = f.t + (lit(f.at) ? 'On' : 'Off'); f.tiles.forEach(ti => { tiles[ti][k] += f.s; }); });
     // Materials. Every part keeps its real material in two exposures: the dark one before the charge reaches it, the lit one after. Only metal (pads, leads, tin) takes the blue, and only the LED lens glows. Style strings are memoised per (kind, size, exposure).
     const mm = this.mm || (this.mm = {}), M = (k, f) => mm[k] || (mm[k] = f());
@@ -1365,9 +1587,13 @@ class Component extends DCLogic {
       hdr: { body: ['#161a26', '#1d2230'], ink: ['#000000', '#000000'], l: ['', ''] },
       hdrv: { body: ['#161a26', '#1d2230'], ink: ['#000000', '#000000'], l: ['', ''] }
     };
-    const COL = { usb: ['#2b3a58', '#4a5f85', '#2b3a58', '#58abf6'], tongue: ['#8ea2c4', '#b7c6e0', '#8ea2c4', '#b7c6e0'], plug: ['#161f36', '#273452', '#161f36', '#58abf6'], relief: ['#131b30', '#1f2a44', '#131b30', '#1f2a44'], brick: ['#1a2238', '#2b3754', '#1a2238', '#bfe0ff'], plate: ['#141c30', '#2b3754', '#141c30', '#2b3754'] };
+    const COL = { usb: ['#2b3a58', '#4a5f85', '#2b3a58', '#58abf6'], tongue: ['#8ea2c4', '#b7c6e0', '#8ea2c4', '#b7c6e0'], plug: ['#161f36', '#273452', '#161f36', '#58abf6'], relief: ['#131b30', '#1f2a44', '#131b30', '#1f2a44'], brick: ['#1a2238', '#2b3754', '#1a2238', '#bfe0ff'], plate: ['#141c30', '#2b3754', '#141c30', '#2b3754'], disp: ['#0e1629', '#1d2944', '#0d182f', '#58abf6'], sub: ['#101a2f', '#1f2c47', '#121c38', '#a497cc'] };
     const dress = (c, on) => M('p' + c.kind + c.w + 'x' + c.d + (on ? 1 : 0), () => {
       const m = MAT[c.kind];
+      if (c.kind === 'disp' || c.kind === 'sub') { // information modules: flat glass planes with the 2px rim the flash animation returns to
+        const col = COL[c.kind], rim = on ? col[3] : col[1];
+        return { top: on ? col[2] : col[0], tsh: 'inset 0 0 0 2px ' + rim, rim, south: '#0c1424', north: '#0a111f', east: '#0a111f', west: '#0a111f', mk: NONE, mk2: NONE, lb: 'display:none', l1: '', l2: '' };
+      }
       if (!m) { // the USB-C power group: tin shell and tongue, matte overmoulds with a sheen, ribbed strain relief, a brick with a seam and its LED
         const col = COL[c.kind], mb = on ? col[3] : col[1], tin = TIN(on), tinL = TINL(on);
         const matte = 'linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%,rgba(0,0,0,.22)),', bev = 'inset 1px 1px 0 rgba(255,255,255,.08),inset -1px -1px 0 rgba(0,0,0,.5)';
@@ -1428,9 +1654,9 @@ class Component extends DCLogic {
     });
     const parts = [], cans = [];
     g.parts.forEach(c => {
-      const on = c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), r = Math.min(c.r, c.w / 2, c.d / 2);
+      const on = c.info ? infoOn[c.info] : c.cabAt != null ? (c.kind === 'brick' ? cu >= 0.06 : cabS >= c.cabAt) : lit(c.at), r = Math.min(c.r, c.w / 2, c.d / 2);
       if (c.kind === 'ecap') { cans.push(Object.assign({ x: c.x, y: c.y, w: c.w, h: c.h, op: boardOp }, canSty(c, on))); return; }
-      parts.push(Object.assign({ x: c.x, y: c.y, w: c.w, d: c.d, h: c.h, r, wi: Math.max(0, c.w - 2 * r), di: Math.max(0, c.d - 2 * r), hm: c.h + 1, op: boardOp, zt: c.z ? 'translateZ(' + c.z + 'px)' : 'none' }, dress(c, on)));
+      parts.push(Object.assign({ x: c.x, y: c.y, w: c.w, d: c.d, h: c.h, r, wi: Math.max(0, c.w - 2 * r), di: Math.max(0, c.d - 2 * r), hm: c.h + 1, op: boardOp, zt: c.z ? 'translateZ(' + c.z + 'px)' : 'none', rim: 'transparent', flash: on && c.info ? '1' : '' }, dress(c, on)));
     });
     // Passives: tin end caps with a seam, then a black resistor body with a laser code, a tan ceramic MLCC, a SOT-23 or a diode with its cathode band.
     const SMDB = { res: ['#1a1f2c', '#272d3d'], mlcc: ['#7a776e', '#a49f93'], sot: ['#15181f', '#20242e'], diode: ['#262a34', '#363b47'] };
@@ -1447,31 +1673,25 @@ class Component extends DCLogic {
     g.main.lines.forEach(l => { const on = D >= l.d0 + l.len, v = { x: l.end[0] - 6, y: l.end[1] - 58, w: 26, h: 116, fill: on ? '#1a2a47' : '#121d33', stroke: on ? '#58abf6' : '#24324d' }; g.tileIdx(v.x, v.y, v.x + v.w, v.y + v.h).forEach(ti => tiles[ti].pads.push(v)); });
     const chipOn = D >= g.chipAt;
     const chip = { top: chipOn ? '#191c3a' : '#111a2e', rim: chipOn ? 'rgba(164,151,204,.4)' : '#22304a', south: '#0c1424', east: '#0a111f', ink: chipOn ? '#f3f1ec' : '#1f2d47', halo: chipOn ? '0 0 ' + (6 + 16 * done).toFixed(1) + 'px rgba(88,171,246,' + (0.3 + 0.35 * done).toFixed(2) + ')' : 'none', sub: chipOn ? '#a497cc' : '#1b2842' };
-    const pSplit = (0.02 + (g.main.end.dist + 40) / DT * 0.6) * PC, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
+    chip.live = chipOn ? '#8cc6ff' : '#1b2842';
+    // Information labels: geometry from INFO, ink by lit state (the chip's palette). i1 is the first frame's printed label beside the cable: always ink, nothing powers it.
+    const CYL = CY - 60, inkOf = (on) => ({ key: on ? '#a497cc' : '#1b2842', ink: on ? '#f3f1ec' : '#1f2d47', line: on ? '#2b3858' : '#1a2540' });
+    const lab = (c, on, z) => Object.assign({ x: c.x, y: c.y, w: c.w, h: c.d, zt: z ? 'translateZ(' + z + 'px)' : 'none' }, inkOf(on));
+    const i1 = { x: -470, y: CYL - 540, w: 420, h: 410 };
+    // Prize-pot figures: dark zeros until the module lights, dim zeros while waiting their turn in the scramble (scr = phase, see startScramble), ink once revealed.
+    const ia = Object.assign(lab(INFO.A, onA, INFO.A.h + 1), { num: !onA ? '#1f2d47' : ph >= 1 ? '#c9bfe8' : '#2b3858', halo: onA && ph >= 1 ? '0 0 18px rgba(164,151,204,0.45)' : 'none' });
+    this.onA = onA; // componentDidUpdate starts the module sequence when A lights, and resets it when A goes dark
+    const onB = infoOn.B, ib = Object.assign(lab(INFO.B, onB, INFO.B.h + 1), { glass: '#070b17', ghost: onB ? '#161c33' : '#0d1224', led: onB ? '#8cc6ff' : '#1a2238', led2: onB ? '#a497cc' : '#1a2238', halo: onB ? '0 0 14px rgba(88,171,246,0.6)' : 'none' });
+    const is = lab(INFO.S, infoOn.S, INFO.S.h + 1);
+    const pv = this.pageVals();
+    const kIn = lin(0, 0.03, PR), introOp = (1 - kIn).toFixed(3), introT = 'translateY(' + (-24 * kIn).toFixed(1) + 'px)';
+    const pSplit = g.pSplit, CX = CHIP.x + CHIP.w / 2, CCY = CHIP.y + CHIP.h / 2;
     const rp = (p) => PW + p * (1 - PW); // board-story P -> raw hero fraction
-    const K0 = [
-      [0.00, 400, CY, 2.2, 56, 0],
-      [pSplit, 600, CY, 2.0, 56, 0],
-      [pSplit + 0.2 * PC, 1200, CY + 140, 0.70, 55, 0],
-      ...CAM_LOOPS[CAM_LOOP](cp, PQ0, CX, CCY),
-      ...CAM_LANDINGS[CAM_LANDING](cp, PQ0, CX, CCY),
-      [0.70, 2480, CY, 1.4, 58, 36],
-      [0.80, 2760, CY, 1.1, 76, 68],
-      [0.972, 2800, CY, 0.8, 90, 90],
-      [1.00, 2800, CY, 0.8, 90, 90]
-    ];
-    // Power phase (PR 0..PW): open on the brick, cable and plug, then follow the charge to the port; K0[0] is where the board story used to start.
-    const pm = window.innerWidth < 720 ? 1.5 : 1; // phones: fit is width-bound, so the cable scene needs more zoom to read
-    const K = [[0, g.F0[0], g.F0[1], 0.85 * pm, 56, 0], [0.5 * PW, -360, CY - 80, 1.35 * pm, 56, 0], [0.8 * PW, -90, CY - 60, 1.85 * pm, 56, 0]].concat(K0.map(k => [rp(k[0])].concat(k.slice(1))));
-    const cam = (j) => {
-      let i = 0; while (i < K.length - 2 && PR > K[i + 1][0]) i++;
-      const k0 = K[Math.max(0, i - 1)], k1 = K[i], k2 = K[i + 1], k3 = K[Math.min(K.length - 1, i + 2)];
-      const h = k2[0] - k1[0], t = clamp01((PR - k1[0]) / h);
-      const m1 = i > 0 ? (k2[j] - k0[j]) / (k2[0] - k0[0]) * h : 0;
-      const m2 = i + 2 < K.length ? (k3[j] - k1[j]) / (k3[0] - k1[0]) * h : 0;
-      const t2 = t * t, t3 = t2 * t;
-      return (2 * t3 - 3 * t2 + 1) * k1[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[j] + (t3 - t2) * m2;
-    };
+    // Phone caption (CSS shows it under 720px only): the wide view's module text while the modules are lit and in frame, then the chip's date and registration line while the chip frame holds.
+    const winOp = (a, b) => Math.min(lin(a, a + 0.015, PR), 1 - lin(b - 0.03, b, PR));
+    const w2 = winOp(rp(0.02 + INFO.A.at / DT * 0.6), rp((cp + 0.065) * PC)), w3 = winOp(rp(PQ0), rp(0.70));
+    const cap = w3 > 0 ? { op: w3, big: HERO.dateLine.split(' · ')[0], small: regLine(Date.now()) + ' · tisb, bangalore' } : { op: w2, big: fmtINR(POT.total) + ' in prizes', small: 'finals ' + fmtDate(EVENT.finalsStart, true) + ' · doors ' + fmtTime(EVENT.finalsStart) + ' · ' + SUBEVENTS.length + ' sub-events' };
+    const K = this.camK(), cam = (j) => this.camEval(K, PR, j);
     const rx = Math.max(0, Math.min(90, cam(4))), rz = Math.max(0, Math.min(90, cam(5)));
     // Focus follows the charge from the brick to the split, so the camera never parks: on the cable a straight glide from the scene centre (F0) to the opening framing, pulled toward the charge mid-way; on the board the head plus a lead that shrinks to meet the pSplit keyframe (600, CY).
     let fx = cam(1), fy = cam(2);
@@ -1536,8 +1756,10 @@ class Component extends DCLogic {
       }
     }
     Object.assign(fl, L);
-    return { ...this.pageVals(), stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
+    return { ...pv, stars, heroRef: this.heroRef, hangRef: this.hangRef, glowRef: this.glowRef, ...Object.fromEntries(this.boxRefs.map((r, i) => ['box' + i + 'Ref', r])), stageRef: this.stageRef, camRef: this.camRef, markRef: this.markRef, edgeRef: this.edgeRef, fitRef: this.fitRef,
       tiles, bgFarRef: this.bgFarRef, bgNearRef: this.bgNearRef, parts, cans, smd, chip, camT, fitT, boardOp, matOp, glowOp,
+      heroH: (100 + 100 * (g.PRc * SV + 0.6 * (1 - AUTO_Q2))).toFixed(2) + 'vh', i1, ia, ib, is, introOp, introT, capOp: cap.op.toFixed(3), capBig: cap.big, capSmall: cap.small,
+      potARef: this.potARef, potScrText: ph >= 2 ? fmtINR(POT.total) : zeros(POT.total),
       fillW: g0.rear, rearT: 'translate3d(' + g0.jx + 'px,0,1px)', glowF: 'drop-shadow(0 0 ' + g0.glowBlur + 'px #58abf6)',
       hangX: g0.hangX, hangW: g0.hangW, hangOp: hand ? 0 : 1, chargeOp: g0.chargeOp, cA: g0.cA, cB: g0.cB, y0: 3 - g0.sp, y2: 71 + g0.sp, cy0: 11 - g0.sp, cy2: 79 + g0.sp, anchorLeft: g0.anchorX + 'px',
       neckX: g0.neckX, neckW: g0.neckW, neckH: g0.neckH, neckY0: g0.neckY0, neckY1: g0.neckY1, neckY2: g0.neckY2, pulseX: g0.pulseX, pulseOp: g0.pulseOp,

@@ -14,7 +14,8 @@ They run in any browser from `scripts/serve.py`. Keep the `<script src="./suppor
 head line exactly as is.
 
 ## The hero, in order
-The hero is 864vh. `PR` = raw scroll fraction (`y / (SV·vh)`, `SV = SV0 + PWV` = 6.4 + 0.64); the
+The hero's progress is a function of a hero-y (see "Playhead" below; up to the split it is the real
+scroll, then an autoplay clock, then the real scroll again). `PR` = hero-y fraction (`y / (SV·vh)`, `SV = SV0 + PWV` = 6.4 + 0.64); the
 first `PW` (= PWV/SV ≈ 0.09) of it is the USB-C power phase, and `P = lin(PW, 1, PR)` is the board
 story below, so every P-keyed timing (chipP, PQ0, the loop) is untouched by the phase. Camera
 keyframes for the phase are in PR; the board story's `K0` is remapped through `rp()`.
@@ -39,18 +40,98 @@ keyframes for the phase are in PR; the board story's `K0` is remapped through `r
 2. The chip lights (`chipP`, computed from geometry) → camera loop: drift left, lift,
    sweep right and down to a top-down view of the "TISB HACKS" chip (`PQ0`).
 3. P PQ0 → 1: the original page's bar machinery (`geo(q)` with q = lin(PQ0, 1, P)):
-   three bars grow out of the chip's right side (GEND), run to the board edge (EDGE),
+   three bars grow out of the chip's right side at one speed (`RH` px per q to `GENDU`, then a
+   speed-continuous ease-out over the last 66 px to the board edge, EDGE; until 6 Dec 2026 the
+   fill ran to GEND and a 2.5× faster smoothstep "run" followed, which read as a spew),
    hang off it and fall (L, DROP), snap, hand off (QHAND) to a flat overlay.
    Camera rolls to rotateX 90 / rotateZ 90 so the hang is head-on, and tracks the
    falling piece (`lift` uses `g0.anchorX`).
 4. q2 (0.6vh after the hero): pinwheel — bars become the logo, wordmark fades in.
    Then the logo flows onto the info boxes as brackets.
 
-Camera loop onto the chip is switchable: `CAM_LOOP` = 'early' (current: drift + lift begin
-before the chip lights, on an arc) or 'classic' (the path up to 25 Nov 2026); both keyframe sets
-live in `CAM_LOOPS` next to it, so a revert is a one-word change. The landing at PQ0 is switchable
-too: `CAM_LANDING` = 'drift' (current: keeps the loop's momentum, swings past the chip, settles
-with rotateX 10 / rotateZ 8) or 'flat' (stop over the chip, straight down). Advait signed off the
+Information beats (27 Nov 2026, Advait's call: keep the hero, make three frames carry facts).
+`landing/Scaffold-2026-11-27-hero.dc.html` and tag `scaffold-2026-11-27-hero` are the page
+before them. Copy lives in `HERO`, geometry in `INFO`; every figure is read from EVENT / PRIZES /
+POT, nothing is typed twice. (a) First frame: `.pg-intro`, the page's only H1, flat HTML over the
+scene bottom-left on the nav's left edge (eyebrow, name, claim, the nav's CTA), fades with the
+scroll pill over PR 0–0.03; plus a printed "open to" spec label (grades / teams / entry) in the
+board plane right of the cable at x −470..−50, always ink, nothing powers it. (b) Widest view
+(2.2–3.0 screens): three modules, parts of kind `disp` / `sub` that light when the charge
+distance D reaches their `at` (a part lights at P = PC·(0.02 + at/DT·0.6)): `INFO.A`, a display
+module with the prize pot (geometry: see Playhead below), lit at D 1580 by scroll (as the charge
+runs along the bundle on its top edge); `INFO.S`, the three sub-events (name, band, start) in the pocket under the top bundle at
+x 716..1166, y 720..1160, lit at 2350 (≈2.3); `INFO.B`, an LED clock module with the finals date
+and doors time below the chip, lit at 2750 (≈2.5); the chip lights at 3765 (≈3.5). The FIXED mem
+(1000,960), mem (1000,1560) and ic (1440,1720) were removed for them; `geo()` warns in the
+console if a module sits within a trace's clearance and registers them in `boxes` so smd and vias
+keep clear. Its figure sits as dark zeros (`zeros()`, ₹0,00,000) until A lights; then `startScramble`
+(from componentDidUpdate, once per page load, not scroll-driven) runs a timed sequence through
+refs, TextScramble-style with random 0/1 glyphs re-drawn every 50 ms so the binary reads: a 0.3 s
+beat with the box lit, the pot unscrambles over 0.8 s. `state.scr` is the phase (0 dormant, 1 scrambling, 2 done, 3 sub-events lit, 4 clock lit); the
+hook's count-up uses the same ref-writing pattern. Reduced motion shows the figures at once. Advait may yet prefer a count-up here instead. (c) Chip frame: the
+face's sub-line is the date + a live registration line (`regLine`). Nothing else is printed
+around the chip (a timeline legend there was tried and dropped: no timeline on the board). Labels
+are small flat text planes, dimmed per leaf with `boardOp`, lit by a colour switch (never opacity
+on a 3D parent). Phones (<720px): the facts join the flat block, and `.pg-cap` shows the module
+text / the chip's lines as a caption while each is on screen.
+
+Playhead (28 Nov 2026, revised 6 Dec 2026, Advait's calls). Scroll drives the hero, lines, camera
+pull-out and the three modules lighting, until the chip lights; from there it runs itself to the
+logo frame. `ph(y)` maps the real position to the hero-y every state read goes through: real y up
+to `yAuto` (the chip lighting, `g.PRc·SV·vh`, ≈3.25 screens), the autoplay's own value from there
+to `yLogo` (the logo frame, q2 = `AUTO_Q2` = 0.8), and `yLogo + (y − yAuto)` after. So the hero
+section is `100vh + yAuto + 0.12vh` tall (`heroH`): the autoplayed dive, bars and logo cost no
+scroll. Crossing yAuto the first time calls `startAuto`: one anime.js `createTimeline` (vendored
+`landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.u` 0→1 over `AUTO.cam` (5.2 s) with
+`trapEase(AUTO.ramp)` (sine² ramps over the first 30% and last 10% of the time, constant speed
+between; inOutSine until 6 Dec evening peaked at the chip and decelerated through the whole bars
+phase), then 1→2 over `AUTO.logo` (1.4 s, linear); `onUpdate` derives `auto.y`
+and feeds `heroVals`. u is VISUAL distance, not P: `camTable()` samples the motion from the chip
+lighting to P = 1 and measures it in screen pixels: the camera (focus travel at the current scale,
+zoom and rotation as the drift of the frame's edge, each ≈ vh/2 per unit, plus the fall-tracking
+lift) and, from PQ0, the bars (head along the board × `AUTO.barW[0]` = 2, hung/fallen length ×
+`AUTO.barW[1]` = 1.1, the flat group's slide), combined per step as a 4-norm (≈ the larger, so the
+pace is set by whatever moves most: with the camera alone in the table the playhead raced wherever
+the camera was calm and the lines spewed out). The per-step rate is Gaussian-smoothed over
+±0.015 P before accumulating, so where one motion ends as another begins (zoom and tilt stop at
+the chip while the pan carries on) the shares swap over ~10 frames instead of one. `T.at(L)`
+inverts it. So the perceived speed follows one profile however unevenly the keyframes are spaced,
+with no jump at the dive/bars boundary (the 6 Dec recordings showed a dip then a jolt there when
+the dive and bars were separate tweens). The dive (to PQ0) is ≈32% of the distance, ≈2.1 s; the
+head then runs ≈11 px/frame at 1500×900 for ≈1.6 s, the fall builds to ≈20 px/frame; the
+camera is at rest at P = 1 (held keyframes), so the logo segment joins cleanly. `AUTO.debug`
+logs the dive's share. The spline itself (`camK()` keyframes, `camEval()` Hermite) is shared with
+renderVals; the scroll-driven stretch still maps scroll to P directly. while it runs the page is locked (wheel/touch/scroll keys
+swallowed, a scroll that slips through is clamped back to yAuto in `onScroll`; a jump over 3vh,
+the skip button or a nav link, ends it via `finishAuto`). A restored position past the mark and
+reduced motion count as already played. Scrolling back above the mark re-arms it, so the next
+crossing replays; the frame jumps from the logo to the chip there, by design. Camera: `WIDE` =
+`[1400, CY + 340, 0.56, 55, 0]` at `pSplit + 0.11` (the bundle under the pot is the last thing in
+frame at the bottom), held by `CAM_LOOP` = 'arc' until the chip lights; `cam()` uses interval-weighted (Bessel) tangents that are zero at an extremum or a hold: two
+equal keyframes are a true standstill and a turn never overshoots, capped at 3× the chord
+(Fritsch–Carlson; the cap was dropped on 6 Dec because it made the P-speed dip at keyframes, and
+re-added that evening once the visual-distance pacing made such dips invisible: without it the
+focus overshot the last x step, 2760 → 2800 after 2480 → 2760, and reversed, a jolt in the
+4.47 pm recording). The landing is `CAM_LANDING` = 'arc' (the chip keyframe alone: the arc's last
+sample glides into it; 'glide' approached from the left with 'hold'; 'drift' swung past and back, two reversals = jolts). Modules light by the charge distance D, i.e. by scroll: the pot at 1580 (≈1.8 screens,
+just after the camera reaches the wide view), the sub-events module at 2300 (≈2.3), the clock at
+3000 (≈2.7), the chip at 3765. When the pot lights, `startSeq` runs its scramble on its own clock
+(a 0.3 s beat, 0.8 s of 0/1 glyphs redrawn every 50 ms; `state.scr` 0 dormant, 1 scrambling,
+2 done; `resetSeq` on the way back up). Each module's face flares its rim when it lights
+(`pgflash`). Layout for this: the middle bundle M1 is straight, BA runs along the pot's top edge to
+an IC right of it, SB crosses the board at y 2339; the sub-events module is at x 740..1580,
+y 1310..1760 and the pot (one figure, the total) at y 1870..2170.
+
+Camera loop onto the chip is switchable: `CAM_LOOP` = 'arc' (current since the evening of 6 Dec
+2026: the same left-lift-right loop as 'hold', but eight samples every 30° of one ellipse round
+(1400, CY + 110), 390 × 230, whose bottom is WIDE, ending at 300° so the last segment glides into
+the chip at 18°; the focus direction turns ≤ 3°/frame everywhere), 'hold' (28 Nov–6 Dec: three
+hand-placed points; its left apex was a hairpin, 116° in 0.15 s), 'early' (drift + lift
+begin before the chip lights, on an arc; current 25–28 Nov) or 'classic' (the path up to 25 Nov
+2026); all keyframe sets live in `CAM_LOOPS` next to it, so a revert is a one-word change. The landing at PQ0 is switchable
+too: `CAM_LANDING` = 'arc' (the chip keyframe alone, rotateX 10 / rotateZ 8, for the 'arc' loop),
+'glide' (6 Dec, with 'hold': approaches the chip from the left, every axis monotone), 'drift'
+(swings past the chip and back; 28 Nov–6 Dec) or 'flat' (stop over the chip, straight down). Advait signed off the
 'early' loop keyframes on 25 Nov 2026: do not change them.
 Camera: one Hermite spline through `K` keyframes `[P, x, y, zoom, rotateX, rotateZ]`
 in `renderVals()`; `camT` rotates the 2800×2600 board around the focus point,
