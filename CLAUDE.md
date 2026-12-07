@@ -82,7 +82,7 @@ to `yAuto` (the chip lighting, `g.PRc·SV·vh`, ≈3.25 screens), the autoplay's
 to `yLogo` (the logo frame, q2 = `AUTO_Q2` = 0.8), and `yLogo + (y − yAuto)` after. So the hero
 section is `100vh + yAuto + 0.12vh` tall (`heroH`): the autoplayed dive, bars and logo cost no
 scroll. Crossing yAuto the first time calls `startAuto`: one anime.js `createTimeline` (vendored
-`landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.u` 0→1 over `AUTO.cam` (5.2 s) with
+`landing/anime.umd.min.js`, UMD global `anime`) tweens `auto.u` 0→1 over `AUTO.cam` (4.86 s; 5.2 s until 7 Dec 2026, see `growK` below) with
 `trapEase(AUTO.ramp)` (sine² ramps over the first 30% and last 10% of the time, constant speed
 between; inOutSine until 6 Dec evening peaked at the chip and decelerated through the whole bars
 phase), then 1→2 over `AUTO.logo` (1.4 s, linear); `onUpdate` derives `auto.y`
@@ -97,8 +97,13 @@ the camera was calm and the lines spewed out). The per-step rate is Gaussian-smo
 the chip while the pan carries on) the shares swap over ~10 frames instead of one. `T.at(L)`
 inverts it. So the perceived speed follows one profile however unevenly the keyframes are spaced,
 with no jump at the dive/bars boundary (the 6 Dec recordings showed a dip then a jolt there when
-the dive and bars were separate tweens). The dive (to PQ0) is ≈32% of the distance, ≈2.1 s; the
-head then runs ≈11 px/frame at 1500×900 for ≈1.6 s, the fall builds to ≈20 px/frame; the
+the dive and bars were separate tweens). The head's run from the chip to the lip (PQ0 → QB) is
+counted at 1/`AUTO.growK` (= 1.175) of its measured distance, so the playhead crosses it 17.5%
+faster than the rest (7 Dec 2026, Advait: the lines should leave the chip 15–20% quicker; the
+camera rolls through the same stretch, so lightening `barW[0]` alone moved it only 7%), and cam
+was shortened by the time saved so the dive and the fall kept their pace; the smoothing eases
+the speed change over a few frames. The dive (to PQ0) is ≈34% of the distance, ≈2.1 s; the
+head then runs ≈13 px/frame at 1500×900 for ≈1.5 s (1.8 s before growK), the fall builds to ≈20 px/frame; the
 camera is at rest at P = 1 (held keyframes), so the logo segment joins cleanly. `AUTO.debug`
 logs the dive's share. The spline itself (`camK()` keyframes, `camEval()` Hermite) is shared with
 renderVals; the scroll-driven stretch still maps scroll to P directly. while it runs the page is locked (wheel/touch/scroll keys
