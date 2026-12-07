@@ -72,12 +72,12 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .sp-why__n{font-family:var(--font-subhead);font-size:40px;line-height:1;font-weight:700;color:var(--accent)}
 .sp-why h3{margin:0;font-family:var(--font-display);font-size:clamp(22px,2.6vw,32px);line-height:1.2;font-weight:600;color:var(--ink)}
 .sp-why p{margin:0;color:var(--ink-muted);font-size:16px;line-height:26px;max-width:52ch}
-/* Your brand on our stage: the input, then six mockups. */
+/* Your brand on our stage: the input, then four mockups. */
 .sp-brand{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;margin-bottom:32px}
 .sp-brand .th-field{flex:1 1 280px;max-width:420px}
 .sp-file{display:flex;flex-direction:column;gap:8px}
 .sp-file input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.sp-mocks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sp-mocks{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .sp-mock{display:flex;flex-direction:column;gap:12px}
 .sp-mock__fr{position:relative;aspect-ratio:16/10;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
 .sp-mock b{font-family:var(--font-subhead);font-size:17px;line-height:24px;font-weight:600;color:var(--ink)}
@@ -102,26 +102,6 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .sp-banner__t .sp-logoimg{height:28px;width:140px;max-width:100%;background-position:left center}
 .sp-banner__logo{width:44px;height:44px;flex:none}
 .sp-pole{position:absolute;left:8%;right:8%;top:16%;height:2px;background:var(--line-strong)}
-/* c) lanyard and badge */
-.sp-lan{position:absolute;left:50%;top:0;width:22%;height:40%;transform:translateX(-50%);background:var(--primary);display:flex;align-items:center;justify-content:center;overflow:hidden;clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
-.sp-lan span{writing-mode:vertical-rl;font-family:var(--font-ui);font-size:8px;letter-spacing:.14em;color:#f3f1ec;white-space:nowrap;font-weight:600;opacity:.9}
-.sp-badge{position:absolute;left:50%;top:37%;width:44%;height:60%;transform:translateX(-50%);background:var(--paper);color:var(--navy);border-radius:6px;padding:5% 6%;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;overflow:hidden;box-shadow:0 14px 30px -14px #000}
-.sp-badge::before{content:"";width:16px;height:5px;border-radius:3px;background:var(--navy);opacity:.25;margin:0 auto 4px}
-.sp-badge .e{font-family:var(--font-mono);font-size:7px;letter-spacing:.08em;color:#6350a1}
-.sp-badge .n{font-family:var(--font-subhead);font-size:clamp(11px,1.1vw,14px);line-height:1.1;font-weight:700}
-.sp-badge .t{font-size:8px;line-height:1.4;color:#3b4660;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-badge__foot{margin-top:auto;padding-top:4px;border-top:1px solid #0b152626;display:flex;align-items:center;gap:4px;min-width:0}
-.sp-badge__foot .sp-brandname{font-size:9px;color:var(--navy)}
-.sp-badge__foot .e{font-size:6px}
-.sp-badge__foot .sp-logoimg{height:14px;width:60%;background-position:left center}
-/* d) T-shirt */
-.sp-tee{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.sp-tee svg{height:88%;width:auto;overflow:visible}
-.sp-tee__chest{position:absolute;left:50%;top:33%;transform:translateX(-50%);width:34%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
-.sp-tee__chest .h{font-family:var(--font-display);font-size:clamp(9px,.9vw,12px);font-weight:700;color:var(--paper);letter-spacing:.02em}
-.sp-tee__chest .e{font-family:var(--font-mono);font-size:6px;letter-spacing:.1em;color:var(--lilac)}
-.sp-tee__chest .sp-brandname{font-size:clamp(9px,.95vw,12px);color:var(--sky-text)}
-.sp-tee__chest .sp-logoimg{height:22px;width:90px}
 /* e) the website's sponsor strip */
 .sp-site{position:absolute;inset:0;padding:10% 8%;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#0b1526,#101b30)}
 .sp-site__nav{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:10px;font-weight:700;color:var(--paper)}
@@ -239,7 +219,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   .sp-hero{padding:0 0 24px;grid-template-columns:1fr 1fr;gap:32px}
   .sp-tier,.sp-tier--platinum{box-shadow:none}
   #tiers{break-before:page}
-  .sp-mocks{grid-template-columns:repeat(3,1fr);gap:12px}
+  .sp-mocks{grid-template-columns:repeat(2,1fr);gap:12px}
   .pg-band{padding:24px;grid-template-columns:1fr;border-color:#ddd8e8}
   a{color:inherit}
 }
@@ -315,12 +295,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div class="sp-mocks">
 <div class="sp-mock rv" data-i="2"><div class="sp-mock__fr"><div class="sp-stage" role="img" aria-label="The 2026 opening ceremony with your brand on the stage screen"><div class="sp-screen"><span class="e">tisb hacks 2027</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if><span class="e">presenting partner</span></div></div></div><b>The stage screen</b><small>Every ceremony, every demo, every photo of the day.</small></div>
 <div class="sp-mock rv" data-i="3"><div class="sp-mock__fr"><div class="sp-pole"></div><div class="sp-banner"><div class="sp-banner__t"><span class="e">30 jan 2027 · tisb, bangalore</span><span class="h">Welcome to TISB Hacks 2027</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">Powered by {{ brandShown }}</span></sc-if></div><img class="sp-banner__logo" src="assets/logo.svg" alt=""></div></div><b>The entrance banner</b><small>The first thing every participant and parent sees on arrival.</small></div>
-<div class="sp-mock rv" data-i="4"><div class="sp-mock__fr"><div class="sp-lan"><span>{{ brandUpper }} · TISB HACKS 2027 · {{ brandUpper }}</span></div><div class="sp-badge"><span class="e">participant</span><span class="n">Aarav S.</span><span class="t">Team Null Pointers · Seniors</span><div class="sp-badge__foot"><span class="e">with</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if></div></div></div><b>Lanyards and badges</b><small>Worn all day, in every photo.</small></div>
-<div class="sp-mock rv" data-i="5"><div class="sp-mock__fr"><div class="sp-tee"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M62 18 L84 8 Q100 28 116 8 L138 18 L178 44 L158 72 L142 62 L142 188 L58 188 L58 62 L42 72 L22 44 Z" fill="#132038" stroke="#607090" stroke-width="1.5" stroke-linejoin="round"/><path d="M84 8 Q100 28 116 8" fill="none" stroke="#607090" stroke-width="1.5"/></svg><div class="sp-tee__chest"><img src="assets/logo.svg" alt="" width="26" height="26"><span class="h">TISB HACKS 2027</span><span class="e">powered by</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if></div></div></div><b>The event T-shirt</b><small>Worn on the day and long after it.</small></div>
-<div class="sp-mock rv" data-i="6"><div class="sp-mock__fr"><div class="sp-site"><div class="sp-site__nav"><img src="assets/logo.svg" alt="">TISB Hacks 2027<i></i></div><span class="sp-site__e">sponsors</span><p class="sp-site__h">Sponsors</p><div class="sp-site__row"><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if><span>Sponsor</span><span>Sponsor</span><span>Sponsor</span></div></div></div><b>The website</b><small>On the landing page from the day you confirm, and on every registration page.</small></div>
-<div class="sp-mock rv" data-i="7"><div class="sp-mock__fr"><div class="sp-cert"><span class="e">certificate of partnership</span><span class="h">TISB Hacks 2027</span><span class="e" style="margin-top:4px">presented to</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if><span class="t">The International School Bangalore · 30 Jan 2027</span><img class="seal" src="assets/logo.svg" alt=""></div></div><b>The partnership certificate</b><small>Presented on stage at the closing ceremony, for your office wall.</small></div>
+<div class="sp-mock rv" data-i="4"><div class="sp-mock__fr"><div class="sp-site"><div class="sp-site__nav"><img src="assets/logo.svg" alt="">TISB Hacks 2027<i></i></div><span class="sp-site__e">sponsors</span><p class="sp-site__h">Sponsors</p><div class="sp-site__row"><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if><span>Sponsor</span><span>Sponsor</span><span>Sponsor</span></div></div></div><b>The website</b><small>On the landing page from the day you confirm, and on every registration page.</small></div>
+<div class="sp-mock rv" data-i="5"><div class="sp-mock__fr"><div class="sp-cert"><span class="e">certificate of partnership</span><span class="h">TISB Hacks 2027</span><span class="e" style="margin-top:4px">presented to</span><sc-if value="{{ hasLogo }}"><div class="sp-logoimg" role="img" aria-label="Your logo" style="background-image:url({{ logo }})"></div></sc-if><sc-if value="{{ noLogo }}"><span class="sp-brandname">{{ brandShown }}</span></sc-if><span class="t">The International School Bangalore · 30 Jan 2027</span><img class="seal" src="assets/logo.svg" alt=""></div></div><b>The partnership certificate</b><small>Presented on stage at the closing ceremony, for your office wall.</small></div>
 </div>
-<p class="sp-mocknote">The stage, badge and T-shirt are illustrations; the stage photo is from our 2026 finals. Final placements and sizes are confirmed with each sponsor. Your logo stays in your browser: nothing on this page is uploaded.</p>
+<p class="sp-mocknote">The stage and banner are illustrations; the stage photo is from our 2026 finals. Final placements and sizes are confirmed with each sponsor. Your logo stays in your browser: nothing on this page is uploaded.</p>
 </div>
 </section>
 
@@ -391,7 +369,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <p class="th-eyebrow">interested? let's talk</p>
 <h2 class="display-lg" style="margin:0">Say hello.</h2>
 <p class="body pg-muted">Pick a tier, add a few details and press the button. It opens an email to our hackathon lead with everything filled in, so it reaches him directly.</p>
-<p class="sp-deadline"><span class="th-notice__dot" style="background:var(--sky);margin-top:6px"></span><span><b>Confirm by {{ confirmBy }}</b> to be on the T-shirts and banners. Later is fine for everything else.</span></p>
+<p class="sp-deadline"><span class="th-notice__dot" style="background:var(--sky);margin-top:6px"></span><span><b>Confirm by {{ confirmBy }}</b> to be on the banners. Later is fine for everything else.</span></p>
 <div class="sp-contact"><b>{{ contactName }}</b><span>{{ contactRole }}</span><span>The International School Bangalore</span><a href="mailto:{{ email }}">{{ email }}</a></div>
 <div class="sp-noprint" style="margin-top:12px"><button class="th-btn th-btn--ghost" type="button" onclick="{{ printPage }}">Download as PDF</button></div>
 <p class="sp-printonly pg-muted" style="font-size:13px">Live page with the interest form: {{ pageUrl }}</p>
@@ -432,18 +410,18 @@ const EVENT = {
   finals: '30 Jan 2027', buildWeek: '23–29 Jan 2027', regOpens: '1 Dec 2026' // PLACEHOLDER dates as on Main.dc.html
 };
 const SPONSOR = {
-  confirmBy: '10 Jan 2027',                    // PLACEHOLDER: print deadline for T-shirts and banners
+  confirmBy: '10 Jan 2027',                    // PLACEHOLDER: print deadline for the banners
   contact: { name: 'Advait Razdan', role: 'Hackathon Lead, TISB Hacks 2027', email: EVENT.email },
   // id, name, price, slots, taken, one line, headline perks. Advait, 27 Nov 2026: Silver 20k, Gold 40k, Platinum 75k.
   tiers: [
-    ['platinum', 'Platinum', 75000, 1, 0, 'The presenting partner.', ['"TISB Hacks 2027, presented by you" on the stage screen, the banner and the site', 'A five-minute slot at the opening ceremony', 'Your own challenge track, with a prize you name', 'A seat on the final-round judging panel', 'Logo on T-shirts, lanyards, certificates and every social post', 'A mentor session with the teams in build week', 'A table at the finals']],
-    ['gold', 'Gold', 40000, 2, 0, 'Your product, in their hands.', ['Logo on the banner, lanyards, T-shirts, the site and social posts', 'A challenge track, or one sub-event named after you', 'A seat on the prelims judging panel', 'A mentor session with the teams in build week']],
+    ['platinum', 'Platinum', 75000, 1, 0, 'The presenting partner.', ['"TISB Hacks 2027, presented by you" on the stage screen, the banner and the site', 'A five-minute slot at the opening ceremony', 'Your own challenge track, with a prize you name', 'A seat on the final-round judging panel', 'Logo on certificates and every social post', 'A mentor session with the teams in build week', 'A table at the finals']],
+    ['gold', 'Gold', 40000, 2, 0, 'Your product, in their hands.', ['Logo on the banner, the site and social posts', 'A challenge track, or one sub-event named after you', 'A seat on the prelims judging panel', 'A mentor session with the teams in build week']],
     ['silver', 'Silver', 20000, 4, 0, 'Be in the room.', ['Logo on the entrance banner, the site and social posts', 'A thank-you from the stage at the opening and the prizes', 'A place on the sponsor wall']]
   ],
   // The full comparison: label, then one cell per tier (true, false or text).
   matrix: [
     ['Logo on the entrance banner', true, true, true], ['Logo on the website and social posts', true, true, true], ['Thank-you from the stage', true, true, true],
-    ['Post-event report with photos and numbers', true, true, true], ['Logo on lanyards and badges', true, true, false], ['Logo on the event T-shirt', true, true, false],
+    ['Post-event report with photos and numbers', true, true, true],
     ['Mentor session in build week', true, true, false], ['Judging seat', 'Final round', 'Prelims', false], ['Your own challenge track', 'With a prize you name', 'Yes', false],
     ['Naming', 'Presenting partner', 'One sub-event', false], ['Opening-ceremony slot', '5 minutes', false, false], ['Logo on certificates', true, false, false], ['A table at the finals', true, false, false]
   ],
@@ -455,26 +433,26 @@ const SPONSOR = {
     ['A sub-event, powered by you', 10000, 'Code It Out, the UI/UX Challenge or Decipher: its three prizes and your name on it all day.'],
     ['Gifts for the judges and chief guest', 7663, 'Five judges and a chief guest. Your product, if it fits.'],
     ['Certificates, standees and print', 5340, 'Every participant takes a certificate home.'],
-    ['In kind', null, 'Cloud credits, devices, swag, snacks or prizes. Tell us what you have and we\'ll find its place.']
+    ['In kind', null, 'Cloud credits, devices, snacks or prizes. Tell us what you have and we\'ll find its place.']
   ],
   budget2026: [['Prize money', 107000], ['Food', 30000], ['Gifts for judges and the chief guest', 7663], ['Standees and certificates', 5340], ['Transport and stationery', 5000]], // Budget.xlsx, total ₹1,55,003
   stats2026: [[150, 'students on finals day', '~'], [107000, 'in cash prizes', '₹'], [3, 'sponsors behind it', ''], [null, 'grades 6–12, from schools across Bangalore', '']] // first value is approximate (Advait, 27 Nov 2026)
 };
 const WHY = [
-  ['Brand visibility', 'Your logo on stage, on banners, on T-shirts and across our channels before, during and after the event.'],
+  ['Brand visibility', 'Your logo on stage, on banners and across our channels before, during and after the event.'],
   ['Early talent', 'Meet driven students early. Mentor teams, judge demos and see first-hand who builds what.'],
   ['Your product, in use', 'Set a challenge around your API, platform or problem space and watch teams build on it for a week.'],
   ['Community impact', 'A visible, local commitment to STEM education in Bangalore that fits naturally within CSR goals.']
 ];
 const PHASES = [
   ['before · ' + EVENT.regOpens.toLowerCase() + ' → 22 jan', 'Before', ['Announcement post and your logo on the site the day you confirm', 'Your challenge brief goes to every registered team', 'Logo on everything we print']],
-  ['during · ' + EVENT.buildWeek.toLowerCase() + ', finals ' + EVENT.finals.toLowerCase(), 'During', ['A mentor session with the teams in build week', 'Banner, lanyards and T-shirts on finals day', 'A seat on the judging panel and a thank-you from the stage']],
+  ['during · ' + EVENT.buildWeek.toLowerCase() + ', finals ' + EVENT.finals.toLowerCase(), 'During', ['A mentor session with the teams in build week', 'The banner on finals day', 'A seat on the judging panel and a thank-you from the stage']],
   ['after · feb 2027', 'After', ['Results post with the winners and your logo', 'A post-event report: photos, numbers, what the teams built', 'A thank-you from the teams, and first call on 2028']]
 ];
 const FAQ = [
   ['Who do we invoice, and does GST apply?', 'The International School Bangalore raises the invoice, and GST applies on top of the tier amount. You get a tax invoice and a receipt from the school.'],
-  ['Can we sponsor in kind?', 'Yes. Cloud credits, devices, swag, food and prizes all count, on their own or alongside a tier. Tell us what you have on the form and we\'ll find its place.'],
-  ['By when do you need our logo?', 'Confirm by ' + SPONSOR.confirmBy + ' so your logo makes it onto the T-shirts and banners. Later is fine for the site, the stage screen and social posts. Send a vector file (SVG or PDF) if you have one.'],
+  ['Can we sponsor in kind?', 'Yes. Cloud credits, devices, food and prizes all count, on their own or alongside a tier. Tell us what you have on the form and we\'ll find its place.'],
+  ['By when do you need our logo?', 'Confirm by ' + SPONSOR.confirmBy + ' so your logo makes it onto the banners. Later is fine for the site, the stage screen and social posts. Send a vector file (SVG or PDF) if you have one.'],
   ['Can our team mentor or judge?', 'Platinum and Gold include a mentor session in build week and a seat on a judging panel. Silver sponsors are welcome at the finals as guests.'],
   ['Is there category exclusivity?', 'Platinum is one slot, so it is exclusive by definition. We don\'t promise exclusivity on Gold or Silver. If it matters to you, say so on the form and we\'ll talk.'],
   ['What reach should we expect?', 'About 150 students came to the 2026 finals, with their teachers and parents. 2027 is open to schools across Bangalore, so we expect more. We report the actual numbers to every sponsor after the event.'],

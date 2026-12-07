@@ -221,8 +221,9 @@ Separate pages: `Rules.dc.html`, `AIPolicy.dc.html` (same nav/footer, static).
 The page Advait sends to a prospective sponsor. Plan and rationale: `docs/sponsors-plan.md`.
 Order: hero (headline, pitch, CTAs, slots-open pill, the `tisb-hack init --sponsor` terminal)
 → 2026 in numbers (count-ups) → photo marquee → why (four numbered statements) → your brand
-on our stage (name input + logo file → six mockups: stage screen on the 2026 photo, banner,
-lanyard, T-shirt, website strip, certificate) → before/during/after stepper → tiers (Platinum
+on our stage (name input + logo file → four mockups: stage screen on the 2026 photo, banner,
+website strip, certificate; the lanyard and T-shirt mockups and every merch perk were removed on
+7 Dec 2026, Advait's call) → before/during/after stepper → tiers (Platinum
 ₹75,000 ×1, Gold ₹40,000 ×2, Silver ₹20,000 ×4, GST on top, school invoices; `Compare
 everything` matrix) → line items from Budget.xlsx → where the money goes (2026 stacked bar)
 → sponsor FAQ → interest form → footer.
