@@ -220,8 +220,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <defs><linearGradient id="cordG" gradientUnits="userSpaceOnUse" x1="-940" y1="680" x2="-1250" y2="420"><stop offset="0" stop-color="#253150"></stop><stop offset="1" stop-color="#253150" stop-opacity="0"></stop></linearGradient></defs>
 <sc-for list="{{ tile.lines }}" as="l" hint-placeholder-count="0"><path d="{{ l.d }}" fill="none" stroke="{{ l.c }}" stroke-width="{{ l.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for>
 <sc-for list="{{ tile.segs }}" as="s" hint-placeholder-count="0"><line x1="{{ s.x1 }}" y1="{{ s.y1 }}" x2="{{ s.x2 }}" y2="{{ s.y2 }}" stroke="#58abf6" stroke-width="{{ s.w }}" stroke-linecap="round" opacity="{{ s.op }}"></line></sc-for>
-<path d="{{ tile.padOff }}" fill="#2c3852"></path><path d="{{ tile.padOn }}" fill="#58abf6"></path>
-<path d="{{ tile.leadOff }}" fill="#5a6782"></path><path d="{{ tile.leadOn }}" fill="#9ec4f0"></path>
+<path d="{{ tile.padOff }}" fill="#2c3852"></path><path d="{{ tile.padOn }}" fill="none" stroke="#58abf6" stroke-width="6" stroke-linejoin="round" opacity="0.35"></path><path d="{{ tile.padOn }}" fill="#8cc6ff"></path>
+<path d="{{ tile.leadOff }}" fill="#5a6782"></path><path d="{{ tile.leadOn }}" fill="#b9dcff"></path>
 <path d="{{ tile.kneeOff }}" fill="#3a455e"></path><path d="{{ tile.kneeOn }}" fill="#6f93c4"></path>
 <sc-for list="{{ tile.pads }}" as="pd" hint-placeholder-count="0"><rect x="{{ pd.x }}" y="{{ pd.y }}" width="{{ pd.w }}" height="{{ pd.h }}" rx="6" fill="{{ pd.fill }}" stroke="{{ pd.stroke }}" stroke-width="2"></rect></sc-for>
 <sc-for list="{{ tile.heads }}" as="hd" hint-placeholder-count="0"><circle cx="{{ hd.x }}" cy="{{ hd.y }}" r="{{ hd.r }}" fill="#ffffff" opacity="{{ hd.o }}"></circle></sc-for>
@@ -230,7 +230,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 
 <sc-for list="{{ smd }}" as="s" hint-placeholder-count="0">
 <div style="position:absolute;left:{{ s.x }}px;top:{{ s.y }}px;width:{{ s.w }}px;height:{{ s.h }}px;transform-style:preserve-3d">
-<div style="position:absolute;left:0;top:0;width:{{ s.w }}px;height:{{ s.h }}px;border-radius:1.5px;background:{{ s.top }};box-shadow:{{ s.tsh }};transform:translateZ({{ s.z }}px);backface-visibility:hidden;opacity:{{ s.op }};overflow:hidden"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:{{ s.fs }}px;line-height:1;letter-spacing:.04em;color:{{ s.ink }};writing-mode:{{ s.wm }};-webkit-text-size-adjust:none;pointer-events:none">{{ s.txt }}</div></div>
+<div style="position:absolute;left:0;top:0;width:{{ s.w }}px;height:{{ s.h }}px;border-radius:1.5px;background:{{ s.top }};box-shadow:{{ s.tsh }};transform:translateZ({{ s.z }}px);backface-visibility:hidden;opacity:{{ s.op }}"></div>
 <div style="position:absolute;left:0;top:{{ s.h }}px;width:{{ s.w }}px;height:{{ s.z }}px;background:{{ s.south }};transform-origin:top;transform:translateZ({{ s.z }}px) rotateX(-90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
 <div style="position:absolute;left:{{ s.w }}px;top:0;width:{{ s.z }}px;height:{{ s.h }}px;background:{{ s.east }};transform-origin:left;transform:translateZ({{ s.z }}px) rotateY(90deg);backface-visibility:hidden;opacity:{{ s.op }}"></div>
 </div>
@@ -243,9 +243,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="position:absolute;left:{{ c.w }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.east }};transform-origin:left;transform:translateZ({{ c.h }}px) rotateY(90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;left:-{{ c.h }}px;top:{{ c.r }}px;width:{{ c.h }}px;height:{{ c.di }}px;background:{{ c.west }};transform-origin:right;transform:translateZ({{ c.h }}px) rotateY(-90deg);backface-visibility:hidden;opacity:{{ c.op }}"></div>
 <div style="position:absolute;{{ c.mk }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }}"></div>
-<div style="position:absolute;{{ c.mk2 }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }}"></div>
-<div style="position:absolute;{{ c.lb }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }};font-family:'JetBrains Mono',ui-monospace,monospace;white-space:pre;pointer-events:none">{{ c.l1 }}<br>{{ c.l2 }}</div>
-</div>
+<div style="position:absolute;{{ c.mk2 }};transform:translateZ({{ c.hm }}px);opacity:{{ c.op }}"></div></div>
 </sc-for>
 <sc-for list="{{ cans }}" as="c" hint-placeholder-count="0">
 <div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.w }}px;transform-style:preserve-3d">
@@ -1412,14 +1410,12 @@ class Component extends DCLogic {
       // The footprint stays 30×14 (placement, stubs and timing depend on it); the body drawn inside it varies: 0805/0603 resistors and MLCCs, the odd SOT-23 and SOD-123.
       const id = smd.length, kk = kind === 'cap' ? 'mlcc' : hash(id * 5.3 + 0.7) < 0.08 ? 'sot' : hash(id * 7.9 + 0.3) < 0.1 ? 'diode' : 'res';
       const small = kk !== 'sot' && hash(id * 3.1 + 0.9) < 0.35;
-      const RC = ['103', '472', '221', '1R0', '4K7', '10K', '0R0', '333', '100', '2R2'], SC = ['A7W', '1AM', '2F', 'KN'];
-      const code = kk === 'res' && !small ? RC[Math.floor(hash(id * 1.3 + 0.2) * RC.length)] : kk === 'sot' ? SC[Math.floor(hash(id * 1.7 + 0.4) * SC.length)] : '';
       let bw = w, bh = h;
       if (small) { bw = rot ? 10 : 22; bh = rot ? 22 : 10; }
       if (kk === 'sot') { bw = rot ? 9 : 26; bh = rot ? 26 : 9; }
       if (kk === 'diode') { if (rot) bw = 12; else bh = 12; }
       const z = kk === 'res' ? (small ? 4 : 5) : kk === 'mlcc' ? (small ? 6 : 8) : kk === 'sot' ? 8 : 7;
-      smd.push({ x, y, w, h, rot, kind: kk, small, code, at, bx: x + (w - bw) / 2, by: y + (h - bh) / 2, bw, bh, z });
+      smd.push({ x, y, w, h, rot, kind: kk, small, at, bx: x + (w - bw) / 2, by: y + (h - bh) / 2, bw, bh, z });
       if (hit && hit.dist < (stubR || 70)) {
         const cx = x + w / 2, cy = y + h / 2;
         const p0 = hit.horiz ? [cx, cy > hit.py ? y : y + h] : [cx > hit.px ? x : x + w, cy];
@@ -1575,29 +1571,31 @@ class Component extends DCLogic {
     g.fp.forEach(f => { const k = f.t + (lit(f.at) ? 'On' : 'Off'); f.tiles.forEach(ti => { tiles[ti][k] += f.s; }); });
     // Materials. Every part keeps its real material in two exposures: the dark one before the charge reaches it, the lit one after. Only metal (pads, leads, tin) takes the blue, and only the LED lens glows. Style strings are memoised per (kind, size, exposure).
     const mm = this.mm || (this.mm = {}), M = (k, f) => mm[k] || (mm[k] = f());
-    const TIN = on => on ? '#9ec4f0' : '#6b7993', TINL = on => on ? '#c9e1fb' : '#8e9cb8', SEAM = '#0a0d17', NONE = 'width:0;height:0';
+    // Lit tin and the lit exposure lean blue, and a lit part gets a thin blue rim plus a soft halo (LIT_SH), so a part visibly switches on as the charge reaches it.
+    const TIN = on => on ? '#b9dcff' : '#6b7993', TINL = on => on ? '#dcedff' : '#8e9cb8', SEAM = '#0a0d17', NONE = 'width:0;height:0', LITC = '#8cc6ff';
+    const LIT_SH = ',inset 0 0 0 1px rgba(140,198,255,.45),0 0 12px 2px rgba(88,171,246,.38)';
     const MAT = {
-      ic: { body: ['#151826', '#1d2131'], ink: ['#6f7990', '#b4bdd0'], l: ['TH2027-A1', 'STM32F405 2642'] },
-      mem: { body: ['#13151f', '#1b1e2b'], ink: ['#6f7990', '#b4bdd0'], l: ['W25Q128', 'JVSIQ  2641'] },
-      reg: { body: ['#141722', '#1b1f2d'], ink: ['#6f7990', '#b4bdd0'], l: ['AMS1117', '3.3   2639'] },
-      ind: { body: ['#262a36', '#343948'], ink: ['#8d95a8', '#d5dae6'], l: ['4R7', ''] },
-      can: { body: ['#5a6681', '#7584a3'], ink: ['#2b3246', '#2b3246'], l: ['', ''] },
-      xtal: { body: ['#6a768f', '#8995b0'], ink: ['#1f2636', '#1f2636'], l: ['16.000', ''] },
-      led: { body: ['#b3ada0', '#e7e2d4'], ink: ['#000000', '#000000'], l: ['', ''] },
-      hdr: { body: ['#161a26', '#1d2230'], ink: ['#000000', '#000000'], l: ['', ''] },
-      hdrv: { body: ['#161a26', '#1d2230'], ink: ['#000000', '#000000'], l: ['', ''] }
+      ic: { body: ['#151826', '#1d2131'] },
+      mem: { body: ['#13151f', '#1b1e2b'] },
+      reg: { body: ['#141722', '#1b1f2d'] },
+      ind: { body: ['#262a36', '#343948'] },
+      can: { body: ['#5a6681', '#7584a3'] },
+      xtal: { body: ['#6a768f', '#8995b0'] },
+      led: { body: ['#b3ada0', '#e7e2d4'] },
+      hdr: { body: ['#161a26', '#1d2230'] },
+      hdrv: { body: ['#161a26', '#1d2230'] }
     };
     const COL = { usb: ['#2b3a58', '#4a5f85', '#2b3a58', '#58abf6'], tongue: ['#8ea2c4', '#b7c6e0', '#8ea2c4', '#b7c6e0'], plug: ['#161f36', '#273452', '#161f36', '#58abf6'], relief: ['#131b30', '#1f2a44', '#131b30', '#1f2a44'], brick: ['#1a2238', '#2b3754', '#1a2238', '#bfe0ff'], plate: ['#141c30', '#2b3754', '#141c30', '#2b3754'], disp: ['#0e1629', '#1d2944', '#0d182f', '#58abf6'], sub: ['#101a2f', '#1f2c47', '#121c38', '#a497cc'] };
     const dress = (c, on) => M('p' + c.kind + c.w + 'x' + c.d + (on ? 1 : 0), () => {
       const m = MAT[c.kind];
       if (c.kind === 'disp' || c.kind === 'sub') { // information modules: flat glass planes with the 2px rim the flash animation returns to
         const col = COL[c.kind], rim = on ? col[3] : col[1];
-        return { top: on ? col[2] : col[0], tsh: 'inset 0 0 0 2px ' + rim, rim, south: '#0c1424', north: '#0a111f', east: '#0a111f', west: '#0a111f', mk: NONE, mk2: NONE, lb: 'display:none', l1: '', l2: '' };
+        return { top: on ? col[2] : col[0], tsh: 'inset 0 0 0 2px ' + rim, rim, south: '#0c1424', north: '#0a111f', east: '#0a111f', west: '#0a111f', mk: NONE, mk2: NONE };
       }
       if (!m) { // the USB-C power group: tin shell and tongue, matte overmoulds with a sheen, ribbed strain relief, a brick with a seam and its LED
         const col = COL[c.kind], mb = on ? col[3] : col[1], tin = TIN(on), tinL = TINL(on);
         const matte = 'linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%,rgba(0,0,0,.22)),', bev = 'inset 1px 1px 0 rgba(255,255,255,.08),inset -1px -1px 0 rgba(0,0,0,.5)';
-        const o = { top: matte + col[0], tsh: bev, south: mix(col[0], '#000000', 0.3), north: mix(col[0], '#000000', 0.5), east: mix(col[0], '#000000', 0.42), west: mix(col[0], '#000000', 0.35), mk: NONE, mk2: NONE, lb: 'display:none', l1: '', l2: '' };
+        const o = { top: matte + col[0], tsh: bev, south: mix(col[0], '#000000', 0.3), north: mix(col[0], '#000000', 0.5), east: mix(col[0], '#000000', 0.42), west: mix(col[0], '#000000', 0.35), mk: NONE, mk2: NONE };
         if (c.kind === 'usb') { const sh = on ? '#7584a3' : '#5a6681'; o.top = 'repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%,rgba(0,0,0,.25)),' + sh; o.tsh = 'inset 0 0 0 3px rgba(0,0,0,.3),inset 0 0 0 4px rgba(255,255,255,.14),inset 1px 1px 0 rgba(255,255,255,.3)'; o.south = mix(sh, '#000000', 0.3); o.north = mix(sh, '#000000', 0.5); o.east = mix(sh, '#000000', 0.4); o.west = mix(sh, '#000000', 0.2); o.mk2 = 'left:6px;top:' + (c.d / 2 - 2) + 'px;width:' + (c.w - 12) + 'px;height:4px;border-radius:2px;background:' + (on ? '#58abf6' : '#2a3854'); }
         else if (c.kind === 'tongue') { o.top = 'linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 50%,rgba(0,0,0,.2)),' + tinL; o.tsh = 'inset 0 0 0 1px rgba(0,0,0,.25)'; o.south = o.north = o.east = o.west = tin; }
         else if (c.kind === 'plug') { o.mk = 'left:' + (c.w - 14) + 'px;top:4px;width:14px;height:' + (c.d - 8) + 'px;border-radius:0 6px 6px 0;background:linear-gradient(180deg,' + tinL + ',' + tin + ' 50%,' + mix(tin, '#000000', 0.3) + ')'; o.mk2 = 'left:104px;top:52px;width:36px;height:12px;border-radius:6px;background:' + mb + ';box-shadow:' + (on ? '0 0 10px 2px rgba(88,171,246,.55)' : 'inset 0 1px 0 rgba(0,0,0,.4)'); }
@@ -1606,31 +1604,26 @@ class Component extends DCLogic {
         else if (c.kind === 'plate') { o.top = col[0]; o.tsh = 'inset 0 0 0 1px rgba(255,255,255,.06)'; o.mk = 'left:12px;top:19px;width:56px;height:6px;border-radius:3px;background:' + mb; }
         return o;
       }
-      const body = m.body[on ? 1 : 0], ink = m.ink[on ? 1 : 0], tin = TIN(on), tinL = TINL(on);
-      const o = { top: 'linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(0,0,0,.2)),' + body, tsh: 'inset 1px 1px 0 rgba(255,255,255,.09),inset -1px -1px 0 rgba(0,0,0,.5)', south: mix(body, '#000000', 0.25), north: mix(body, '#000000', 0.5), east: mix(body, '#000000', 0.4), west: mix(body, '#000000', 0.32), mk: NONE, mk2: NONE, lb: 'display:none', l1: m.l[0], l2: m.l[1] };
-      const lbl = (left, top, width, fs, extra) => 'left:' + left + 'px;top:' + top + 'px;width:' + width + 'px;font-size:' + fs + 'px;line-height:' + Math.round(fs * 1.3) + 'px;letter-spacing:.05em;color:' + ink + ';' + (extra || '');
+      const body = on ? mix(m.body[1], LITC, 0.14) : m.body[0], tin = TIN(on), tinL = TINL(on);
+      const o = { top: 'linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(0,0,0,.2)),' + body, tsh: 'inset 1px 1px 0 rgba(255,255,255,.09),inset -1px -1px 0 rgba(0,0,0,.5)' + (on ? LIT_SH : ''), south: mix(body, '#000000', 0.25), north: mix(body, '#000000', 0.5), east: mix(body, '#000000', 0.4), west: mix(body, '#000000', 0.32), mk: NONE, mk2: NONE };
       if (c.kind === 'ic' || c.kind === 'mem') {
         o.mk = 'left:10px;top:10px;width:12px;height:12px;border-radius:999px;background:radial-gradient(circle at 40% 35%,#07090f,#1a1d2c 70%,#262a3c);box-shadow:inset 0 -1px 0 rgba(255,255,255,.16),0 1px 0 rgba(255,255,255,.05)';
-        o.lb = lbl(14, c.d - 36, c.w - 28, 9);
         if (c.kind === 'mem') o.mk2 = 'left:0;top:0;width:' + c.w + 'px;height:4px;border-radius:' + c.r + 'px ' + c.r + 'px 0 0;background:rgba(255,255,255,.05)';
       } else if (c.kind === 'reg') {
         const th = Math.round(c.d * 0.42);
         o.mk = 'left:0;top:0;width:' + c.w + 'px;height:' + th + 'px;border-radius:' + c.r + 'px ' + c.r + 'px 2px 2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,' + mix(tinL, tin, 0.45) + ',' + mix(tin, '#000000', 0.15) + ');box-shadow:inset 0 -1px 0 rgba(0,0,0,.45)';
-        o.lb = lbl(10, th + 8, c.w - 20, 9);
       } else if (c.kind === 'ind') {
         o.top = 'radial-gradient(circle at 42% 38%,rgba(255,255,255,.14),rgba(255,255,255,0) 45%,rgba(0,0,0,.3) 95%),' + body;
         o.south = 'linear-gradient(180deg,' + o.south + ' 0 calc(100% - 9px),' + tin + ' calc(100% - 9px))';
         o.north = 'linear-gradient(180deg,' + mix(tin, '#000000', 0.3) + ' 0 9px,' + o.north + ' 9px)';
-        o.lb = lbl(0, c.d / 2 - 10, c.w, 15, 'text-align:center;font-weight:600');
       } else if (c.kind === 'can') {
         o.top = 'repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(165deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(0,0,0,.25)),' + body;
-        o.tsh = 'inset 0 0 0 3px rgba(0,0,0,.28),inset 0 0 0 4px rgba(255,255,255,.12),inset 1px 1px 0 rgba(255,255,255,.3)';
+        o.tsh = 'inset 0 0 0 3px rgba(0,0,0,.28),inset 0 0 0 4px rgba(255,255,255,.12),inset 1px 1px 0 rgba(255,255,255,.3)' + (on ? LIT_SH : '');
         o.mk = 'left:18px;top:16px;width:60px;height:8px;background:radial-gradient(circle,#121725 0 2.2px,transparent 2.9px) 0 0/10px 8px repeat-x';
         o.mk2 = 'left:' + (c.w - 74) + 'px;top:' + (c.d - 46) + 'px;width:56px;height:28px;border-radius:2px;background:repeating-linear-gradient(90deg,#20242f 0 1px,transparent 1px 3px,#20242f 3px 5px,transparent 5px 6px) 6px 15px/44px 9px no-repeat,linear-gradient(#20242f,#20242f) 6px 6px/26px 2px no-repeat,#e6e1d4';
       } else if (c.kind === 'xtal') {
         o.top = 'linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 30%,rgba(0,0,0,.05) 55%,rgba(0,0,0,.32)),' + body;
-        o.tsh = 'inset 0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)';
-        o.lb = lbl(0, c.d / 2 - 7, c.w, 10, 'text-align:center;letter-spacing:.08em');
+        o.tsh = 'inset 0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)' + (on ? LIT_SH : '');
       } else if (c.kind === 'led') {
         o.top = 'linear-gradient(155deg,rgba(255,255,255,.3),rgba(255,255,255,0) 50%,rgba(0,0,0,.12)),' + body;
         const lz = 24;
@@ -1650,7 +1643,7 @@ class Component extends DCLogic {
         const bg = k === 5 ? 'repeating-linear-gradient(180deg,transparent 0 8px,rgba(20,24,40,.9) 8px 10px,transparent 10px 18px) 50% 0/6px 100% no-repeat,' + mix(col, '#aab3cc', 0.55) : 'linear-gradient(0deg,rgba(255,255,255,.1),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 78%,rgba(0,0,0,.3)),' + col;
         faces.push({ l: R - fw / 2, t: R - c.h / 2, w: fw, h: c.h, bg, tf: 'translateZ(' + (c.h / 2) + 'px) rotateZ(' + th + 'deg) translateY(' + (-a) + 'px) rotateX(90deg)' });
       }
-      return { faces, top: on ? 'radial-gradient(circle at 38% 34%,#d9e1f0,#aab4ca 35%,#7d889f 70%,#59647c 100%)' : 'radial-gradient(circle at 38% 34%,#aeb8cc,#8691a8 35%,#5f6a82 70%,#434c62 100%)', tsh: 'inset 0 0 0 6px ' + sleeve + ',inset 0 0 0 7px rgba(255,255,255,.18),inset 0 0 12px rgba(0,0,0,.25)', vent: on ? '#4b5670' : '#333b50' };
+      return { faces, top: on ? 'radial-gradient(circle at 38% 34%,#e4ecfa,#b3c1dc 35%,#8694b0 70%,#5f6d8c 100%)' : 'radial-gradient(circle at 38% 34%,#aeb8cc,#8691a8 35%,#5f6a82 70%,#434c62 100%)', tsh: 'inset 0 0 0 6px ' + sleeve + ',inset 0 0 0 7px rgba(255,255,255,.18),inset 0 0 12px rgba(0,0,0,.25)' + (on ? LIT_SH : ''), vent: on ? '#4b5670' : '#333b50' };
     });
     const parts = [], cans = [];
     g.parts.forEach(c => {
@@ -1661,15 +1654,15 @@ class Component extends DCLogic {
     // Passives: tin end caps with a seam, then a black resistor body with a laser code, a tan ceramic MLCC, a SOT-23 or a diode with its cathode band.
     const SMDB = { res: ['#1a1f2c', '#272d3d'], mlcc: ['#7a776e', '#a49f93'], sot: ['#15181f', '#20242e'], diode: ['#262a34', '#363b47'] };
     const smdSty = (s, on) => M('s' + s.kind + (s.small ? 1 : 0) + (s.rot ? 1 : 0) + (on ? 1 : 0), () => {
-      const body = SMDB[s.kind][on ? 1 : 0], tin = TIN(on), tinD = mix(tin, '#000000', 0.35), bodyD = mix(body, '#000000', 0.3), bodyE = mix(body, '#000000', 0.45);
+      const body = on ? mix(SMDB[s.kind][1], LITC, 0.2) : SMDB[s.kind][0], tin = TIN(on), tinD = mix(tin, '#000000', 0.35), bodyD = mix(body, '#000000', 0.3), bodyE = mix(body, '#000000', 0.45);
       const cw = s.small ? 4 : 6, along = s.rot ? '180deg' : '90deg', across = s.rot ? '90deg' : '180deg', sot = s.kind === 'sot';
       const caps = (t, b) => sot ? b : 'linear-gradient(' + along + ',' + t + ' 0 ' + cw + 'px,' + SEAM + ' ' + cw + 'px ' + (cw + 1) + 'px,' + b + ' ' + (cw + 1) + 'px calc(100% - ' + (cw + 1) + 'px),' + SEAM + ' calc(100% - ' + (cw + 1) + 'px) calc(100% - ' + cw + 'px),' + t + ' calc(100% - ' + cw + 'px))';
       const sheen = 'linear-gradient(' + across + ',rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.22))';
       const band = s.kind === 'diode' ? 'linear-gradient(' + along + ',transparent 0 ' + (cw + 2) + 'px,#e4e6ee ' + (cw + 2) + 'px ' + (cw + 6) + 'px,transparent ' + (cw + 6) + 'px),' : sot ? 'radial-gradient(circle at 18% 22%,rgba(255,255,255,.14),transparent 30%),' : '';
       const endF = sot ? bodyD : tinD;
-      return { top: sheen + ',' + band + caps(tin, body), tsh: 'inset 0 0 0 .5px rgba(0,0,0,.35)', south: s.rot ? endF : caps(tinD, bodyD), east: s.rot ? caps(tinD, bodyE) : endF, ink: s.kind === 'res' ? '#e6e8ef' : '#d8dbe3' };
+      return { top: sheen + ',' + band + caps(tin, body), tsh: on ? 'inset 0 0 0 .5px rgba(140,198,255,.6),0 0 8px 1px rgba(88,171,246,.45)' : 'inset 0 0 0 .5px rgba(0,0,0,.35)', south: s.rot ? endF : caps(tinD, bodyD), east: s.rot ? caps(tinD, bodyE) : endF };
     });
-    const smd = g.smd.map(s => Object.assign({ x: s.bx, y: s.by, w: s.bw, h: s.bh, z: s.z, txt: s.code, fs: s.kind === 'sot' ? 4 : 5, wm: s.rot ? 'vertical-rl' : 'horizontal-tb', op: boardOp }, smdSty(s, lit(s.at))));
+    const smd = g.smd.map(s => Object.assign({ x: s.bx, y: s.by, w: s.bw, h: s.bh, z: s.z, op: boardOp }, smdSty(s, lit(s.at))));
     g.main.lines.forEach(l => { const on = D >= l.d0 + l.len, v = { x: l.end[0] - 6, y: l.end[1] - 58, w: 26, h: 116, fill: on ? '#1a2a47' : '#121d33', stroke: on ? '#58abf6' : '#24324d' }; g.tileIdx(v.x, v.y, v.x + v.w, v.y + v.h).forEach(ti => tiles[ti].pads.push(v)); });
     const chipOn = D >= g.chipAt;
     const chip = { top: chipOn ? '#191c3a' : '#111a2e', rim: chipOn ? 'rgba(164,151,204,.4)' : '#22304a', south: '#0c1424', east: '#0a111f', ink: chipOn ? '#f3f1ec' : '#1f2d47', halo: chipOn ? '0 0 ' + (6 + 16 * done).toFixed(1) + 'px rgba(88,171,246,' + (0.3 + 0.35 * done).toFixed(2) + ')' : 'none', sub: chipOn ? '#a497cc' : '#1b2842' };
