@@ -23,7 +23,7 @@ keeps its own design. The script is `scripts/register-apps-script.gs`.
 
 | Teams | Individuals |
 |---|---|
-| at (ISO time), team, lead, school, email, phone (10 digits), grade (the band, 6–8 or 9–12), category (Seniors/Juniors), members | at, subevent, name, school, email, phone, grade, category |
+| at (ISO time), team, lead, school, email, phone (10 digits), grade (the band, 6–8 or 9–12), category (Seniors/Juniors), members (one "Name <email>" per line, the leader not included) | at, subevent, name, school, email, phone, grade, category |
 
 Notes: the page sends with `mode:'no-cors'`, so the browser cannot read the
 reply; a network failure still shows the "try again or email us" error, but an

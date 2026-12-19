@@ -562,7 +562,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div class="th-field {{ err.phone }}"><label class="th-field__label" for="f-phone">Phone</label><input class="th-field__input" id="f-phone" name="phone" type="tel" placeholder="98765 43210" autocomplete="tel"><p class="th-field__hint">{{ hint.phone }}</p></div>
 </div>
 <div class="th-field"><label class="th-field__label" for="f-grade">Grades</label><select class="th-field__input" id="f-grade" name="grade"><option value="6–8">Grades 6–8 · Juniors</option><option value="9–12">Grades 9–12 · Seniors</option></select><p class="th-field__hint">A team with members in both bands competes as Seniors.</p></div>
-<div class="th-field {{ err.members }}"><label class="th-field__label" for="f-members">Team members</label><textarea class="th-field__input" id="f-members" name="members" placeholder="Name, grade&#10;Name, grade"></textarea><p class="th-field__hint">{{ hint.members }}</p></div>
+<div class="th-field"><p class="th-field__label">Other members</p><p class="th-field__hint">You are member 1. Add up to three more, each with their school email. Leave the rest blank.</p></div>
+<div class="th-field {{ err.m2 }}"><div class="pg-form__row"><div class="th-field"><label class="th-field__label" for="f-n2">Member 2</label><input class="th-field__input" id="f-n2" name="name2" placeholder="Full name" autocomplete="off"></div><div class="th-field"><label class="th-field__label" for="f-e2">School email</label><input class="th-field__input" id="f-e2" name="email2" type="email" placeholder="name@school.org" autocomplete="off"></div></div><p class="th-field__hint">{{ hint.m2 }}</p></div>
+<div class="th-field {{ err.m3 }}"><div class="pg-form__row"><div class="th-field"><label class="th-field__label" for="f-n3">Member 3</label><input class="th-field__input" id="f-n3" name="name3" placeholder="Full name" autocomplete="off"></div><div class="th-field"><label class="th-field__label" for="f-e3">School email</label><input class="th-field__input" id="f-e3" name="email3" type="email" placeholder="name@school.org" autocomplete="off"></div></div><p class="th-field__hint">{{ hint.m3 }}</p></div>
+<div class="th-field {{ err.m4 }}"><div class="pg-form__row"><div class="th-field"><label class="th-field__label" for="f-n4">Member 4</label><input class="th-field__input" id="f-n4" name="name4" placeholder="Full name" autocomplete="off"></div><div class="th-field"><label class="th-field__label" for="f-e4">School email</label><input class="th-field__input" id="f-e4" name="email4" type="email" placeholder="name@school.org" autocomplete="off"></div></div><p class="th-field__hint">{{ hint.m4 }}</p></div>
 </sc-if>
 <sc-if value="{{ kindSub }}">
 <div class="th-field"><label class="th-field__label" for="f-sub">Sub-event</label><select class="th-field__input" id="f-sub" name="subevent" ref="{{ subRef }}"><option>Code It Out (Seniors, grades 9–12)</option><option>UI/UX Challenge (Juniors, grades 6–8)</option><option>Decipher (Seniors, grades 9–12)</option></select><p class="th-field__hint">One entry per person per sub-event.</p></div>
@@ -1043,8 +1046,15 @@ class Component extends DCLogic {
     if (d.kind === 'team') {
       if (!(d.team || '').trim()) er.team = 'Enter a team name. You can change it later.';
       if (!(d.lead || '').trim()) er.lead = "Enter the team leader's full name.";
-      const n = (d.members || '').split('\n').filter(l => l.trim()).length;
-      if (n < 1 || n > 4) er.members = 'List every member with their grade, one per line. One to four people.';
+      const mem = [];
+      for (const k of [2, 3, 4]) {
+        const nm = (d['name' + k] || '').trim(), em = (d['email' + k] || '').trim(); delete d['name' + k]; delete d['email' + k];
+        if (!nm && !em) continue;
+        if (!nm) er['m' + k] = "Enter member " + k + "'s full name.";
+        else if (!/^\S+@\S+\.\S+$/.test(em)) er['m' + k] = 'Enter a full school email for member ' + k + ', like name@school.org.';
+        mem.push(nm + ' <' + em + '>');
+      }
+      d.members = mem.join('\n');
     } else if (!(d.name || '').trim()) er.name = 'Enter your full name.';
     if (!(d.school || '').trim()) er.school = "Enter your school's name.";
     if (!/^\S+@\S+\.\S+$/.test(d.email || '')) er.email = 'Enter a full email address, like name@school.org.';
@@ -1086,7 +1096,7 @@ class Component extends DCLogic {
   pageVals() {
     const now = Date.now(), P = this.state.P, open = now >= new Date(EVENT.regOpens).getTime() && now < new Date(EVENT.regCloses).getTime();
     const cd = countdown(now), err = this.state.regErr, kind = this.state.regKind;
-    const HINT = { team: 'Shown on your certificates.', lead: 'The person we will email.', school: 'As it should appear on certificates.', email: 'Your school address, if you have one. We send updates here.', phone: 'Mobile, 10 digits. For finals-day calls only.', members: 'Name and grade, one per line. Include yourself.', name: '' };
+    const HINT = { team: 'Shown on your certificates.', lead: 'The person we will email.', school: 'As it should appear on certificates.', email: 'Your school address, if you have one. We send updates here.', phone: 'Mobile, 10 digits. For finals-day calls only.', m2: '', m3: '', m4: '', name: '' };
     const hint = {}; for (const k of Object.keys(HINT)) hint[k] = err[k] || HINT[k];
     const errCls = {}; for (const k of Object.keys(err)) errCls[k] = 'th-field--error'; if (err.form) errCls.form = err.form;
     const t = [new Date(EVENT.regCloses), new Date(EVENT.submitDeadline), new Date(EVENT.finalsStart), new Date(EVENT.results)].map(d => d.getTime());
