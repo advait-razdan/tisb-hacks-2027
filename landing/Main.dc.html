@@ -930,7 +930,7 @@ const EVENT = {
   finalsStart: '2027-01-30T07:30:00+05:30',   // doors open (Day Structure.docx)
   results: '2027-01-30T15:45:00+05:30',       // prize distribution starts
   email: 'raadvait@tisb.ac.in',               // Advait, 27 Nov 2026; keep in sync with Rules, AIPolicy and Sponsors
-  registerEndpoint: ''                        // PLACEHOLDER: Google Apps Script web-app /exec URL (scripts/register-apps-script.gs, setup in docs/registration-backend.md). Empty = submissions are only logged to the console.
+  registerEndpoint: 'https://script.google.com/macros/s/AKfycbzGKzAaeYtjdgxaEzvNSUj1HELV_dFEEtG7BQbRFfXC9VSfGW9jBggsjVXDxv1qhrhpUg/exec' // Apps Script web app (scripts/register-apps-script.gs) bound to the "TISB Hacks 2027 registrations" Sheet in advait.razdan@gmail.com's Drive; setup in docs/registration-backend.md. Empty = submissions are only logged to the console.
 };
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmtDate = (iso, lower) => { const d = new Date(iso), m = lower ? MON[d.getMonth()].toLowerCase() : MON[d.getMonth()]; return d.getDate() + ' ' + m + (lower ? '' : ' ' + d.getFullYear()); };
