@@ -245,7 +245,10 @@ everything` matrix) → line items from Budget.xlsx → where the money goes (20
   finals-day agenda from Day Structure.docx (doors 7:30, prizes 3:45 pm, 30 Jan 2027).
 - Registration is integrated in the page, not an external form. `submitReg` POSTs JSON to
   `EVENT.registerEndpoint` (intended: a Google Apps Script web app writing to a Sheet,
-  `mode:'no-cors'` + `text/plain` body to skip preflight). Empty endpoint = console.log only.
+  `text/plain` body so there is no preflight; not `no-cors`, so the page reads the script's JSON reply
+  `{ ok, duplicate, field, error }` and shows its errors on the field). Empty endpoint = console.log only.
+  Registration closes 15 Jan 2027, 11:59 pm (Advait, 19 Dec 2026): `EVENT.regCloses`, and `CLOSES` in
+  the Apps Script, which also enforces it.
   Sub-events (Code It Out, UI/UX Challenge, Decipher) register separately, one person each.
   Both forms (team / individual) take school, school email and phone (19 Dec 2026; phone is a
   10-digit mobile, a +91 or 0 prefix is stripped). The team form asks for the band (6–8 / 9–12),
@@ -253,6 +256,12 @@ everything` matrix) → line items from Budget.xlsx → where the money goes (20
   are optional name + school-email rows; `members` reaches the Sheet as "Name <email>" lines. The sink is
   `scripts/register-apps-script.gs` (Teams / Individuals tabs in a Google Sheet, an email per
   sign-up); setup and the Microsoft Forms trade-off are in `docs/registration-backend.md`.
+  Checks (19 Dec 2026), on the page and again in the script, because the endpoint is public: an
+  individual's grade must fit the sub-event's band (`SUB_BANDS`, read from `SUBEVENTS`); team members
+  need their own emails; one row per email per sub-event, one team per leader email, unique team
+  names; a per-form `id` makes a resend count once; the script sets `at` and `category` itself and
+  prefixes cells starting with = + - @ with an apostrophe. Labels say "Email" (any address; the hint
+  asks for a school one).
 - Content rules from Advait: grades 6–12, teams of 1–4, free; don't mention schools in
   eligibility copy; Decipher's format is undecided (keep as placeholder).
 - Body sections follow `design-system/README.md`: `th-` classes from

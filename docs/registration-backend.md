@@ -23,13 +23,18 @@ keeps its own design. The script is `scripts/register-apps-script.gs`.
 
 | Teams | Individuals |
 |---|---|
-| at (ISO time), team, lead, school, email, phone (10 digits), grade (the band, 6–8 or 9–12), category (Seniors/Juniors), members (one "Name <email>" per line, the leader not included) | at, subevent, name, school, email, phone, grade, category |
+| at (ISO time, set by the script), team, lead, school, email, phone (10 digits), grade (the band, 6–8 or 9–12), category (Seniors/Juniors), members (one "Name <email>" per line, the leader not included), id | at, subevent, name, school, email, phone, grade, category, id |
 
-Notes: the page sends with `mode:'no-cors'`, so the browser cannot read the
-reply; a network failure still shows the "try again or email us" error, but an
-error inside the script does not. Watch the sheet (or the notification emails)
-on the first day. If you edit the script later, you must make a **new
-deployment** or the old code keeps running.
+Notes: the page reads the script's reply, `{ ok, duplicate, field, error }`, and
+shows an error next to the field it names, so a problem inside the script is
+no longer silent. The script repeats every check the page makes (the endpoint
+is public), refuses sign-ups outside `OPENS`–`CLOSES`, skips duplicates (same
+form `id`, same email and sub-event, same team leader email) and rejects a team
+name that is taken. A failed or over-quota notification email never blocks a
+sign-up. If you edit the script later, deploy a **new version** (Deploy →
+Manage deployments → edit → Version: New version) or the old code keeps
+running; the web-app URL stays the same. Clear test rows from both tabs (keep
+the header row) before launch.
 
 ## Why not a Microsoft Form
 
