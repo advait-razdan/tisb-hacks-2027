@@ -169,6 +169,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .pg-seg button{height:40px;padding:0 16px;border:0;background:transparent;color:var(--ink-muted);font-family:var(--font-ui);font-size:14px;font-weight:600;cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
 .pg-seg button[aria-pressed="true"]{background:var(--surface-raised);color:var(--ink)}
 .pg-form{display:flex;flex-direction:column;gap:20px}
+.pg-form__row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:720px){.pg-form__row{grid-template-columns:1fr}}
 .pg-form .th-btn[disabled]{opacity:.6;cursor:default}
 .pg-foot{position:relative;z-index:1;padding:48px 0 64px}
 .pg-foot-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
@@ -534,10 +536,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="display:flex;flex-direction:column;gap:12px">
 <p class="th-eyebrow">{{ regEyebrow }}</p>
 <h2 class="display-lg" style="margin:0">Bring your team.</h2>
-<p class="body pg-muted">Teams of one to four. It's free to enter. Sub-events are registered one person at a time.</p>
+<p class="body pg-muted">Teams of one to four for the hackathon. Sub-events are entered one person at a time. It's free, and we only use your details to run the event.</p>
 <div class="pg-seg" role="group" aria-label="What are you registering?" style="margin-top:12px">
 <button type="button" data-kind="team" aria-pressed="{{ kindTeam }}" onclick="{{ setKind }}">Hackathon team</button>
-<button type="button" data-kind="sub" aria-pressed="{{ kindSub }}" onclick="{{ setKind }}">Sub-event</button>
+<button type="button" data-kind="sub" aria-pressed="{{ kindSub }}" onclick="{{ setKind }}">Individual</button>
 </div>
 </div>
 <div>
@@ -554,14 +556,22 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <sc-if value="{{ kindTeam }}">
 <div class="th-field {{ err.team }}"><label class="th-field__label" for="f-team">Team name</label><input class="th-field__input" id="f-team" name="team" placeholder="Null Pointers" autocomplete="off"><p class="th-field__hint">{{ hint.team }}</p></div>
 <div class="th-field {{ err.lead }}"><label class="th-field__label" for="f-lead">Team lead</label><input class="th-field__input" id="f-lead" name="lead" placeholder="Your full name" autocomplete="name"><p class="th-field__hint">{{ hint.lead }}</p></div>
-<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email">Email</label><input class="th-field__input" id="f-email" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field {{ err.school }}"><label class="th-field__label" for="f-school">School</label><input class="th-field__input" id="f-school" name="school" placeholder="Your school's name" autocomplete="organization"><p class="th-field__hint">{{ hint.school }}</p></div>
+<div class="pg-form__row">
+<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email">School email</label><input class="th-field__input" id="f-email" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field {{ err.phone }}"><label class="th-field__label" for="f-phone">Phone</label><input class="th-field__input" id="f-phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"><p class="th-field__hint">{{ hint.phone }}</p></div>
+</div>
 <div class="th-field"><label class="th-field__label" for="f-grade">Grade of your oldest member</label><select class="th-field__input" id="f-grade" name="grade"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select><p class="th-field__hint">Grades 6–8 compete as Juniors, 9–12 as Seniors.</p></div>
 <div class="th-field {{ err.members }}"><label class="th-field__label" for="f-members">Team members</label><textarea class="th-field__input" id="f-members" name="members" placeholder="Name, grade&#10;Name, grade"></textarea><p class="th-field__hint">{{ hint.members }}</p></div>
 </sc-if>
 <sc-if value="{{ kindSub }}">
 <div class="th-field"><label class="th-field__label" for="f-sub">Sub-event</label><select class="th-field__input" id="f-sub" name="subevent" ref="{{ subRef }}"><option>Code It Out (Seniors, grades 9–12)</option><option>UI/UX Challenge (Juniors, grades 6–8)</option><option>Decipher (Seniors, grades 9–12)</option></select><p class="th-field__hint">One entry per person per sub-event.</p></div>
 <div class="th-field {{ err.name }}"><label class="th-field__label" for="f-name">Your name</label><input class="th-field__input" id="f-name" name="name" placeholder="Full name" autocomplete="name"><p class="th-field__hint">{{ hint.name }}</p></div>
-<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email2">Email</label><input class="th-field__input" id="f-email2" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field {{ err.school }}"><label class="th-field__label" for="f-school2">School</label><input class="th-field__input" id="f-school2" name="school" placeholder="Your school's name" autocomplete="organization"><p class="th-field__hint">{{ hint.school }}</p></div>
+<div class="pg-form__row">
+<div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email2">School email</label><input class="th-field__input" id="f-email2" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
+<div class="th-field {{ err.phone }}"><label class="th-field__label" for="f-phone2">Phone</label><input class="th-field__input" id="f-phone2" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"><p class="th-field__hint">{{ hint.phone }}</p></div>
+</div>
 <div class="th-field"><label class="th-field__label" for="f-grade2">Grade</label><select class="th-field__input" id="f-grade2" name="grade"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
 </sc-if>
 <sc-if value="{{ err.form }}"><div class="th-notice th-notice--danger"><span class="th-notice__dot"></span>{{ err.form }}</div></sc-if>
@@ -920,7 +930,7 @@ const EVENT = {
   finalsStart: '2027-01-30T07:30:00+05:30',   // doors open (Day Structure.docx)
   results: '2027-01-30T15:45:00+05:30',       // prize distribution starts
   email: 'raadvait@tisb.ac.in',               // Advait, 27 Nov 2026; keep in sync with Rules, AIPolicy and Sponsors
-  registerEndpoint: ''                        // PLACEHOLDER: Google Apps Script web-app URL (POST JSON). Empty = submissions are only logged to the console.
+  registerEndpoint: ''                        // PLACEHOLDER: Google Apps Script web-app /exec URL (scripts/register-apps-script.gs, setup in docs/registration-backend.md). Empty = submissions are only logged to the console.
 };
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmtDate = (iso, lower) => { const d = new Date(iso), m = lower ? MON[d.getMonth()].toLowerCase() : MON[d.getMonth()]; return d.getDate() + ' ' + m + (lower ? '' : ' ' + d.getFullYear()); };
@@ -1036,7 +1046,10 @@ class Component extends DCLogic {
       const n = (d.members || '').split('\n').filter(l => l.trim()).length;
       if (n < 1 || n > 4) er.members = 'List every member with their grade, one per line. One to four people.';
     } else if (!(d.name || '').trim()) er.name = 'Enter your full name.';
+    if (!(d.school || '').trim()) er.school = "Enter your school's name.";
     if (!/^\S+@\S+\.\S+$/.test(d.email || '')) er.email = 'Enter a full email address, like name@school.org.';
+    d.phone = (d.phone || '').replace(/[\s\-().]/g, '');
+    if (!/^\+?\d{10,15}$/.test(d.phone)) er.phone = 'Enter a phone number we can reach you on, like +91 98765 43210.';
     this.setState({ regErr: er });
     if (Object.keys(er).length) return;
     this.setState({ regBusy: true });
@@ -1073,7 +1086,7 @@ class Component extends DCLogic {
   pageVals() {
     const now = Date.now(), P = this.state.P, open = now >= new Date(EVENT.regOpens).getTime() && now < new Date(EVENT.regCloses).getTime();
     const cd = countdown(now), err = this.state.regErr, kind = this.state.regKind;
-    const HINT = { team: 'Shown on your certificates.', lead: 'The person we will email.', email: 'We send updates here.', members: 'Name and grade, one per line. Include yourself.', name: '' };
+    const HINT = { team: 'Shown on your certificates.', lead: 'The person we will email.', school: 'As it should appear on certificates.', email: 'Your school address, if you have one. We send updates here.', phone: 'With country code. For finals-day calls only.', members: 'Name and grade, one per line. Include yourself.', name: '' };
     const hint = {}; for (const k of Object.keys(HINT)) hint[k] = err[k] || HINT[k];
     const errCls = {}; for (const k of Object.keys(err)) errCls[k] = 'th-field--error'; if (err.form) errCls.form = err.form;
     const t = [new Date(EVENT.regCloses), new Date(EVENT.submitDeadline), new Date(EVENT.finalsStart), new Date(EVENT.results)].map(d => d.getTime());
