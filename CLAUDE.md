@@ -247,8 +247,9 @@ everything` matrix) → line items from Budget.xlsx → where the money goes (20
   `EVENT.registerEndpoint` (intended: a Google Apps Script web app writing to a Sheet,
   `mode:'no-cors'` + `text/plain` body to skip preflight). Empty endpoint = console.log only.
   Sub-events (Code It Out, UI/UX Challenge, Decipher) register separately, one person each.
-  Both forms (team / individual) take school, school email and phone (19 Dec 2026; phone is
-  normalised to digits with an optional +, 10–15 of them). The sink is
+  Both forms (team / individual) take school, school email and phone (19 Dec 2026; phone is a
+  10-digit mobile, a +91 or 0 prefix is stripped). The team form asks for the band (6–8 / 9–12),
+  not the oldest member's grade (Advait, 19 Dec); `grade` carries the band for teams. The sink is
   `scripts/register-apps-script.gs` (Teams / Individuals tabs in a Google Sheet, an email per
   sign-up); setup and the Microsoft Forms trade-off are in `docs/registration-backend.md`.
 - Content rules from Advait: grades 6–12, teams of 1–4, free; don't mention schools in
