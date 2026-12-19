@@ -555,7 +555,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <form class="pg-form" novalidate onsubmit="{{ submitReg }}">
 <sc-if value="{{ kindTeam }}">
 <div class="th-field {{ err.team }}"><label class="th-field__label" for="f-team">Team name</label><input class="th-field__input" id="f-team" name="team" placeholder="Null Pointers" autocomplete="off"><p class="th-field__hint">{{ hint.team }}</p></div>
-<div class="th-field {{ err.lead }}"><label class="th-field__label" for="f-lead">Team lead</label><input class="th-field__input" id="f-lead" name="lead" placeholder="Your full name" autocomplete="name"><p class="th-field__hint">{{ hint.lead }}</p></div>
+<div class="th-field {{ err.lead }}"><label class="th-field__label" for="f-lead">Team leader</label><input class="th-field__input" id="f-lead" name="lead" placeholder="Your full name" autocomplete="name"><p class="th-field__hint">{{ hint.lead }}</p></div>
 <div class="th-field {{ err.school }}"><label class="th-field__label" for="f-school">School</label><input class="th-field__input" id="f-school" name="school" placeholder="Your school's name" autocomplete="organization"><p class="th-field__hint">{{ hint.school }}</p></div>
 <div class="pg-form__row">
 <div class="th-field {{ err.email }}"><label class="th-field__label" for="f-email">School email</label><input class="th-field__input" id="f-email" name="email" type="email" placeholder="name@school.org" autocomplete="email"><p class="th-field__hint">{{ hint.email }}</p></div>
@@ -1042,7 +1042,7 @@ class Component extends DCLogic {
     const er = {};
     if (d.kind === 'team') {
       if (!(d.team || '').trim()) er.team = 'Enter a team name. You can change it later.';
-      if (!(d.lead || '').trim()) er.lead = "Enter the team lead's full name.";
+      if (!(d.lead || '').trim()) er.lead = "Enter the team leader's full name.";
       const n = (d.members || '').split('\n').filter(l => l.trim()).length;
       if (n < 1 || n > 4) er.members = 'List every member with their grade, one per line. One to four people.';
     } else if (!(d.name || '').trim()) er.name = 'Enter your full name.';
